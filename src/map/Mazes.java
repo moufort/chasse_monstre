@@ -13,8 +13,7 @@ public class Mazes {
             for(int j = 0; j < col; j++)
                 cells[i][j] = new Cell(new Coordinate(i, j));
         }
-        cells[0][0].setInfo(CellInfo.EXIT);
-        cells[getCol()-1][getRow()-1].setInfo(CellInfo.MONSTER);
+        
     }
 
 
@@ -26,15 +25,34 @@ public class Mazes {
         }
     }
 
-    // générer un labyrinthe aléatoire pour se la il faut remplir les cases avec des murs 
+    // générer le labyrinthe qui relie la case de Monster et la case de Exit
     public void generateMaze() {
+        setEntrance();
+        setExit();
 
-        
+
+                
     }
 
      public Cell getCell(int row, int col) {
         return cells[row][col];
     }
+    // placer la case de Monster(la case entre) dans une position aléatoire
+    public void setEntrance() {
+        int row = (int)(Math.random() * getRow());
+        int col = (int)(Math.random() * getCol());
+        cells[row][col].setInfo(CellInfo.MONSTER);
+    }
+
+    // placer la case de Exit dans une position aléatoire
+    public void setExit() {
+        int row = (int)(Math.random() * getRow());
+        int col = (int)(Math.random() * getCol());
+        cells[row][col].setInfo(CellInfo.EXIT);
+    }
+
+
+
 
     public int getRow() {
         return row;
@@ -45,8 +63,8 @@ public class Mazes {
     }
 
     public static void main(String[] args) {
-        Mazes mazes = new Mazes(20, 20);
-
+        Mazes mazes = new Mazes(5, 5);
+        mazes.generateMaze();
         mazes.showMaze();
     }
 
