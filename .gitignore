@@ -2,6 +2,6 @@ bin
 target
 .classpath
 .project
-.vscode
+.json
 /bin1/
 S

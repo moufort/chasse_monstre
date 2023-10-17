@@ -1,0 +1,10 @@
+{
+    "java.project.referencedLibraries": [
+        "/home/public/javafx-sdk-17.0.2/lib/*.jar"
+    ],
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.outputPath": "bin",
+    "java.debug.settings.vmArgs": "--module-path /home/public/javafx-sdk-17.0.2/lib --add-modules=javafx.controls,javafx.fxml"
+}
