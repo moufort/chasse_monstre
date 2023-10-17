@@ -2,17 +2,13 @@ package player;
 
 import java.util.Random;
 
+import map.CellInfo;
 import map.Coordinate;
+import map.Mazes;
 
-public class Monster {
-    private Coordinate coord;
+public class Monster extends Player {
+    public void initialize(boolean[][] maze) {
 
-    public void initialize() {
-        
-    }
-
-    public Coordinate getCoord() {
-        return coord;
     }
     public void setCoord(Coordinate coord) {
         this.coord = coord;
@@ -22,6 +18,21 @@ public class Monster {
         setCoord(coord);
     }
 
+    /**Converti un tableau de Cell en tableau de boolean
+     * @param maze le Mazes à convertir
+     * @return un tableau de boolean à 2 dimenssions où true correspond à WALL et false correspond à EMPTY
+     */
+    public boolean[][] toMonsterTab(Mazes maze) {
+        boolean[][] res = new boolean[maze.getRow()][maze.getCol()];
+        for (int i = 0; i < maze.getRow(); i++) {
+            for (int j = 0; j < maze.getCol(); j++) {
+                if (maze.getCell(i, j).getState().equals(CellInfo.WALL)) {
+                    res[i][j] = true;
+                } else res[i][j] = false;
+            }
+        }
+        return res;
+    }
 
     /**Choisi une coordonnée pour le monstre qui lui permettra de bouger
      * (aléatoire pour le moment)
