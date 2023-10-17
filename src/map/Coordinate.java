@@ -18,7 +18,13 @@ public class Coordinate {
     public int getCol() {
         return col;
     }
+<<<<<<< HEAD
     public void setCol(int col) {
+=======
+
+    public Coordinate(int row, int col) {
+        this.row = row;
+>>>>>>> 55e60c42ee765b30b2f7259d71b94bbf65e4b8ac
         this.col = col;
     }
 }
