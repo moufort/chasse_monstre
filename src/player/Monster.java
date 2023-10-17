@@ -7,7 +7,9 @@ import map.Coordinate;
 public class Monster {
     private Coordinate coord;
 
-    public void initialize()
+    public void initialize() {
+        
+    }
 
     public Coordinate getCoord() {
         return coord;
