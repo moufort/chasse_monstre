@@ -3,21 +3,34 @@ package javafx;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
+import map.Mazes;
+import java.awt.Dimension;
 public class main extends Application{
 
     public static Stage stage;
+    private final String MONSTER = "Monster";
+    private final String HUNTER = "Hunter";
+    private Mazes maze;
 
     @Override
     public void start(Stage arg0) throws Exception {
         stage = new Stage();
+
+
+        // Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+        // int height = (int)dimension.getHeight();
+        // int width  = (int)dimension.getWidth();
+
+        // stage.setHeight(height);
+        // stage.setWidth(width);
+
+        maze = new Mazes(5, 5);
         showMenu();
     }
 
@@ -43,31 +56,54 @@ public class main extends Application{
 
         v.getChildren().addAll(label,jouer,param);
 
+        showStage(new Scene(v), "MonsterHunter");
+    }
 
-        Scene scene = new Scene(v, 0, 0);
-        stage.setTitle("MonsterHunter");
+    public void showJouer(){
+    //     HBox h = new HBox(2);
+    //     h.setPadding(new Insets (3 , 3 , 3 , 3));
+    //     h.setAlignment(Pos.CENTER);
+    //     Button monster = new Button("Jouer le Monstre");
+    //     Button hunter = new Button("Jouer le Chasseur");
+    //     h.getChildren().addAll(monster,hunter);
+    //     showStage(new Scene(h), "MonsterHunter");
+        nextTurn(MONSTER);
+    }
+
+    public void showParam(){}
+
+    public void showMonster(){
+
+    }
+
+    public void showHunter(){}
+
+    public void showStage(Scene scene, String title){
+        stage.setTitle(title);
         stage.setScene(scene);
         stage.show();
     }
 
-     public void showJouer(){
-        HBox h = new HBox(2);
-        Button monster = new Button("Jouer le Monstre");
-        Button hunter = new Button("Jouer le Chasseur");
-        System.out.println("hfuirhoun");
-        Scene scene = new Scene(h);
-        stage.setTitle("MonsterHunter");
-        stage.setScene(scene);
-        System.out.println("hfuirhoun");
-        stage.show();
+    public void nextTurn(String player){
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("C'est au tour du " + player);
+        v.getChildren().addAll(label);
+        showStage(new Scene(v),"changement de joueur");
 
-        System.out.println("hfuirhoun");
-     }
+        v.setOnKeyPressed(e -> {
+            if(player.equals(MONSTER)){
+                showMonster();
+            }else{
+                showHunter();
+            }
+        });
+    }
 
-     public void showParam(){}
-
-     public void showMonster(){}
-
-     public void showHunter(){}
+    public void showMaze(){
+        VBox v = new VBox(maze.getRow());
+        HBox h = new HBox(maze.getCol());
+    }
     
 }
