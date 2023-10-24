@@ -15,13 +15,24 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import map.Cell;
 import map.CellInfo;
+/*
+ * BETE D'IDEE
+ * 
+ * IL FAUT METTRE UN OBJET RECTAGLE EN ATTRIBUTE A RETOURNER DANS LE MAIN OUR QU'IL PUISSENT L'AFFICHER
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ */
 
-public class Case extends Region{
+public class Case extends Rectangle{
 
     private Cell cell;
     private int rowp;
     private int colp;
-    private GraphicsContext gc;
 
     // // public static Stage stage;
 
@@ -40,11 +51,10 @@ public class Case extends Region{
     //     Application.launch(args);
     // }
 
-    public Case(Cell cell, int rowp, int colp, GraphicsContext gc){
+    public Case(Cell cell, int rowp, int colp){
         this.cell = cell;
         this.rowp = rowp;
         this.colp = colp;
-        this.gc = gc;
         showCase();
     }
 
@@ -91,8 +101,7 @@ public class Case extends Region{
     }
 
     public void showNumerotedCase(int turn){
-        // Rectangle square = createSquare();
-        createSquare();
+        Rectangle square = createSquare();
         gc.setFill(Color.LIGHTBLUE);
         
         Label l = new Label(""+turn);
@@ -101,19 +110,14 @@ public class Case extends Region{
         stack.getChildren().addAll(gc,l);
     }
 
-    public void createSquare(){
-        // Rectangle square = new Rectangle();
-        // square.setX(colp * 15.0f);
-        // square.setY(rowp * 15.0f);
-        // square.setWidth(15.0f);
-        // square.setHeight(15.0f);
+    public Rectangle createSquare(){
+        Rectangle square = new Rectangle();
+        square.setX(colp * 15.0f);
+        square.setY(rowp * 15.0f);
+        square.setWidth(15.0f);
+        square.setHeight(15.0f);
 
-        gc.setFill(Color.ORANGE);
-        gc.fillRect(colp * 15.0f, rowp * 15.0f, 20, 20);
-        gc.setStroke(Color.BLACK);
-        gc.strokeRect(colp * 15.0f, rowp * 15.0f, 20, 20);
-
-        // return square;
+        return square;
     }
     
     public void showCase(){
