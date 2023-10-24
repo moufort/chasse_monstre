@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -31,7 +32,7 @@ public class main extends Application{
         // stage.setWidth(width);
 
         maze = new Mazes(5, 5);
-        showMenu();
+        showMaze();
     }
 
     public static void main(String[] args) {
@@ -73,7 +74,7 @@ public class main extends Application{
     public void showParam(){}
 
     public void showMonster(){
-
+        showMenu();
     }
 
     public void showHunter(){}
@@ -88,11 +89,11 @@ public class main extends Application{
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
-        Label label = new Label("C'est au tour du " + player);
+        Label label = new Label("C'est au tour du " + player + "\n Appuyer sur une touche quand vous êtes prêt");
         v.getChildren().addAll(label);
         showStage(new Scene(v),"changement de joueur");
 
-        v.setOnKeyPressed(e -> {
+        v.setOnMouseClicked(e -> {
             if(player.equals(MONSTER)){
                 showMonster();
             }else{
@@ -102,8 +103,20 @@ public class main extends Application{
     }
 
     public void showMaze(){
-        VBox v = new VBox(maze.getRow());
-        HBox h = new HBox(maze.getCol());
+        VBox v = new VBox(maze.getWidth());
+        // HBox h = new HBox(maze.getHeight());
+        Canvas canvas = new Canvas (300, 300);
+
+        for(int i = 0; i<maze.getWidth(); i++){
+            for(int j = 0; j<maze.getHeight(); j++){
+                Case c = new Case(maze.getCell(i, j), i,j, canvas.getGraphicsContext2D());
+                // h.getChildren().add(c);
+            }
+            // v.getChildren().add(h);
+        }
+        v.getChildren().add(canvas);
+        showStage(new Scene(v),"Maze");
+
     }
     
 }
