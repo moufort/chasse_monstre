@@ -1,71 +1,164 @@
 package map;
+ 
+import java.util.Random;
+
 
 public class Mazes {
-    private Cell[][] cells;
-    private int row;
-    private int col;
-    
-    public Mazes(int row, int col) {
-        this.row = row;
-        this.col = col;
-        cells = new Cell[row][col];
-        for(int i = 0; i < row; i++) {
-            for(int j = 0; j < col; j++)
-                cells[i][j] = new Cell(new Coordinate(i, j));
+    private int width;
+    private int height;
+    private Cell[][] maze;
+    private Random random;
+
+    public Mazes(int width, int height) {
+        this.width = 3*width;
+        this.height = height;
+        this.maze = new Cell[2 * this.height + 1][2 * this.width + 1];
+        this.random = new Random();
+        initializeMaze();
+        generateMaze(1, 1);
+        setDistantEntryAndExit();
+    }
+    // initialise le labyrinthe avec des murs
+    private void initializeMaze() {
+        for (int i = 0; i < 2 * height + 1; i++) {
+            for (int j = 0; j < 2 * width + 1; j++) {
+                maze[i][j] = new Cell(new Coordinate(i, j));
+                maze[i][j].setInfo(CellInfo.WALL);
+            }
         }
-        
+    }
+    // génère le labyrinthe en supprimant des murs
+    private void generateMaze(int x, int y) {
+        maze[y][x].setInfo(CellInfo.EMPTY);
+        int[][] directions = {{0, 2}, {2, 0}, {0, -2}, {-2, 0}};
+        //change l'ordre des directions
+        shuffleArray(directions);
+        // pour chaque direction
+        for (int[] direction : directions) {
+            int dx = direction[1];
+            int dy = direction[0];
+            int nextX = x + dx;
+            int nextY = y + dy;
+            // si la cellule suivante est dans le labyrinthe et est un mur
+            if (nextX > 0 && nextX < 2 * width && nextY > 0 && nextY < 2 * height && maze[nextY][nextX].getState()==CellInfo.WALL) {
+                int wallX = x + dx / 2;
+                int wallY = y + dy / 2;
+                maze[wallY][wallX].setInfo(CellInfo.EMPTY);
+                generateMaze(nextX, nextY);
+            }
+        }
     }
 
+    // place l'entrée et la sortie du labyrinthe à des positions aléatoires et éloignées
+    private void setDistantEntryAndExit() {
+        int sideEntry;
+        int sideExit;
+        int xS=0;
+        int yS = 0;
+        int xE = 0;
+        int yE =0;
+        // tant que l'entrée et la sortie sont trop proches
+        do {
+            sideEntry = random.nextInt(4); // côté pour l'entrée aléatoire
+            sideExit = random.nextInt(4); // côté pour la sortie aléatoire
+            
+            // en fonction du côté obtenu, oon choisit une position aléatoire sur ce côté pour l'entrée
+            switch (sideEntry) {   
+                case 0: // Haut
+                    xS = random.nextInt(width) * 2 + 1;
+                    yS = 0;
+                    break;
+                case 1: // Droite
+                    xS = 2 * width;
+                    yS = random.nextInt(height) * 2 + 1;
+                    break;
+                case 2: // Bas
+                    xS = random.nextInt(width) * 2 + 1;
+                    yS = 2 * height;
+                    break;
+                case 3: // Gauche
+                    xS = 0;
+                    yS = random.nextInt(height) * 2 + 1;
+                    break;
+            }
+            // en fonction du côté obtenu, on choisit une position aléatoire sur ce côté pour la sortie
+            switch (sideExit) {
+                case 0: // Haut
+                    xE = random.nextInt(width) * 2 + 1;
+                    yE = 0;
+                    break;
+                case 1: // Droite
+                    xE = 2 * width;
+                    yE = random.nextInt(height) * 2 + 1;
+                    break;
+                case 2: // Bas
+                    xE = random.nextInt(width) * 2 + 1;
+                    yE = 2 * height;
+                    break;
+                case 3: // Gauche
+                    xE = 0;
+                    yE = random.nextInt(height) * 2 + 1;
+                    break;
+            }
 
-    public void showMaze() {
-        for(int i = 0; i < row; i++) {
-            for(int j = 0; j < col; j++)
-                System.out.print(cells[i][j].getState().ordinal() + " ");
+        }// tant que l'entrée et la sortie sont trop proches
+         while (Math.abs(xS - xE) < width && Math.abs(yS - yE) < height);
+
+        maze[yS][xS].setInfo(CellInfo.MONSTER); 
+        maze[yE][xE].setInfo(CellInfo.EXIT);
+    }
+
+    // melange les direction de génération du labyrinthe
+    private void shuffleArray(int[][] array) {
+        int index;
+        int tempX;
+        int tempY;
+        for (int i = array.length - 1; i > 0; i--) {
+            index = random.nextInt(i + 1);
+            tempX = array[index][0];
+            tempY = array[index][1];
+            array[index][0] = array[i][0];
+            array[index][1] = array[i][1];
+            array[i][0] = tempX;
+            array[i][1] = tempY;
+        }
+    }
+
+    // affiche le labyrinthe
+    public void printMaze() {
+        for (int i = 0; i < 2 * height + 1; i++) {
+            for (int j = 0; j < 2 * width + 1; j++) {
+                Cell c = maze[i][j];
+                if (c.getState() == CellInfo.WALL) {
+                    System.out.print( "#" ); // Red color for #
+                } else if (c.getState() == CellInfo.MONSTER) {
+                    System.out.print("\u001B[32m" + "A" + "\u001B[0m"); // Green color for entry
+                } else if (c.getState() == CellInfo.EXIT) {
+                    System.out.print("\u001B[34m" + "E" + "\u001B[0m"); // Blue color for exit
+                } else {
+                    System.out.print(" ");
+                }
+            }
             System.out.println();
-        }
+        }          
+    }
+    // retourne la cellule à la position x,y
+    public Cell getCell(int width, int height) {
+        return maze[height][width];
     }
 
-    // générer le labyrinthe qui relie la case de Monster et la case de Exit
-    public void generateMaze() {
-        setEntrance();
-        setExit();
-
-
-                
+    // retourne la largeur du labyrinthe
+    public int getWidth() {
+        return width;
     }
-
-     public Cell getCell(int row, int col) {
-        return cells[row][col];
-    }
-    // placer la case de Monster(la case entre) dans une position aléatoire
-    public void setEntrance() {
-        int row = (int)(Math.random() * getRow());
-        int col = (int)(Math.random() * getCol());
-        cells[row][col].setInfo(CellInfo.MONSTER);
-    }
-
-    // placer la case de Exit dans une position aléatoire
-    public void setExit() {
-        int row = (int)(Math.random() * getRow());
-        int col = (int)(Math.random() * getCol());
-        cells[row][col].setInfo(CellInfo.EXIT);
-    }
-
-
-
-
-    public int getRow() {
-        return row;
-    }
-
-    public int getCol() {
-        return col;
+    // retourne la hauteur du labyrinthe
+    public int getHeight() {
+        return height;
     }
 
     public static void main(String[] args) {
         Mazes mazes = new Mazes(5, 5);
-        mazes.generateMaze();
-        mazes.showMaze();
+        mazes.printMaze();
     }
 
 }
