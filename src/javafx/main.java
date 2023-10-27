@@ -31,8 +31,9 @@ public class main extends Application{
         // stage.setHeight(height);
         // stage.setWidth(width);
 
-        maze = new Mazes(5, 5);
-        showMaze();
+        // maze = new Mazes(5, 5);
+        // showMaze();
+        showMenu();
     }
 
     public static void main(String[] args) {
@@ -102,21 +103,21 @@ public class main extends Application{
         });
     }
 
-    public void showMaze(){
-        VBox v = new VBox(maze.getWidth());
-        HBox h = new HBox(maze.getHeight());
-        Canvas canvas = new Canvas (300, 300);
+    // public void showMaze(){
+    //     VBox v = new VBox(maze.getWidth());
+    //     HBox h = new HBox(maze.getHeight());
+    //     Canvas canvas = new Canvas (300, 300);
 
-        for(int i = 0; i<maze.getWidth(); i++){
-            for(int j = 0; j<maze.getHeight(); j++){
-                Case c = new Case(maze.getCell(i, j), i,j);
-                h.getChildren().add(c);
-            }
-            v.getChildren().add(h);
-        }
-        v.getChildren().add(canvas);
-        showStage(new Scene(v),"Maze");
+    //     for(int i = 0; i<maze.getWidth(); i++){
+    //         for(int j = 0; j<maze.getHeight(); j++){
+    //             Case c = new Case(maze.getCell(i, j), i,j);
+    //             h.getChildren().add(c);
+    //         }
+    //         v.getChildren().add(h);
+    //     }
+    //     v.getChildren().add(canvas);
+    //     showStage(new Scene(v),"Maze");
 
-    }
+    // }
     
 }

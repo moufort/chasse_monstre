@@ -28,28 +28,28 @@ import map.CellInfo;
  * 
  */
 
-public class Case extends Rectangle{
+public class Case extends Application{
 
     private Cell cell;
     private int rowp;
     private int colp;
 
-    // // public static Stage stage;
+    public static Stage stage;
 
-    // @Override
-    // public void start(Stage arg0) throws Exception {
-    //     stage = new Stage();
-    //     // showMonsterCase();
-    //     // showWallCase();
-    //     // showHunterCase();
-    //     // showExitCase();
-    //     // showNumerotedCase(15);
-    //     showEmptyCase();
-    // }
+    @Override
+    public void start(Stage arg0) throws Exception {
+        stage = new Stage();
+        // showMonsterCase();
+        // showWallCase();
+        showHunterCase();
+        // showExitCase();
+        // showNumerotedCase(15);
+        // showMonsterCase();
+    }
 
-    // public static void main(String[] args) {
-    //     Application.launch(args);
-    // }
+    public static void main(String[] args) {
+        Application.launch(args);
+    }
 
     public Case(Cell cell, int rowp, int colp){
         this.cell = cell;
@@ -100,20 +100,20 @@ public class Case extends Rectangle{
         stack.getChildren().addAll(square,l);
     }
 
-    public void showNumerotedCase(int turn){
-        Rectangle square = createSquare();
-        gc.setFill(Color.LIGHTBLUE);
+    // public void showNumerotedCase(int turn){
+    //     Rectangle square = createSquare();
+    //     gc.setFill(Color.LIGHTBLUE);
         
-        Label l = new Label(""+turn);
+    //     Label l = new Label(""+turn);
 
-        StackPane stack = new StackPane();
-        stack.getChildren().addAll(gc,l);
-    }
+    //     StackPane stack = new StackPane();
+    //     stack.getChildren().addAll(gc,l);
+    // }
 
     public Rectangle createSquare(){
         Rectangle square = new Rectangle();
-        square.setX(colp * 15.0f);
-        square.setY(rowp * 15.0f);
+        square.setX(150.0f);
+        square.setY(150.0f);
         square.setWidth(15.0f);
         square.setHeight(15.0f);
 
