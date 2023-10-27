@@ -1,35 +1,54 @@
 package javafx;
 
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.scene.layout.Region;
-import javafx.scene.paint.Color;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.*;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
-public class Rectangles extends Region{
+/*
+ * 
+ * 
+ * CLASSE DE TEST POUR AFFICHER DES RECTANGLES
+ * 
+ * AUCUNE VALEUR DANS LE PROJET OU LE CODE
+ * 
+ * 
+ */
+
+public class Rectangles extends Application{
 
     Rectangle square;
-    private final IntegerProperty toto = new SimpleIntegerProperty(this, "toto", 0);
-    
-    public Rectangles(int colp, int rowp){
-        // square = new Rectangle();
-        // square.setX(colp * 15.0f);
-        // square.setY(rowp * 15.0f);
-        // square.setWidth(15.0f);
-        // square.setHeight(15.0f);
-        // square.setFill(Color.RED);
-        setStyle("-fx-background-color: red;");
+
+    @Override
+    public void start(Stage arg0) throws Exception {
+        Stage stage = new Stage();
+
+        VBox v = new VBox();
+
+        Rectangle r = createSquare();
+
+        v.getChildren().add(r);
+
+        Scene scene = new Scene(v);
+        stage.setTitle("Test");
+        stage.setScene(scene);
+        stage.show();
     }
 
-    public final void setToto(final int value) {
-        toto.set(value);
+    public static void main(String[] args) {
+        Application.launch(args);
     }
- 
-    public final int getToto() {
-        return toto.get();
-    }
- 
-    public final IntegerProperty totoProperty() {
-        return toto;
+
+    public Rectangle createSquare(){
+        Rectangle square = new Rectangle();
+        square.setX(150.0f);
+        square.setY(150.0f);
+        square.setWidth(150.0f);
+        square.setHeight(150.0f);
+
+        square.setFill(Color.BLUE);
+        return square;
     }
 }

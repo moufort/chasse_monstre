@@ -1,86 +1,52 @@
 package javafx;
 
-import javafx.application.Application;
 import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import map.Cell;
 import map.CellInfo;
+
 /*
- * BETE D'IDEE
  * 
- * IL FAUT METTRE UN OBJET RECTAGLE EN ATTRIBUTE A RETOURNER DANS LE MAIN OUR QU'IL PUISSENT L'AFFICHER
- * 
- * 
- * 
- * 
- * 
- * 
+ * CLASSE QUI RENVOIT UN RECTANGLE SERVANTS à AFFICHER UNE CASE
  * 
  */
 
-public class Case extends Application{
+public class Case{
 
     private Cell cell;
-    private int rowp;
-    private int colp;
 
-    public static Stage stage;
-
-    @Override
-    public void start(Stage arg0) throws Exception {
-        stage = new Stage();
-        // showMonsterCase();
-        // showWallCase();
-        showHunterCase();
-        // showExitCase();
-        // showNumerotedCase(15);
-        // showMonsterCase();
-    }
-
-    public static void main(String[] args) {
-        Application.launch(args);
-    }
-
-    public Case(Cell cell, int rowp, int colp){
+    public Case(Cell cell){
         this.cell = cell;
-        this.rowp = rowp;
-        this.colp = colp;
-        showCase();
     }
 
-    public void showEmptyCase(){
+    public static Node showEmptyCase(){
         Rectangle square = createSquare();
         square.setFill(Color.LIGHTBLUE);
+        return square;
     }
 
-    public void showWallCase(){
+    public static Node showWallCase(){
         Rectangle square = createSquare();
         square.setFill(Color.GREY);
+        return square;
     }
 
-    public void showMonsterCase(){
+    public static Node showMonsterCase(){
         Rectangle square = createSquare();
         square.setFill(Color.LIGHTBLUE);
         
         Label l = new Label("M");
-        // l.setStyle("");
 
         StackPane stack = new StackPane();
         stack.getChildren().addAll(square,l);
+        return stack;
 
     }
 
-    public void showHunterCase(){
+    public static Node showHunterCase(){
         Rectangle square = createSquare();
         square.setFill(Color.LIGHTBLUE);
         
@@ -88,9 +54,10 @@ public class Case extends Application{
 
         StackPane stack = new StackPane();
         stack.getChildren().addAll(square,l);
+        return stack;
     }
 
-    public void showExitCase(){
+    public static Node showExitCase(){
         Rectangle square = createSquare();
         square.setFill(Color.LIGHTBLUE);
         
@@ -98,9 +65,10 @@ public class Case extends Application{
 
         StackPane stack = new StackPane();
         stack.getChildren().addAll(square,l);
+        return stack;
     }
 
-    // public void showNumerotedCase(int turn){
+    // public static Node showNumerotedCase(int turn){
     //     Rectangle square = createSquare();
     //     gc.setFill(Color.LIGHTBLUE);
         
@@ -108,29 +76,45 @@ public class Case extends Application{
 
     //     StackPane stack = new StackPane();
     //     stack.getChildren().addAll(gc,l);
+        // return stack;
     // }
 
-    public Rectangle createSquare(){
+    public static Node showUnknowCase(){
+        Rectangle square = createSquare();
+        square.setFill(Color.BLACK);
+        return square;
+    }
+
+    public static Rectangle createSquare(){
         Rectangle square = new Rectangle();
-        square.setX(150.0f);
-        square.setY(150.0f);
-        square.setWidth(15.0f);
-        square.setHeight(15.0f);
+        square.setX(0);
+        square.setY(0);
+        square.setWidth(50.0f);
+        square.setHeight(50.0f);
 
         return square;
     }
     
-    public void showCase(){
+    public Node showCase(){
+        Node n;
         if(cell.getState().equals(CellInfo.EMPTY)){
-            showEmptyCase();
+            n = showEmptyCase();
         }else if(cell.getState().equals(CellInfo.WALL)){
-            showWallCase();
+            n = showWallCase();
         }else if(cell.getState().equals(CellInfo.MONSTER)){
-            showMonsterCase();
+            n = showMonsterCase();
         }else if(cell.getState().equals(CellInfo.HUNTER)){
-            showHunterCase();
+            n = showHunterCase();
         }else if(cell.getState().equals(CellInfo.EXIT)){
-            showExitCase();
+            n = showExitCase();
+        }else{
+            n = showUnknowCase();
         }
+
+        n.setOnMouseClicked(e -> {
+            System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
+        });
+
+        return n;
     }
 }

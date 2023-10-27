@@ -4,24 +4,26 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import map.Mazes;
-import java.awt.Dimension;
+
+/*
+ * 
+ * CLASSE PRINCIPALE, EQUIVALENT AU MENU
+ * 
+ */
 public class main extends Application{
 
-    public static Stage stage;
+    private static Stage stage = new Stage();
     private final String MONSTER = "Monster";
     private final String HUNTER = "Hunter";
     private Mazes maze;
 
     @Override
     public void start(Stage arg0) throws Exception {
-        stage = new Stage();
 
 
         // Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
@@ -31,9 +33,10 @@ public class main extends Application{
         // stage.setHeight(height);
         // stage.setWidth(width);
 
-        // maze = new Mazes(5, 5);
-        // showMaze();
-        showMenu();
+        maze = new Mazes(3, 3);
+        maze.printMaze();
+        showMaze(MONSTER);
+        // showMenu();
     }
 
     public static void main(String[] args) {
@@ -75,7 +78,7 @@ public class main extends Application{
     public void showParam(){}
 
     public void showMonster(){
-        showMenu();
+        showMaze(MONSTER);
     }
 
     public void showHunter(){}
@@ -103,7 +106,7 @@ public class main extends Application{
         });
     }
 
-    // public void showMaze(){
+    // public void showMaze(String player){
     //     VBox v = new VBox(maze.getWidth());
     //     HBox h = new HBox(maze.getHeight());
     //     Canvas canvas = new Canvas (300, 300);
@@ -119,5 +122,12 @@ public class main extends Application{
     //     showStage(new Scene(v),"Maze");
 
     // }
+
+    public void showMaze(String player){
+        Maze m = new Maze(maze);
+        VBox v = m.GraphicMazes(player, maze);
+        Scene scene = new Scene(v);
+        showStage(scene, player);
+    }
     
 }

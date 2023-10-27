@@ -2,3 +2,4 @@ bin
 target
 .classpath
 .project
+lib/javafx-sdk-17.0.9
