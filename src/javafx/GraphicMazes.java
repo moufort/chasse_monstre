@@ -11,48 +11,39 @@ import map.Mazes;
  * 
  */
 
-public class Maze {
+public class GraphicMazes {
 
     private Mazes maze;
 
-    public Maze(Mazes maze){
+    public GraphicMazes(Mazes maze){
         this.maze = maze;
     }
     
-    public VBox GraphicMazes(String player, Mazes maze){
+    public VBox makeGraphicMazes(String player, Mazes maze){
         VBox v;
         if(player.equals("Monster")){
-            v = GraphicMazesMonster();
+            v = makeGraphicMazesMonster();
         }else{
-            v = GraphicMazesHunter();
+            v = makeGraphicMazesHunter();
         }
 
         return v;
     }
 
-    public VBox GraphicMazesMonster(){
+    public VBox makeGraphicMazesMonster(){
         VBox v = new VBox();
         HBox h;
-        for(int i = 0; i < maze.getHeight(); i++){
+        for(int i = 0; i < 2 * maze.getHeight() + 1; i++){
             h = new HBox();
-            for(int j = 0 ;j < maze.getWidth(); j++){
-                // System.out.println("2 CHECK");
+            for(int j = 0 ;j < 2 * maze.getWidth() + 1; j++){
                 h.getChildren().add(new Case(maze.getCell(j,i)).showCase());
-                // h.getChildren().get(j).setOnMouseClicked(e -> {
-                //     // Stage stage = new Stage();
-                //     System.out.println(e.getTarget());
-                //     // stage.setTitle("Test");
-                //     // stage.setScene(new Scene(new Label(e.toString())));
-                //     // stage.show();
-                // });
             }
-            System.out.println("1 CHECK");
             v.getChildren().add(h);
         }
         return v;
     }
 
-    public VBox GraphicMazesHunter(){
+    public VBox makeGraphicMazesHunter(){
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < maze.getHeight(); i++){

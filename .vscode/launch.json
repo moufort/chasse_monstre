@@ -11,14 +11,6 @@
         },
         {
             "type": "java",
-            "name": "Case",
-            "request": "launch",
-            "mainClass": "javafx.Case",
-            "projectName": "H4_SAE3A_367b6c9f",
-            "vmArgs": " --module-path lib/javafx-sdk-17.0.9/lib --add-modules=javafx.controls,javafx.fxml"
-        },
-        {
-            "type": "java",
             "name": "main",
             "request": "launch",
             "mainClass": "javafx.main",

@@ -1,5 +1,7 @@
 package javafx;
 
+import java.awt.Dimension;
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -27,8 +29,8 @@ public class main extends Application{
 
 
         // Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
-        // int height = (int)dimension.getHeight();
-        // int width  = (int)dimension.getWidth();
+        // double height = dimension.getHeight();
+        // double width  = dimension.getWidth();
 
         // stage.setHeight(height);
         // stage.setWidth(width);
@@ -124,8 +126,8 @@ public class main extends Application{
     // }
 
     public void showMaze(String player){
-        Maze m = new Maze(maze);
-        VBox v = m.GraphicMazes(player, maze);
+        GraphicMazes m = new GraphicMazes(maze);
+        VBox v = m.makeGraphicMazes(player, maze);
         Scene scene = new Scene(v);
         showStage(scene, player);
     }
