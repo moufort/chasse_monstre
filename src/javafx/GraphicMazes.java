@@ -15,10 +15,16 @@ public class GraphicMazes {
 
     private Mazes maze;
 
+    /*
+     * Permet d'initialiser une instance de la classe
+     */
     public GraphicMazes(Mazes maze){
         this.maze = maze;
     }
     
+    /*
+     *  Permet de choisir quel vue afficher, mostre ou hunter
+     */
     public VBox makeGraphicMazes(String player, Mazes maze){
         VBox v;
         if(player.equals("Monster")){
@@ -30,6 +36,9 @@ public class GraphicMazes {
         return v;
     }
 
+    /*
+     * Permet d'afficher la vue du monstre
+     */
     public VBox makeGraphicMazesMonster(){
         VBox v = new VBox();
         HBox h;
@@ -43,6 +52,10 @@ public class GraphicMazes {
         return v;
     }
 
+    /*
+     *  Permet d'afficher la vue du Hunter
+     * (PEUT ETRE FUSIONNABLE AVEC LA FONCTION CI DESSUS)
+     */
     public VBox makeGraphicMazesHunter(){
         VBox v = new VBox();
         HBox h;

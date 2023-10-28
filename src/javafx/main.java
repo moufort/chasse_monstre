@@ -1,7 +1,5 @@
 package javafx;
 
-import java.awt.Dimension;
-
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -24,6 +22,10 @@ public class main extends Application{
     private final String HUNTER = "Hunter";
     private Mazes maze;
 
+    /*
+     *  C'est le code qui est éxecuter au lancement du programme
+     *  Il affiche le menu et initialize des labyrinthe pour les test pour l'instant (Je ferai la vrai javadoc plus tard)
+     */
     @Override
     public void start(Stage arg0) throws Exception {
 
@@ -41,10 +43,16 @@ public class main extends Application{
         // showMenu();
     }
 
+    /*
+     * Permet de lancer le jeu
+     */
     public static void main(String[] args) {
         Application.launch(args);
     }
 
+    /*
+     * Permet d'afficher le menu de départ
+     */
     public void showMenu(){
         
         VBox v = new VBox(3);
@@ -66,6 +74,9 @@ public class main extends Application{
         showStage(new Scene(v), "MonsterHunter");
     }
 
+    /*
+     * Permet de jouer une partie
+     */
     public void showJouer(){
     //     HBox h = new HBox(2);
     //     h.setPadding(new Insets (3 , 3 , 3 , 3));
@@ -77,20 +88,37 @@ public class main extends Application{
         nextTurn(MONSTER);
     }
 
+    /*
+     * Permet d'afficher la section paramétre du menu
+     */
     public void showParam(){}
 
+    /*
+     * Permet de montrer le jeu du monstre
+     */
     public void showMonster(){
         showMaze(MONSTER);
     }
 
-    public void showHunter(){}
+    /*
+     * Permet de montrer le jeu du chasseur
+     */
+    public void showHunter(){
+        showMaze(HUNTER);
+    }
 
+    /*
+     * Permet d'afficher une scene et un titre à l'écran
+     */
     public void showStage(Scene scene, String title){
         stage.setTitle(title);
         stage.setScene(scene);
         stage.show();
     }
 
+    /*
+     * Permet le changement de joueur aprés que l'un est joué son tour
+     */
     public void nextTurn(String player){
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
@@ -125,6 +153,9 @@ public class main extends Application{
 
     // }
 
+    /*
+     * Permet d'afficher un labyrinthe
+     */
     public void showMaze(String player){
         GraphicMazes m = new GraphicMazes(maze);
         VBox v = m.makeGraphicMazes(player, maze);
