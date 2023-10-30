@@ -125,7 +125,9 @@ public class Mazes {
     }
 
     // affiche le labyrinthe
-    public void printMaze() {
+    // retourne les coordonnées du monster
+    public Coordinate printMaze() {
+        Coordinate res = new Coordinate(0, 0);
         for (int i = 0; i < 2 * height + 1; i++) {
             for (int j = 0; j < 2 * width + 1; j++) {
                 Cell c = maze[i][j];
@@ -133,6 +135,7 @@ public class Mazes {
                     System.out.print( "#" ); // Red color for #
                 } else if (c.getState() == CellInfo.MONSTER) {
                     System.out.print("\u001B[32m" + "A" + "\u001B[0m"); // Green color for entry
+                    res = c.getCoordinate();
                 } else if (c.getState() == CellInfo.EXIT) {
                     System.out.print("\u001B[34m" + "E" + "\u001B[0m"); // Blue color for exit
                 } else {
@@ -141,6 +144,7 @@ public class Mazes {
             }
             System.out.println();
         }          
+        return res;
     }
     // retourne la cellule à la position x,y
     public Cell getCell(int width, int height) {
