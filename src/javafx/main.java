@@ -45,8 +45,7 @@ public class main extends Application{
         // stage.setWidth(width);
 
         maze = new Mazes(3, 3);
-        maze.printMaze();
-        monster = new Monster();
+        monster = new Monster(maze.printMaze());
         monster.initialize(maze);
         turn = MONSTER;
         showJouer();

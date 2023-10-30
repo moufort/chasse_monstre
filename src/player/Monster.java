@@ -10,6 +10,11 @@ import map.Mazes;
 public class Monster extends Player {
     boolean[][] maze;
 
+    public Monster(Coordinate coord) {
+        super();
+        this.coord = coord;
+    }
+
     public void initialize(boolean[][] maze) {
         this.maze =  maze;
     }
@@ -31,12 +36,12 @@ public class Monster extends Player {
      * @return un tableau de boolean à 2 dimenssions où true correspond à WALL et false correspond à EMPTY
      */
     public boolean[][] toMonsterTab(Mazes maze) {
-        boolean[][] res = new boolean[2 * maze.getWidth() + 1][2 * maze.getHeight() + 1];
+        boolean[][] res = new boolean[2 * maze.getHeight() + 1][2 * maze.getWidth() + 1];
         for (int i = 0; i < 2 * maze.getWidth() + 1; i++) {
             for (int j = 0; j < 2 * maze.getHeight() + 1; j++) {
                 if (maze.getCell(i, j).getState().equals(CellInfo.WALL)) {
-                    res[i][j] = true;
-                } else res[i][j] = false;
+                    res[j][i] = true;
+                } else res[j][i] = false;
             }
         }
         return res;
@@ -53,10 +58,10 @@ public class Monster extends Player {
      */
     public Coordinate play() {
         ArrayList<Integer> moveList = new ArrayList<>(); 
-        if (coord.getRow() != maze[0].length && maze[coord.getRow()+1][coord.getCol()]) moveList.add(0);
-        if (coord.getCol() != maze.length && maze[coord.getRow()][coord.getCol()+1]) moveList.add(1);
-        if (coord.getRow() != 0 && maze[coord.getRow()-1][coord.getCol()]) moveList.add(2);
-        if (coord.getCol() != 0 && maze[coord.getRow()][coord.getCol()-1]) moveList.add(3);
+        if (coord.getRow() != maze.length-1 && !maze[coord.getRow()+1][coord.getCol()]) moveList.add(0);
+        if (coord.getCol() != maze[0].length-1 && !maze[coord.getRow()][coord.getCol()+1]) moveList.add(1);
+        if (coord.getRow() != 0 && !maze[coord.getRow()-1][coord.getCol()]) moveList.add(2);
+        if (coord.getCol() != 0 && !maze[coord.getRow()][coord.getCol()-1]) moveList.add(3);
 
         Random r = new Random();
         switch (moveList.get(r.nextInt(moveList.size()))) {
@@ -69,10 +74,12 @@ public class Monster extends Player {
             case 2:
                 setCoord(new Coordinate(coord.getRow()-1, coord.getCol()));
                 break;
-            default:
+            case 3:
                 setCoord(new Coordinate(coord.getRow(), coord.getCol()-1));
                 break;
         }
+
+        System.out.println(coord.getCol() + " " + coord.getRow());
 
         return coord;
     }
