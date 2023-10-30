@@ -44,14 +44,19 @@ public class Monster extends Player {
 
     /**Choisi une coordonnée pour le monstre qui lui permettra de bouger
      * (aléatoire pour le moment)
+     * Keycodes : 
+     *  0 = case du bas
+     *  1 = case de droite
+     *  2 = case du haut
+     *  3 = case de gauche
      * @return la coordonnée choisie par le monstre
      */
     public Coordinate play() {
         ArrayList<Integer> moveList = new ArrayList<>(); 
-        if (coord.getRow() != maze[0].length && maze[coord.getRow()+1][coord.getCol()]) moveList.add(0); //Case du bas
-        if (coord.getCol() != maze.length && maze[coord.getRow()][coord.getCol()+1]) moveList.add(1); //Case de droite
-        if (coord.getRow() != 0 && maze[coord.getRow()-1][coord.getCol()]) moveList.add(2); //Case du haut
-        if (coord.getCol() != 0 && maze[coord.getRow()][coord.getCol()-1]) moveList.add(3); //Case de gauche
+        if (coord.getRow() != maze[0].length && maze[coord.getRow()+1][coord.getCol()]) moveList.add(0);
+        if (coord.getCol() != maze.length && maze[coord.getRow()][coord.getCol()+1]) moveList.add(1);
+        if (coord.getRow() != 0 && maze[coord.getRow()-1][coord.getCol()]) moveList.add(2);
+        if (coord.getCol() != 0 && maze[coord.getRow()][coord.getCol()-1]) moveList.add(3);
 
         Random r = new Random();
         switch (moveList.get(r.nextInt(moveList.size()))) {
