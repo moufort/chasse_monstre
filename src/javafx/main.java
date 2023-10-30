@@ -22,7 +22,9 @@ public class main extends Application{
     private static Stage stage = new Stage();
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
+
     private static String turn;
+    private static boolean aJouer;
 
     private static Monster monster;
     private Mazes maze;
@@ -47,7 +49,7 @@ public class main extends Application{
         monster = new Monster();
         monster.initialize(maze);
         turn = MONSTER;
-        showMaze();
+        showJouer();
         // showMenu();
     }
 
@@ -93,6 +95,12 @@ public class main extends Application{
     //     Button hunter = new Button("Jouer le Chasseur");
     //     h.getChildren().addAll(monster,hunter);
     //     showStage(new Scene(h), "MonsterHunter");
+        if(aJouer == false){
+            showMaze(turn);
+        }else{
+            
+        }
+        showMaze(turn);
         nextTurn(MONSTER);
     }
 
@@ -105,14 +113,14 @@ public class main extends Application{
      * Permet de montrer le jeu du monstre
      */
     public void showMonster(){
-        showMaze();
+        showMaze(turn);
     }
 
     /*
      * Permet de montrer le jeu du chasseur
      */
     public void showHunter(){
-        showMaze();
+        showMaze(turn);
     }
 
     /*
@@ -144,29 +152,12 @@ public class main extends Application{
         });
     }
 
-    // public void showMaze(String player){
-    //     VBox v = new VBox(maze.getWidth());
-    //     HBox h = new HBox(maze.getHeight());
-    //     Canvas canvas = new Canvas (300, 300);
-
-    //     for(int i = 0; i<maze.getWidth(); i++){
-    //         for(int j = 0; j<maze.getHeight(); j++){
-    //             Case c = new Case(maze.getCell(i, j), i,j);
-    //             h.getChildren().add(c);
-    //         }
-    //         v.getChildren().add(h);
-    //     }
-    //     v.getChildren().add(canvas);
-    //     showStage(new Scene(v),"Maze");
-
-    // }
-
     /*
      * Permet d'afficher un labyrinthe
      */
-    public void showMaze(){
+    public void showMaze(String player){
         GraphicMazes m = new GraphicMazes(maze);
-        VBox v = m.makeGraphicMazes(maze);
+        VBox v = m.makeGraphicMazes(player, maze);
         Scene scene = new Scene(v);
         showStage(scene, "bite");
     }

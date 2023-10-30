@@ -164,6 +164,10 @@ public class Case{
 
         n.setOnMouseClicked(e -> {
             System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
+            if(main.getTurn().equals(main.MONSTER)){
+                System.out.println("5");
+                main.getMonster().play();
+            }
         });
 
         return n;

@@ -2,10 +2,7 @@ package javafx;
 
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import map.Coordinate;
 import map.Mazes;
-import map.Cell;
-import player.Player;
 
 /*
  * 
@@ -28,9 +25,9 @@ public class GraphicMazes {
     /*
      *  Permet de choisir quel vue afficher, mostre ou hunter
      */
-    public VBox makeGraphicMazes(Mazes maze){
+    public VBox makeGraphicMazes(String player, Mazes maze){
         VBox v;
-        if(main.getTurn().equals(main.MONSTER)){
+        if(player.equals("Monster")){
             v = makeGraphicMazesMonster();
         }else{
             v = makeGraphicMazesHunter();
@@ -48,12 +45,7 @@ public class GraphicMazes {
         for(int i = 0; i < 2 * maze.getHeight() + 1; i++){
             h = new HBox();
             for(int j = 0 ;j < 2 * maze.getWidth() + 1; j++){
-                if(main.getMonster().getMaze()[j][i]){
-                    h.getChildren().add(new Case(maze.getCell(j,i)).showCase());
-                }else{
-                    h.getChildren().add(new Case(new Cell(new Coordinate(j,i))).showCase());
-                }
-                
+                h.getChildren().add(new Case(maze.getCell(j,i)).showCase());
             }
             v.getChildren().add(h);
         }
