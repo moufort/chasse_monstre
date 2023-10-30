@@ -1,5 +1,6 @@
 package player;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 import map.CellInfo;
@@ -7,9 +8,16 @@ import map.Coordinate;
 import map.Mazes;
 
 public class Monster extends Player {
-    public void initialize(boolean[][] maze) {
+    boolean[][] maze;
 
+    public void initialize(boolean[][] maze) {
+        this.maze =  maze;
     }
+
+    public void initialize(Mazes maze) {
+        initialize(toMonsterTab(maze));
+    }
+
     public void setCoord(Coordinate coord) {
         this.coord = coord;
     }
@@ -39,15 +47,28 @@ public class Monster extends Player {
      * @return la coordonnée choisie par le monstre
      */
     public Coordinate play() {
+        ArrayList<Integer> moveList = new ArrayList<>(); 
+        if (coord.getRow() != maze[0].length && maze[coord.getRow()+1][coord.getCol()]) moveList.add(0); //Case du bas
+        if (coord.getCol() != maze.length && maze[coord.getRow()][coord.getCol()+1]) moveList.add(1); //Case de droite
+        if (coord.getRow() != 0 && maze[coord.getRow()-1][coord.getCol()]) moveList.add(2); //Case du haut
+        if (coord.getCol() != 0 && maze[coord.getRow()][coord.getCol()-1]) moveList.add(3); //Case de gauche
+
         Random r = new Random();
-        switch (r.nextInt(4)) {
+        switch (moveList.get(r.nextInt(moveList.size()))) {
             case 0:
-            return new Coordinate(coord.getRow()-1, coord.getCol());
+                setCoord(new Coordinate(coord.getRow()+1, coord.getCol()));
+                break;
             case 1:
-            return new Coordinate(coord.getRow(), coord.getCol()-1);
+                setCoord(new Coordinate(coord.getRow(), coord.getCol()+1));
+                break;
             case 2:
-            return new Coordinate(coord.getRow()+1, coord.getCol());
+                setCoord(new Coordinate(coord.getRow()-1, coord.getCol()));
+                break;
+            default:
+                setCoord(new Coordinate(coord.getRow(), coord.getCol()-1));
+                break;
         }
-        return new Coordinate(coord.getRow(), coord.getCol()+1);
+
+        return coord;
     }
 }

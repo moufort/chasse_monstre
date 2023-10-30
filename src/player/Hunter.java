@@ -12,10 +12,7 @@ public class Hunter extends Player {
         m = new Mazes(nbRows, nbCols);
     }
 
-    boolean shoot(Coordinate coord) {
-        if(monster.getCoord() == ) {
-
-        }
-        return true;
+    public boolean shoot(Coordinate coord) {
+        return false;
     }
 }
