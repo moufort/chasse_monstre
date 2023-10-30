@@ -23,6 +23,9 @@ public class main extends Application{
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
 
+    private static int nbTurn = 0;
+    private GraphicMazes m;
+
     private static String turn;
     private static boolean aJouer;
 
@@ -46,6 +49,7 @@ public class main extends Application{
 
         maze = new Mazes(3, 3);
         monster = new Monster(maze.printMaze());
+        m = new GraphicMazes(maze);
         monster.initialize(maze);
         turn = MONSTER;
         showJouer();
@@ -75,6 +79,7 @@ public class main extends Application{
         if(aJouer == false){
             showMaze(turn);
         }else{
+            aJouer = false;
             
         }
         showMaze(turn);
@@ -119,10 +124,9 @@ public class main extends Application{
      * Permet d'afficher un labyrinthe
      */
     public void showMaze(String player){
-        GraphicMazes m = new GraphicMazes(maze);
-        VBox v = m.makeGraphicMazes(player, maze);
-        Scene scene = new Scene(v);
-        showStage(scene, "bite");
+        VBox v = m.makeGraphicMazes(player);
+        // Scene scene = new Scene(v);
+        // showStage(scene, "bite");
     }
 
     public static Monster getMonster() {
@@ -133,6 +137,17 @@ public class main extends Application{
         return turn;
     }
 
+    public static int getNbTurn() {
+        return nbTurn;
+    }
+
+    public static void setNbTurn(int nbTurn) {
+        main.nbTurn = nbTurn;
+    }
+
+    public static void setaJouer(boolean aJouer) {
+        main.aJouer = aJouer;
+    }
 
     ////////////////////// Fonctions D'affichage ///////////////////////////////////////
 

@@ -18,12 +18,14 @@ import map.Coordinate;
 public class Case{
 
     private Cell cell;
+    private GraphicMazes gm;
 
     /*
      * Permet d'initialiser une case
      */
-    public Case(Cell cell){
+    public Case(Cell cell, GraphicMazes gm){
         this.cell = cell;
+        this.gm = gm;
     }
 
     /*
@@ -89,16 +91,16 @@ public class Case{
     /*
      *  Permet de retourner une Case déssiner pour des case numeroter
      */
-    // public static Node showNumerotedCase(int turn){
-    //     Rectangle square = createSquare();
-    //     gc.setFill(Color.LIGHTBLUE);
+    public static Node showNumerotedCase(int turn){
+        Rectangle square = createSquare();
+        square.setFill(Color.LIGHTBLUE);
         
-    //     Label l = new Label(""+turn);
+        Label l = new Label(""+turn);
 
-    //     StackPane stack = new StackPane();
-    //     stack.getChildren().addAll(gc,l);
-        // return stack;
-    // }
+        StackPane stack = new StackPane();
+        stack.getChildren().addAll(square, l);
+        return stack;
+    }
 
     /*
      * Permet de retourner une Case déssiner pour des case inconnus
@@ -127,22 +129,12 @@ public class Case{
      */
     public Node showCase(){
         Node n;
-        // if(cell.getState().equals(CellInfo.EMPTY)){
-        //     n = showEmptyCase();
-        // }else if(cell.getState().equals(CellInfo.WALL)){
-        //     n = showWallCase();
-        // }else if(cell.getState().equals(CellInfo.MONSTER)){
-        //     n = showMonsterCase();
-        // }else if(cell.getState().equals(CellInfo.HUNTER)){
-        //     n = showHunterCase();
-        // }else if(cell.getState().equals(CellInfo.EXIT)){
-        //     n = showExitCase();
-        // }else{
-        //     n = showUnknowCase();
-        // }
 
         switch (cell.getState()) {
             case EMPTY:
+                if(cell.getMonsterTurn() > 0 ){
+                    n = showNumerotedCase(cell.getMonsterTurn());
+                }
                 n = showEmptyCase();
                 break;
             case WALL:
@@ -165,8 +157,11 @@ public class Case{
         n.setOnMouseClicked(e -> {
             System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
             if(main.getTurn().equals(main.MONSTER)){
-                System.out.println("5");
+                Coordinate c = new Coordinate(main.getMonster().getCoord().getRow(), main.getMonster().getCoord().getCol());
                 main.getMonster().play();
+                gm.modifyLabyrinthe(c);
+                main.setaJouer(true);
+                gm.makeGraphicMazes(main.MONSTER);
             }
         });
 

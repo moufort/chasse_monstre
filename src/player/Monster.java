@@ -26,6 +26,10 @@ public class Monster extends Player {
     public void setCoord(Coordinate coord) {
         this.coord = coord;
     }
+
+    public Coordinate getCoord() {
+        return this.coord;
+    }
     
     public void move(Coordinate coord) {
         setCoord(coord);
@@ -79,7 +83,7 @@ public class Monster extends Player {
                 break;
         }
 
-        System.out.println(coord.getCol() + " " + coord.getRow());
+        System.out.println("Monster coordonnée :  collonne : " + coord.getCol() + "   ligne :  " + coord.getRow());
 
         return coord;
     }
