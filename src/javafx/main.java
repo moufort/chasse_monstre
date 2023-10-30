@@ -60,29 +60,7 @@ public class main extends Application{
         Application.launch(args);
     }
 
-    /*
-     * Permet d'afficher le menu de départ
-     */
-    public void showMenu(){
-        
-        VBox v = new VBox(3);
-        v.setPadding(new Insets (3 , 3 , 3 , 3));
-        v.setAlignment(Pos.CENTER);
-        Label label = new Label("Menu");
-        Button jouer = new Button("Jouer");
-        Button param = new Button("Paramétre");
-
-        jouer.setOnMousePressed(e -> {
-            showJouer();
-        });
-        param.setOnMouseClicked(e -> {
-            showParam();
-        });
-
-        v.getChildren().addAll(label,jouer,param);
-
-        showStage(new Scene(v), "MonsterHunter");
-    }
+    
 
     /*
      * Permet de jouer une partie
@@ -105,11 +83,6 @@ public class main extends Application{
     }
 
     /*
-     * Permet d'afficher la section paramétre du menu
-     */
-    public void showParam(){}
-
-    /*
      * Permet de montrer le jeu du monstre
      */
     public void showMonster(){
@@ -121,15 +94,6 @@ public class main extends Application{
      */
     public void showHunter(){
         showMaze(turn);
-    }
-
-    /*
-     * Permet d'afficher une scene et un titre à l'écran
-     */
-    public void showStage(Scene scene, String title){
-        stage.setTitle(title);
-        stage.setScene(scene);
-        stage.show();
     }
 
     /*
@@ -168,5 +132,46 @@ public class main extends Application{
 
     public static String getTurn() {
         return turn;
+    }
+
+
+    ////////////////////// Fonctions D'affichage ///////////////////////////////////////
+
+    /*
+     * Permet d'afficher la section paramétre du menu
+     */
+    public void showParam(){}
+
+    /*
+     * Permet d'afficher une scene et un titre à l'écran
+     */
+    public void showStage(Scene scene, String title){
+        stage.setTitle(title);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    /*
+     * Permet d'afficher le menu de départ
+     */
+    public void showMenu(){
+        
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("Menu");
+        Button jouer = new Button("Jouer");
+        Button param = new Button("Paramétre");
+
+        jouer.setOnMousePressed(e -> {
+            showJouer();
+        });
+        param.setOnMouseClicked(e -> {
+            showParam();
+        });
+
+        v.getChildren().addAll(label,jouer,param);
+
+        showStage(new Scene(v), "MonsterHunter");
     }
 }
