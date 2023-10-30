@@ -31,9 +31,9 @@ public class Monster extends Player {
      * @return un tableau de boolean à 2 dimenssions où true correspond à WALL et false correspond à EMPTY
      */
     public boolean[][] toMonsterTab(Mazes maze) {
-        boolean[][] res = new boolean[maze.getWidth()][maze.getHeight()];
-        for (int i = 0; i < maze.getWidth(); i++) {
-            for (int j = 0; j < maze.getHeight(); j++) {
+        boolean[][] res = new boolean[2 * maze.getWidth() + 1][2 * maze.getHeight() + 1];
+        for (int i = 0; i < 2 * maze.getWidth() + 1; i++) {
+            for (int j = 0; j < 2 * maze.getHeight() + 1; j++) {
                 if (maze.getCell(i, j).getState().equals(CellInfo.WALL)) {
                     res[i][j] = true;
                 } else res[i][j] = false;
@@ -71,4 +71,10 @@ public class Monster extends Player {
 
         return coord;
     }
+
+    public boolean[][] getMaze() {
+        return maze;
+    }
+
+    
 }

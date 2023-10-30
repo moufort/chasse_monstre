@@ -9,6 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import map.Mazes;
+import player.Monster;
+import player.Player;
 
 /*
  * 
@@ -18,8 +20,11 @@ import map.Mazes;
 public class main extends Application{
 
     private static Stage stage = new Stage();
-    private final String MONSTER = "Monster";
-    private final String HUNTER = "Hunter";
+    public static final String MONSTER = "Monster";
+    public static final String HUNTER = "Hunter";
+    private static String turn;
+
+    private static Monster monster;
     private Mazes maze;
 
     /*
@@ -39,7 +44,10 @@ public class main extends Application{
 
         maze = new Mazes(3, 3);
         maze.printMaze();
-        showMaze(MONSTER);
+        monster = new Monster();
+        monster.initialize(maze);
+        turn = MONSTER;
+        showMaze();
         // showMenu();
     }
 
@@ -97,14 +105,14 @@ public class main extends Application{
      * Permet de montrer le jeu du monstre
      */
     public void showMonster(){
-        showMaze(MONSTER);
+        showMaze();
     }
 
     /*
      * Permet de montrer le jeu du chasseur
      */
     public void showHunter(){
-        showMaze(HUNTER);
+        showMaze();
     }
 
     /*
@@ -156,11 +164,18 @@ public class main extends Application{
     /*
      * Permet d'afficher un labyrinthe
      */
-    public void showMaze(String player){
+    public void showMaze(){
         GraphicMazes m = new GraphicMazes(maze);
-        VBox v = m.makeGraphicMazes(player, maze);
+        VBox v = m.makeGraphicMazes(maze);
         Scene scene = new Scene(v);
-        showStage(scene, player);
+        showStage(scene, "bite");
     }
-    
+
+    public static Monster getMonster() {
+        return monster;
+    }
+
+    public static String getTurn() {
+        return turn;
+    }
 }
