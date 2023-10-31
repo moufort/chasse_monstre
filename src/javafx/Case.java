@@ -129,7 +129,7 @@ public class Case{
     public Node showCase(){
         Node n;
 
-        if(cell.getState() == null){
+        if(cell == null || cell.getState() == null){
             n = showUnknowCase();
         }else{
            switch (cell.getState()) {
@@ -170,7 +170,7 @@ public class Case{
                 gm.makeGraphicMazes(Game.MONSTER);
             }else{
                 c = this.cell.getCoordinate();
-                if(Game.getHunter().shoot(c)) ;
+                if(Game.getHunter().shoot(c)) gm.modifyHunterLabyrinthe(c);
                 gm.makeGraphicMazes(Game.HUNTER);
             }
         });

@@ -45,9 +45,6 @@ public class GraphicMazes {
      * Permet d'afficher la vue du monstre
      */
     public VBox makeGraphicMazesMonster(){
-        System.out.println("----------------------------");
-        maze.printMaze();
-
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < 2 * maze.getHeight() + 1; i++){

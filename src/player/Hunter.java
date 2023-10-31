@@ -14,8 +14,7 @@ public class Hunter extends Player {
     public Hunter(Mazes m, Monster monster) {
         this.m = m;
         this.monster = monster;
-        this.hunterMazes = m;
-        initialize();
+        initialize(m.getWidth(), m.getHeight());
     }
 
     /**
@@ -23,13 +22,8 @@ public class Hunter extends Player {
      * @param nbRows Nombres de lignes du labyrinthe.
      * @param nbCols Nombres de colonnes du labyrinthe.
      */
-    public void initialize() {
-        // for(int i = 0; i < 2 * hunterMazes.getHeight() + 1; i++){
-        //     for(int j = 0 ;j < 2 * hunterMazes.getWidth() + 1; j++){
-        //         hunterMazes.getCell(j,i).setInfo(null);
-        //     }
-        // }
-        this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), null);
+    public void initialize(int nbCols, int nbRows) {
+        this.hunterMazes = new Mazes(nbCols, nbRows, null);
     }
 
     /**
