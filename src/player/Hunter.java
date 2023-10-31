@@ -34,15 +34,22 @@ public class Hunter extends Player {
     public boolean shoot(Coordinate coord) {
         if((coord.getCol() == monster.getCoord().getCol()) && (coord.getRow() == monster.getCoord().getRow())) {
            //m.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.HUNTER);
+           hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.MONSTER);
            System.out.println("Monstre trouvé !\nVictoire du Chasseur !");
            return true; 
         } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.WALL)) {
+           hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.WALL); 
            System.out.println("La case sur laquelle vous venez de tirer est un mur !");
            return true; 
-        } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EXIT)) {
+        } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EXIT)) { 
            return true; 
         } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EMPTY)) {
+           hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.EMPTY); 
            System.out.println("La case sur laquelle vous venez de tirer est une case vide.");
+           return true;
+        } else if(m.getCell(coord.getCol(), coord.getRow()).getMonsterTurn() >= 0) {
+           hunterMazes.getCell(coord.getCol(), coord.getRow()).setMonsterTurn(m.getCell(coord.getCol(), coord.getRow()).getMonsterTurn()); 
+           System.out.println("La case sur laquelle vous venez de tirer fut occupée par le monstre lors du tour " + m.getCell(coord.getCol(), coord.getRow()).getMonsterTurn() + ".");
            return true;
         }
         return false;
