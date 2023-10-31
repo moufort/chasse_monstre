@@ -18,6 +18,19 @@ public class Mazes {
         generateMaze(1, 1);
         setDistantEntryAndExit();
     }
+
+    public Mazes(int width, int height, CellInfo cellInfo) {
+        this.width = 3*width;
+        this.height = height;
+        this.maze = new Cell[2 * this.height + 1][2 * this.width + 1];
+        for (int i = 0; i < 2 * height + 1; i++) {
+            for (int j = 0; j < 2 * width + 1; j++) {
+                maze[i][j] = new Cell(new Coordinate(i, j));
+                maze[i][j].setInfo(cellInfo);
+            }
+        }
+    }
+
     // initialise le labyrinthe avec des murs
     private void initializeMaze() {
         for (int i = 0; i < 2 * height + 1; i++) {

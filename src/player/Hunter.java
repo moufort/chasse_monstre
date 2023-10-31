@@ -1,5 +1,6 @@
 package player;
 
+import javafx.scene.layout.HBox;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -13,6 +14,8 @@ public class Hunter extends Player {
     public Hunter(Mazes m, Monster monster) {
         this.m = m;
         this.monster = monster;
+        this.hunterMazes = m;
+        initialize();
     }
 
     /**
@@ -20,8 +23,13 @@ public class Hunter extends Player {
      * @param nbRows Nombres de lignes du labyrinthe.
      * @param nbCols Nombres de colonnes du labyrinthe.
      */
-    public void initialize(int nbRows, int nbCols) {
-        hunterMazes = new Mazes(nbRows, nbCols);
+    public void initialize() {
+        // for(int i = 0; i < 2 * hunterMazes.getHeight() + 1; i++){
+        //     for(int j = 0 ;j < 2 * hunterMazes.getWidth() + 1; j++){
+        //         hunterMazes.getCell(j,i).setInfo(null);
+        //     }
+        // }
+        this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), null);
     }
 
     /**
@@ -29,7 +37,7 @@ public class Hunter extends Player {
      * @return Retourne 'true' si le tir a été effectué, 'false' si 
      * le tir n'a pas été effectué.
      */
-    boolean shoot(Coordinate coord) {
+    public boolean shoot(Coordinate coord) {
         if((coord.getCol() == monster.getCoord().getCol()) && (coord.getRow() == monster.getCoord().getRow())) {
            //m.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.HUNTER);
            System.out.println("Monstre trouvé !\nVictoire du Chasseur !");
@@ -45,4 +53,9 @@ public class Hunter extends Player {
         }
         return false;
     }
+
+    public Mazes getHunterMazes() {
+        return hunterMazes;
+    }
+
 }

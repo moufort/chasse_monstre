@@ -6,7 +6,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import map.Cell;
-import map.CellInfo;
 import map.Coordinate;
 
 /*
@@ -130,38 +129,49 @@ public class Case{
     public Node showCase(){
         Node n;
 
-        switch (cell.getState()) {
-            case EMPTY:
-                if(cell.getMonsterTurn() > 0 ){
-                    n = showNumerotedCase(cell.getMonsterTurn());
-                }
-                n = showEmptyCase();
-                break;
-            case WALL:
-                n = showWallCase();
-                break;
-            case MONSTER:
-                n = showMonsterCase();
-                break;
-            case HUNTER:
-                n = showHunterCase();
-                break;
-            case EXIT:
-                n = showExitCase();
-                break;
-            default: 
-                n = showUnknowCase();
-
+        if(cell.getState() == null){
+            n = showUnknowCase();
+        }else{
+           switch (cell.getState()) {
+                case EMPTY:
+                    if(cell.getMonsterTurn() > 0 ){
+                        n = showNumerotedCase(cell.getMonsterTurn());
+                    }else{
+                        n = showEmptyCase();
+                    }
+                    break;
+                case WALL:
+                    n = showWallCase();
+                    break;
+                case MONSTER:
+                    n = showMonsterCase();
+                    break;
+                case HUNTER:
+                    n = showHunterCase();
+                    break;
+                case EXIT:
+                    n = showExitCase();
+                    break;
+                default: 
+                    n = showUnknowCase();
+            } 
         }
 
+        
+
         n.setOnMouseClicked(e -> {
-            System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
-            if(main.getTurn().equals(main.MONSTER)){
-                Coordinate c = new Coordinate(main.getMonster().getCoord().getRow(), main.getMonster().getCoord().getCol());
-                main.getMonster().play();
+            // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
+            Coordinate c;
+            if(Game.getTurn().equals(Game.MONSTER)){
+                c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
+                Game.getMonster().play();
                 gm.modifyLabyrinthe(c);
-                main.setaJouer(true);
-                gm.makeGraphicMazes(main.MONSTER);
+                Game.setaJouer(true);
+                gm.makeGraphicMazes(Game.MONSTER);
+            }else{
+                c = this.cell.getCoordinate();
+                if(Game.getHunter().shoot(c)) ;
+                gm.makeGraphicMazes(Game.HUNTER);
             }
         });
 
