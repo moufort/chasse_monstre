@@ -1,6 +1,7 @@
 package player;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import map.CellInfo;
@@ -8,6 +9,11 @@ import map.Coordinate;
 import map.Mazes;
 
 public class Monster extends Player {
+    static final int DOWN = 0;
+    static final int RIGHT = 1;
+    static final int UP = 2;
+    static final int LEFT = 3;
+
     boolean[][] maze;
 
     public Monster(Coordinate coord) {
@@ -52,23 +58,16 @@ public class Monster extends Player {
     }
 
     /**Choisi une coordonnée pour le monstre qui lui permettra de bouger
-     * (aléatoire pour le moment)
-     * Keycodes : 
-     *  0 = case du bas
-     *  1 = case de droite
-     *  2 = case du haut
-     *  3 = case de gauche
      * @return la coordonnée choisie par le monstre
      */
     public Coordinate play() {
         ArrayList<Integer> moveList = new ArrayList<>(); 
-        if (coord.getRow() != maze.length-1 && !maze[coord.getRow()+1][coord.getCol()]) moveList.add(0);
-        if (coord.getCol() != maze[0].length-1 && !maze[coord.getRow()][coord.getCol()+1]) moveList.add(1);
-        if (coord.getRow() != 0 && !maze[coord.getRow()-1][coord.getCol()]) moveList.add(2);
-        if (coord.getCol() != 0 && !maze[coord.getRow()][coord.getCol()-1]) moveList.add(3);
+        if (coord.getRow() != maze.length-1 && !maze[coord.getRow()+1][coord.getCol()]) moveList.add(DOWN);
+        if (coord.getCol() != maze[0].length-1 && !maze[coord.getRow()][coord.getCol()+1]) moveList.add(RIGHT);
+        if (coord.getRow() != 0 && !maze[coord.getRow()-1][coord.getCol()]) moveList.add(UP);
+        if (coord.getCol() != 0 && !maze[coord.getRow()][coord.getCol()-1]) moveList.add(LEFT);
 
-        Random r = new Random();
-        switch (moveList.get(r.nextInt(moveList.size()))) {
+        switch (moveList.get(askMove(moveList))) {
             case 0:
                 setCoord(new Coordinate(coord.getRow()+1, coord.getCol()));
                 break;
@@ -83,9 +82,18 @@ public class Monster extends Player {
                 break;
         }
 
-        System.out.println("Monster coordonnée :  collonne : " + coord.getCol() + "   ligne :  " + coord.getRow());
+        System.out.println("Monster coordonnée :  colonne : " + coord.getCol() + "   ligne :  " + coord.getRow());
 
         return coord;
+    }
+
+    /** Demande au joueur l'action qu'il veut faire parmis celles disponibles
+     * @param moveList liste des déplacements possibles
+     * @return le choix du joueur sous forme d'int (r   ndom pour le moment)
+     */
+    public int askMove(List<Integer> moveList) {
+        Random r = new Random();
+        return r.nextInt(moveList.size());
     }
 
     public boolean[][] getMaze() {
