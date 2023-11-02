@@ -9,11 +9,9 @@ public class Hunter extends Player {
 
     private Mazes hunterMazes;
     private Mazes m;
-    private Monster monster;
 
-    public Hunter(Mazes m, Monster monster) {
+    public Hunter(Mazes m) {
         this.m = m;
-        this.monster = monster;
         initialize(m.getWidth(), m.getHeight());
     }
 
@@ -27,13 +25,13 @@ public class Hunter extends Player {
     }
 
     /**
+     * Permet au chasseur d'effectuer un tir sur une cellule/case du labyrinthe.
      * @param coord Coordonnées d'un tir du chasseur.
      * @return Retourne 'true' si le tir a été effectué, 'false' si 
      * le tir n'a pas été effectué.
      */
     public boolean shoot(Coordinate coord) {
-        if((coord.getCol() == monster.getCoord().getCol()) && (coord.getRow() == monster.getCoord().getRow())) {
-           //m.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.HUNTER);
+        if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.MONSTER)) {
            hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.MONSTER);
            System.out.println("Monstre trouvé !\nVictoire du Chasseur !");
            return true; 
