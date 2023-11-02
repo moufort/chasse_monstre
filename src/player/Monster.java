@@ -101,4 +101,49 @@ public class Monster extends Player {
     }
 
     
+
+
+
+//////////////////// Proposition //////////////////////
+
+
+
+    public boolean play(Coordinate newCoord) {
+        boolean valide = false;
+        if(!maze[newCoord.getRow()][newCoord.getCol()]){
+            if (coord.getRow() != maze.length-1 && newCoord.getCol() == coord.getCol() && newCoord.getRow() == coord.getRow()+1) valide = move(DOWN);
+            else if (coord.getCol() != maze[0].length-1 && newCoord.getCol() == coord.getCol()+1 && newCoord.getRow() == coord.getRow()) valide = move(RIGHT);
+            else if (coord.getRow() != 0 && newCoord.getCol() == coord.getCol() && newCoord.getRow() == coord.getRow()-1) valide = move(UP);
+            else if (coord.getCol() != 0 && newCoord.getCol() == coord.getCol()-1 && newCoord.getRow() == coord.getRow()) valide = move(LEFT);
+        }
+        
+
+        return valide;
+    }
+
+    public boolean move(int direction) {
+        boolean valide = false;
+        switch (direction) {
+            case 0:
+                setCoord(new Coordinate(coord.getRow()+1, coord.getCol()));
+                valide = true;
+                break;
+            case 1:
+                setCoord(new Coordinate(coord.getRow(), coord.getCol()+1));
+                valide = true;
+                break;
+            case 2:
+                setCoord(new Coordinate(coord.getRow()-1, coord.getCol()));
+                valide = true;
+                break;
+            case 3:
+                setCoord(new Coordinate(coord.getRow(), coord.getCol()-1));
+                valide = true;
+                break;
+        }
+
+        System.out.println("valide :" + valide + "  dir : " + direction);
+
+        return valide;
+    }
 }

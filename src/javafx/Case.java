@@ -2,6 +2,8 @@ package javafx;
 
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -157,24 +159,37 @@ public class Case{
             } 
         }
 
-        
-
         n.setOnMouseClicked(e -> {
-            // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
-            Coordinate c;
-            if(Game.getTurn().equals(Game.MONSTER)){
-                c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
-                Game.getMonster().play();
-                gm.modifyLabyrinthe(c);
-                Game.setaJouer(true);
-                gm.makeGraphicMazes(Game.MONSTER);
-            }else{
-                c = this.cell.getCoordinate();
-                if(Game.getHunter().shoot(c)) gm.modifyHunterLabyrinthe(c);
-                gm.makeGraphicMazes(Game.HUNTER);
-            }
+            clickCaseAction(e);
+        });
+
+        n.setOnKeyPressed(e -> {
+            keyPressedAction(e);
         });
 
         return n;
+    }
+
+    public void clickCaseAction(MouseEvent e){
+        System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
+        Coordinate c;
+        if(Game.getTurn().equals(Game.MONSTER)){
+            c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
+            if(Game.getMonster().play(this.cell.getCoordinate())){
+               gm.modifyLabyrinthe(c);
+                Game.setaJouer(true);
+                gm.makeGraphicMazes(Game.MONSTER);
+            }
+        }else{
+            c = this.cell.getCoordinate();
+            if(Game.getHunter().shoot(c)) gm.modifyHunterLabyrinthe(c);
+            gm.makeGraphicMazes(Game.HUNTER);
+        }
+    }
+
+    public void keyPressedAction(KeyEvent e){
+        // if(e.getCharacter()){
+            System.out.println(e.getCharacter());
+        // }
     }
 }

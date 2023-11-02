@@ -11,6 +11,8 @@ public class Show{
      * Permet d'afficher une scene et un titre à l'écran
      */
     public static void showStage(Scene scene, String title){
+        // stage.setMaximized(true);
+        // stage.setFullScreen(true);
         stage.setTitle(title);
         stage.setScene(scene);
         stage.show();

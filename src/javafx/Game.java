@@ -48,7 +48,7 @@ public class Game{
         m = new GraphicMazes(maze);
         monster.initialize(maze);
         hunter = new Hunter(maze, monster);
-        turn = HUNTER;
+        turn = MONSTER;
         showJouer();
         // showMenu();
     }
