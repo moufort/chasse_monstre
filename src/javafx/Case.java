@@ -176,14 +176,17 @@ public class Case{
         if(Game.getTurn().equals(Game.MONSTER)){
             c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
             if(Game.getMonster().play(this.cell.getCoordinate())){
-               gm.modifyLabyrinthe(c);
-                Game.setaJouer(true);
-                gm.makeGraphicMazes(Game.MONSTER);
+                gm.modifyLabyrinthe(c);
+                // Game.setaJouer(true);
+                // gm.makeGraphicMazes(Game.MONSTER);
+                Launch.game.nextTurn(Game.HUNTER);
             }
         }else{
             c = this.cell.getCoordinate();
-            if(Game.getHunter().shoot(c)) gm.modifyHunterLabyrinthe(c);
-            gm.makeGraphicMazes(Game.HUNTER);
+            if(Game.getHunter().shoot(c)){
+                gm.modifyHunterLabyrinthe(c);
+                Launch.game.nextTurn(Game.MONSTER);
+            } 
         }
     }
 
