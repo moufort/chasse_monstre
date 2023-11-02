@@ -163,36 +163,36 @@ public class Case{
             clickCaseAction(e);
         });
 
-        n.setOnKeyPressed(e -> {
-            keyPressedAction(e);
-        });
+        // n.setOnKeyPressed(e -> {
+        //     keyPressedAction(e);
+        // });
 
         return n;
     }
 
     public void clickCaseAction(MouseEvent e){
-        System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
+        // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
         Coordinate c;
         if(Game.getTurn().equals(Game.MONSTER)){
-            c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
             if(Game.getMonster().play(this.cell.getCoordinate())){
+                c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
                 gm.modifyLabyrinthe(c);
-                // Game.setaJouer(true);
-                // gm.makeGraphicMazes(Game.MONSTER);
+                Game.setTurn(Game.HUNTER);
                 Launch.game.nextTurn(Game.HUNTER);
             }
         }else{
             c = this.cell.getCoordinate();
             if(Game.getHunter().shoot(c)){
                 gm.modifyHunterLabyrinthe(c);
+                Game.setTurn(Game.MONSTER);
                 Launch.game.nextTurn(Game.MONSTER);
             } 
         }
     }
 
-    public void keyPressedAction(KeyEvent e){
-        // if(e.getCharacter()){
-            System.out.println(e.getCharacter());
-        // }
-    }
+    // public void keyPressedAction(KeyEvent e){
+    //     // if(e.getCharacter()){
+    //         System.out.println(e.getCharacter());
+    //     // }
+    // }
 }

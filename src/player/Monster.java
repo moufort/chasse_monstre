@@ -102,12 +102,12 @@ public class Monster extends Player {
 
     
 
-
-
 //////////////////// Proposition //////////////////////
 
-
-
+    /** Bouge la position du monstre en fonction d'une case donnée par le joueur
+     * @param newCoord les nouvelles coordonée donnée par le joueur
+     * @return un boolean qui indique si le déplacement est réussi
+     */
     public boolean play(Coordinate newCoord) {
         boolean valide = false;
         if(!maze[newCoord.getRow()][newCoord.getCol()]){
@@ -116,11 +116,13 @@ public class Monster extends Player {
             else if (coord.getRow() != 0 && newCoord.getCol() == coord.getCol() && newCoord.getRow() == coord.getRow()-1) valide = move(UP);
             else if (coord.getCol() != 0 && newCoord.getCol() == coord.getCol()-1 && newCoord.getRow() == coord.getRow()) valide = move(LEFT);
         }
-        
-
         return valide;
     }
 
+    /** déplace le monstre selon une direction donnée
+     * @param direction Le numéro de la direction
+     * @return un boolean qui indique si le déplacement est réussi
+     */
     public boolean move(int direction) {
         boolean valide = false;
         switch (direction) {
@@ -141,9 +143,6 @@ public class Monster extends Player {
                 valide = true;
                 break;
         }
-
-        System.out.println("valide :" + valide + "  dir : " + direction);
-
         return valide;
     }
 }

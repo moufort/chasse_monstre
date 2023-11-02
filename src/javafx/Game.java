@@ -23,7 +23,6 @@ public class Game{
     private GraphicMazes m;
 
     private static String turn;
-    private static boolean aJouer;
 
     private static Monster monster;
     private static Hunter hunter;
@@ -41,16 +40,7 @@ public class Game{
         // stage.setHeight(height);
         // stage.setWidth(width);
 
-        maze = new Mazes(3, 3);
-        monster = new Monster(maze.printMaze());
-        System.out.println("----------START--------------");
-        
-        m = new GraphicMazes(maze);
-        monster.initialize(maze);
-        hunter = new Hunter(maze, monster);
-        turn = MONSTER;
-        showJouer();
-        // showMenu();
+        showMenu();
     }
 
     /*
@@ -66,9 +56,9 @@ public class Game{
 
         v.setOnMouseClicked(e -> {
             if(player.equals(MONSTER)){
-                showMonster();
+                showMaze(MONSTER);
             }else{
-                showHunter();
+                showMaze(HUNTER);
             }
         });
     }
@@ -90,6 +80,10 @@ public class Game{
 
     public static String getTurn() {
         return turn;
+    }
+
+    public static void setTurn(String turn) {
+        Game.turn = turn;
     }
 
     public static int getNbTurn() {
@@ -123,7 +117,7 @@ public class Game{
         Button param = new Button("Paramétre");
 
         jouer.setOnMousePressed(e -> {
-            showJouer();
+            showJouer();;
         });
         param.setOnMouseClicked(e -> {
             showParam();
@@ -145,27 +139,13 @@ public class Game{
     //     Button hunter = new Button("Jouer le Chasseur");
     //     h.getChildren().addAll(monster,hunter);
     //     showStage(new Scene(h), "MonsterHunter");
-        // if(aJouer == false){
-        //     showMaze(turn);
-        // }else{
-        //     aJouer = false;
-            
-        // }
-        nextTurn(turn);
-        showMaze(turn);
-    }
 
-    /*
-     * Permet de montrer le jeu du monstre
-     */
-    public void showMonster(){
-        showMaze(turn);
-    }
-
-    /*
-     * Permet de montrer le jeu du chasseur
-     */
-    public void showHunter(){
-        showMaze(turn);
+        maze = new Mazes(3, 3);
+        monster = new Monster(maze.printMaze());
+        m = new GraphicMazes(maze);
+        monster.initialize(maze);
+        hunter = new Hunter(maze, monster);
+        turn = MONSTER;
+        nextTurn(MONSTER);
     }
 }
