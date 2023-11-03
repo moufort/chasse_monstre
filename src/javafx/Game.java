@@ -19,13 +19,13 @@ public class Game{
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
 
-    private static int nbTurn = 0;
+    private int nbTurn = 0;
     private GraphicMazes m;
 
-    private static String turn;
+    private String turn;
 
-    private static Monster monster;
-    private static Hunter hunter;
+    private Monster monster;
+    private Hunter hunter;
     private Mazes maze;
 
     /** Cette fonction démarre le programme du jeu
@@ -76,7 +76,7 @@ public class Game{
         Button param = new Button("Paramètres");
 
         jouer.setOnMousePressed(e -> {
-            showJouer();;
+            initializeGame();;
         });
         param.setOnMouseClicked(e -> {
             showParam();
@@ -87,9 +87,9 @@ public class Game{
         Show.showStage(new Scene(v), "MonsterHunter");
     }
     
-    /** Permet de jouer une partie
+    /** Permet d'initialiser une partie
      */
-    public void showJouer(){
+    public void initializeGame(){
         maze = new Mazes(3, 3);
         monster = new Monster(maze.printMaze());
         m = new GraphicMazes(maze);
@@ -99,27 +99,27 @@ public class Game{
         nextTurn(MONSTER);
     }
     
-    public static Monster getMonster() {
+    public Monster getMonster() {
         return monster;
     }
 
-    public static Hunter getHunter() {
+    public Hunter getHunter() {
         return hunter;
     }
 
-    public static String getTurn() {
+    public String getTurn() {
         return turn;
     }
 
-    public static void setTurn(String turn) {
-        Game.turn = turn;
+    public void setTurn(String turn) {
+        this.turn = turn;
     }
 
-    public static int getNbTurn() {
+    public int getNbTurn() {
         return nbTurn;
     }
 
-    public static void setNbTurn(int nbTurn) {
-        Game.nbTurn = nbTurn;
+    public void setNbTurn(int nbTurn) {
+        this.nbTurn = nbTurn;
     }
 }

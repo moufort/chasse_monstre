@@ -1,6 +1,5 @@
 package player;
 
-import javafx.scene.layout.HBox;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -55,6 +54,27 @@ public class Hunter extends Player {
 
     public Mazes getHunterMazes() {
         return hunterMazes;
+    }
+
+    //////////////////// Proposition //////////////////////
+
+    /**
+     * Permet au chasseur d'effectuer un tir sur une cellule/case du labyrinthe.
+     * @param coord Coordonnées d'un tir du chasseur.
+     * @return Retourne 'true' si le tir a été effectué, 'false' si 
+     * le tir n'a pas été effectué.
+     */
+    public boolean shoot2(Coordinate coord){
+        if(!m.getCell(coord.getCol(), coord.getRow()).getState().equals(null)){
+            if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EXIT)){
+                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.EMPTY);
+            }else{
+                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(m.getCell(coord.getCol(), coord.getRow()).getState());
+                hunterMazes.getCell(coord.getCol(), coord.getRow()).setMonsterTurn(m.getCell(coord.getCol(), coord.getRow()).getMonsterTurn());
+            }
+            return true;
+        }
+        return false;
     }
 
 }

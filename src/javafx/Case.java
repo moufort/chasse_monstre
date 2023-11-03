@@ -178,18 +178,18 @@ public class Case{
     public void clickCaseAction(MouseEvent e){
         // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
         Coordinate c;
-        if(Game.getTurn().equals(Game.MONSTER)){
-            c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
-            if(Game.getMonster().play(this.cell.getCoordinate())){
+        if(Launch.game.getTurn().equals(Game.MONSTER)){
+            c = new Coordinate(Launch.game.getMonster().getCoord().getRow(), Launch.game.getMonster().getCoord().getCol());
+            if(Launch.game.getMonster().play(this.cell.getCoordinate())){
                 gm.modifyLabyrinthe(c);
-                Game.setTurn(Game.HUNTER);
+                Launch.game.setTurn(Game.HUNTER);
                 Launch.game.nextTurn(Game.HUNTER);
             }
         }else{
             c = this.cell.getCoordinate();
-            if(Game.getHunter().shoot(c)){
-                gm.modifyHunterLabyrinthe(c);
-                Game.setTurn(Game.MONSTER);
+            if(Launch.game.getHunter().shoot2(c)){
+                // gm.modifyHunterLabyrinthe(c);
+                Launch.game.setTurn(Game.MONSTER);
                 Launch.game.nextTurn(Game.MONSTER);
             } 
         }

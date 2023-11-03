@@ -64,7 +64,7 @@ public class GraphicMazes {
         for(int i = 0; i < 2 * maze.getHeight() + 1; i++){
             h = new HBox();
             for(int j = 0 ; j < 2 * maze.getWidth() + 1; j++){
-                h.getChildren().add(new Case(Game.getHunter().getHunterMazes().getCell(j,i), this).showCase());
+                h.getChildren().add(new Case(Launch.game.getHunter().getHunterMazes().getCell(j,i), this).showCase());
             }
             v.getChildren().add(h);
         }
@@ -76,15 +76,15 @@ public class GraphicMazes {
      */
     public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setInfo(CellInfo.EMPTY);
-        maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(Game.getNbTurn());
-        maze.getCell(Game.getMonster().getCoord().getCol(), Game.getMonster().getCoord().getRow()).setInfo(CellInfo.MONSTER);
-        Game.setNbTurn(Game.getNbTurn() + 1);
+        maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(Launch.game.getNbTurn());
+        maze.getCell(Launch.game.getMonster().getCoord().getCol(), Launch.game.getMonster().getCoord().getRow()).setInfo(CellInfo.MONSTER);
+        Launch.game.setNbTurn(Launch.game.getNbTurn() + 1);
     }
 
-    /** Permet de modifier le labyrinthe du Chasseur après avoir tiré sur une case
-     * @param shootingCase Les coordonées de la case sur lequel le chasseur à tirer
-     */
-    public void modifyHunterLabyrinthe(Coordinate shootingCase){
-        Game.getHunter().getHunterMazes().getCell(shootingCase.getCol(), shootingCase.getRow()).setInfo(maze.getCell(shootingCase.getCol(), shootingCase.getRow()).getState());
-    }
+    // /** Permet de modifier le labyrinthe du Chasseur après avoir tiré sur une case
+    //  * @param shootingCase Les coordonées de la case sur lequel le chasseur à tirer
+    //  */
+    // public void modifyHunterLabyrinthe(Coordinate shootingCase){
+    //     Launch.game.getHunter().getHunterMazes().getCell(shootingCase.getCol(), shootingCase.getRow()).setInfo(maze.getCell(shootingCase.getCol(), shootingCase.getRow()).getState());
+    // }
 }

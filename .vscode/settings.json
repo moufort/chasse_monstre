@@ -1,12 +1,13 @@
 {
     "java.project.referencedLibraries": [
-        "lib/javafx/*.jar"
+        "lib/javafx/*.jar",
+        "test-lib\\**\\*.jar"
     ],
     "java.project.sourcePaths": [
         "src"
     ],
     "java.project.outputPath": "bin",
-    "java.debug.settings.vmArgs": "--module-path lib/javafx --add-modules=javafx.controls,javafx.fxml"
-    // "java.debug.settings.onBuildFailureProceed": true
+    "java.debug.settings.vmArgs": "--module-path lib/javafx --add-modules=javafx.controls,javafx.fxml",
+    "java.debug.settings.onBuildFailureProceed": true
 }
 
