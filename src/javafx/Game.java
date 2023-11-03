@@ -28,29 +28,20 @@ public class Game{
     private static Hunter hunter;
     private Mazes maze;
 
-    /*
-     *  C'est le code qui est éxecuter au lancement du programme
-     *  Il affiche le menu et initialize des labyrinthe pour les test pour l'instant (Je ferai la vrai javadoc plus tard)
+    /** Cette fonction démarre le programme du jeu
      */
     public void start() throws Exception {
-        // Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
-        // double height = dimension.getHeight();
-        // double width  = dimension.getWidth();
-
-        // stage.setHeight(height);
-        // stage.setWidth(width);
-
         showMenu();
     }
 
-    /*
-     * Permet le changement de joueur aprés que l'un est joué son tour
+    /** Permet le changement de joueur aprés que l'un est joué son tour
+     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
     public void nextTurn(String player){
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
-        Label label = new Label("C'est au tour du " + player + "\n Appuyer sur une touche quand vous êtes prêt");
+        Label label = new Label("C'est au tour du " + player + "\n Cliquez sur la fenêtre quand vous êtes prêt");
         v.getChildren().addAll(label);
         Show.showStage(new Scene(v),"changement de joueur");
 
@@ -63,13 +54,51 @@ public class Game{
         });
     }
 
-    /*
-     * Permet d'afficher un labyrinthe
+    /** Permet d'afficher un labyrinthe
+     * @param player Un String désignant si il faut afficher le labyrinthe du monstre ou du chasseur
      */
     public void showMaze(String player){
-        VBox v = m.makeGraphicMazes(player);
+        m.makeGraphicMazes(player);
     }
 
+    /** Permet d'afficher la section paramètre du menu (encore vide pour l'instant)
+     */
+    public void showParam(){}
+
+    /** Permet d'afficher le menu de départ
+     */
+    public void showMenu(){
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("Menu");
+        Button jouer = new Button("Jouer");
+        Button param = new Button("Paramètres");
+
+        jouer.setOnMousePressed(e -> {
+            showJouer();;
+        });
+        param.setOnMouseClicked(e -> {
+            showParam();
+        });
+
+        v.getChildren().addAll(label,jouer,param);
+
+        Show.showStage(new Scene(v), "MonsterHunter");
+    }
+    
+    /** Permet de jouer une partie
+     */
+    public void showJouer(){
+        maze = new Mazes(3, 3);
+        monster = new Monster(maze.printMaze());
+        m = new GraphicMazes(maze);
+        monster.initialize(maze);
+        hunter = new Hunter(maze);
+        turn = MONSTER;
+        nextTurn(MONSTER);
+    }
+    
     public static Monster getMonster() {
         return monster;
     }
@@ -92,60 +121,5 @@ public class Game{
 
     public static void setNbTurn(int nbTurn) {
         Game.nbTurn = nbTurn;
-    }
-
-    public static void setaJouer(boolean aJouer) {
-        Game.aJouer = aJouer;
-    }
-
-    ////////////////////// Fonctions D'affichage ///////////////////////////////////////
-
-    /*
-     * Permet d'afficher la section paramétre du menu
-     */
-    public void showParam(){}
-
-    /*
-     * Permet d'afficher le menu de départ
-     */
-    public void showMenu(){
-        VBox v = new VBox(3);
-        v.setPadding(new Insets (3 , 3 , 3 , 3));
-        v.setAlignment(Pos.CENTER);
-        Label label = new Label("Menu");
-        Button jouer = new Button("Jouer");
-        Button param = new Button("Paramétre");
-
-        jouer.setOnMousePressed(e -> {
-            showJouer();;
-        });
-        param.setOnMouseClicked(e -> {
-            showParam();
-        });
-
-        v.getChildren().addAll(label,jouer,param);
-
-        Show.showStage(new Scene(v), "MonsterHunter");
-    }
-    
-    /*
-     * Permet de jouer une partie
-     */
-    public void showJouer(){
-    //     HBox h = new HBox(2);
-    //     h.setPadding(new Insets (3 , 3 , 3 , 3));
-    //     h.setAlignment(Pos.CENTER);
-    //     Button monster = new Button("Jouer le Monstre");
-    //     Button hunter = new Button("Jouer le Chasseur");
-    //     h.getChildren().addAll(monster,hunter);
-    //     showStage(new Scene(h), "MonsterHunter");
-
-        maze = new Mazes(3, 3);
-        monster = new Monster(maze.printMaze());
-        m = new GraphicMazes(maze);
-        monster.initialize(maze);
-        hunter = new Hunter(maze, monster);
-        turn = MONSTER;
-        nextTurn(MONSTER);
     }
 }

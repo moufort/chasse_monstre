@@ -18,31 +18,29 @@ public class GraphicMazes {
 
     private Mazes maze;
 
-    /*
-     * Permet d'initialiser une instance de la classe
+    /** Constructeur de la clase Case
+     * @param maze Le labyrinthe sur lequel on joue
      */
     public GraphicMazes(Mazes maze){
         this.maze = maze;
     }
     
-    /*
-     *  Permet de choisir quel vue afficher, mostre ou hunter
+    /** Permet de choisir quel vue afficher, monstre ou hunter
+     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public VBox makeGraphicMazes(String player){
+    public void makeGraphicMazes(String player){
         VBox v;
+        maze.printMaze();
         if(player.equals("Monster")){
             v = makeGraphicMazesMonster();
         }else{
             v = makeGraphicMazesHunter();
         }
-
         Show.showStage(new Scene(v), "jeu");
-
-        return v;
     }
 
-    /*
-     * Permet d'afficher la vue du monstre
+    /** Permet d'afficher la vue du monstre
+     * @return Une VBox avec une grille de case correspondant à la vue du Monstre
      */
     public VBox makeGraphicMazesMonster(){
         VBox v = new VBox();
@@ -57,16 +55,15 @@ public class GraphicMazes {
         return v;
     }
 
-    /*
-     *  Permet d'afficher la vue du Hunter
-     * (PEUT ETRE FUSIONNABLE AVEC LA FONCTION CI DESSUS)
+    /** Permet d'afficher la vue du Hunter
+     * @return Une VBox avec une grille de case correspondant à la vue du Chasseur
      */
     public VBox makeGraphicMazesHunter(){
         VBox v = new VBox();
         HBox h;
-        for(int i = 0; i < 2 *  Game.getHunter().getHunterMazes().getHeight() + 1; i++){
+        for(int i = 0; i < 2 * maze.getHeight() + 1; i++){
             h = new HBox();
-            for(int j = 0 ;j < 2 *  Game.getHunter().getHunterMazes().getWidth() + 1 ; j++){
+            for(int j = 0 ; j < 2 * maze.getWidth() + 1; j++){
                 h.getChildren().add(new Case(Game.getHunter().getHunterMazes().getCell(j,i), this).showCase());
             }
             v.getChildren().add(h);
@@ -74,6 +71,9 @@ public class GraphicMazes {
         return v;
     }
 
+    /** Permet de modifier le labyrinthe en fonction du déplacement du monstre
+     * @param lastMonsterCoordinate Les coordonées du monstre avant son déplacement
+     */
     public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setInfo(CellInfo.EMPTY);
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(Game.getNbTurn());
@@ -81,6 +81,9 @@ public class GraphicMazes {
         Game.setNbTurn(Game.getNbTurn() + 1);
     }
 
+    /** Permet de modifier le labyrinthe du Chasseur après avoir tiré sur une case
+     * @param shootingCase Les coordonées de la case sur lequel le chasseur à tirer
+     */
     public void modifyHunterLabyrinthe(Coordinate shootingCase){
         Game.getHunter().getHunterMazes().getCell(shootingCase.getCol(), shootingCase.getRow()).setInfo(maze.getCell(shootingCase.getCol(), shootingCase.getRow()).getState());
     }

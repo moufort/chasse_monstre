@@ -21,16 +21,17 @@ public class Case{
     private Cell cell;
     private GraphicMazes gm;
 
-    /*
-     * Permet d'initialiser une case
+    /** Constructeur de la clase Case
+     * @param cell une cell d'un labyrinthe
+     * @param gm un GraphicMazes auquel la case est rattacher
      */
     public Case(Cell cell, GraphicMazes gm){
         this.cell = cell;
         this.gm = gm;
     }
 
-    /*
-     *  Permet de retourner une Case déssiner pour des case vides
+    /** Permet de retourner une Case déssiner pour des cases vides
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showEmptyCase(){
         Rectangle square = createSquare();
@@ -38,8 +39,8 @@ public class Case{
         return square;
     }
 
-    /*
-     *  Permet de retourner une Case déssiner pour des case Mur
+    /** Permet de retourner une Case déssiner pour des cases Mur
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showWallCase(){
         Rectangle square = createSquare();
@@ -47,8 +48,8 @@ public class Case{
         return square;
     }
 
-    /*
-     *  Permet de retourner une Case déssiner pour des case Monstre
+    /** Permet de retourner une Case déssiner pour des cases Monstre
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showMonsterCase(){
         Rectangle square = createSquare();
@@ -61,8 +62,8 @@ public class Case{
         return stack;
     }
 
-    /*
-     *  Permet de retourner une Case déssiner pour des case Hunter
+    /** Permet de retourner une Case déssiner pour des cases Hunter
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showHunterCase(){
         Rectangle square = createSquare();
@@ -75,8 +76,8 @@ public class Case{
         return stack;
     }
 
-    /*
-     *  Permet de retourner une Case déssiner pour des case Exit
+    /** Permet de retourner une Case déssiner pour des cases Exit
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showExitCase(){
         Rectangle square = createSquare();
@@ -89,8 +90,9 @@ public class Case{
         return stack;
     }
 
-    /*
-     *  Permet de retourner une Case déssiner pour des case numeroter
+    /** Permet de retourner une Case déssiner pour des cases numeroter
+     * @param 
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showNumerotedCase(int turn){
         Rectangle square = createSquare();
@@ -103,8 +105,8 @@ public class Case{
         return stack;
     }
 
-    /*
-     * Permet de retourner une Case déssiner pour des case inconnus
+    /** Permet de retourner une Case déssiner pour des cases inconnus
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public static Node showUnknowCase(){
         Rectangle square = createSquare();
@@ -112,8 +114,8 @@ public class Case{
         return square;
     }
 
-    /*
-     * Permet de crée un Rectangle, base de toutes les cases
+    /** Permet de crée un Rectangle, base de toutes les cases
+     * @return Un Rectangle, correspondant a une case avec sa taille et sa position en paramètre
      */
     public static Rectangle createSquare(){
         Rectangle square = new Rectangle();
@@ -124,9 +126,9 @@ public class Case{
 
         return square;
     }
-    
-    /*
-     * Permet de retourner une case cliquable avec les info de la cellule.
+
+    /** Permet de retourner une case cliquable à partir des info de la cellule
+     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public Node showCase(){
         Node n;
@@ -170,12 +172,15 @@ public class Case{
         return n;
     }
 
+    /** Fait joue le Monstre ou je Chasseur lors d'un clique sur une case
+     * @param e un MouseEvent d'un clique sur la case
+     */
     public void clickCaseAction(MouseEvent e){
         // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
         Coordinate c;
         if(Game.getTurn().equals(Game.MONSTER)){
+            c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
             if(Game.getMonster().play(this.cell.getCoordinate())){
-                c = new Coordinate(Game.getMonster().getCoord().getRow(), Game.getMonster().getCoord().getCol());
                 gm.modifyLabyrinthe(c);
                 Game.setTurn(Game.HUNTER);
                 Launch.game.nextTurn(Game.HUNTER);
