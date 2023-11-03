@@ -10,7 +10,7 @@ public class Mazes {
     private Random random;
 
     public Mazes(int width, int height) {
-        this.width = 3*width;
+        this.width = 2*width;
         this.height = height;
         this.maze = new Cell[2 * this.height + 1][2 * this.width + 1];
         this.random = new Random();
@@ -79,18 +79,18 @@ public class Mazes {
             switch (sideEntry) {   
                 case 0: // Haut
                     xS = random.nextInt(width) * 2 + 1;
-                    yS = 0;
+                    yS = 1;
                     break;
                 case 1: // Droite
-                    xS = 2 * width;
+                    xS = 2 * width-1;
                     yS = random.nextInt(height) * 2 + 1;
                     break;
                 case 2: // Bas
                     xS = random.nextInt(width) * 2 + 1;
-                    yS = 2 * height;
+                    yS = 2 * height-1;
                     break;
                 case 3: // Gauche
-                    xS = 0;
+                    xS = 1;
                     yS = random.nextInt(height) * 2 + 1;
                     break;
             }
