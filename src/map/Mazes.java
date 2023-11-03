@@ -9,6 +9,11 @@ public class Mazes {
     private Cell[][] maze;
     private Random random;
 
+    /**
+    * Constructeur de la classe Mazes.
+     * @param width
+     * @param height
+     */
     public Mazes(int width, int height) {
         this.width = 2*width;
         this.height = height;
@@ -19,6 +24,12 @@ public class Mazes {
         setDistantEntryAndExit();
     }
 
+    /**
+     * Constructeur de la classe Mazes.
+     * @param width
+     * @param height
+     * @param cellInfo
+     */
     public Mazes(int width, int height, CellInfo cellInfo) {
         this.width = 3*width;
         this.height = height;
@@ -31,7 +42,9 @@ public class Mazes {
         }
     }
 
-    // initialise le labyrinthe avec des murs
+    /**
+     * Initialise le maze avec des murs
+     */
     private void initializeMaze() {
         for (int i = 0; i < 2 * height + 1; i++) {
             for (int j = 0; j < 2 * width + 1; j++) {
@@ -40,7 +53,11 @@ public class Mazes {
             }
         }
     }
-    // génère le labyrinthe en supprimant des murs
+    /**
+     * Génère le labyrinthe en utilisant l'algorithme de backtracking de manière récursive
+     * @param x correspond à la position x de la cellule
+     * @param y correspond à la position y de la cellule 
+     */
     private void generateMaze(int x, int y) {
         maze[y][x].setInfo(CellInfo.EMPTY);
         int[][] directions = {{0, 2}, {2, 0}, {0, -2}, {-2, 0}};
@@ -61,8 +78,9 @@ public class Mazes {
             }
         }
     }
-
-    // place l'entrée et la sortie du labyrinthe à des positions aléatoires et éloignées
+    /**
+     * Place l'entrée et la sortie du labyrinthe à des positions aléatoires et suffisamment éloignées l'une de l'autre
+     */
     private void setDistantEntryAndExit() {
         int sideEntry;
         int sideExit;
@@ -121,7 +139,9 @@ public class Mazes {
         maze[yE][xE].setInfo(CellInfo.EXIT);
     }
 
-    // melange les direction de génération du labyrinthe
+    /** melange les direction de génération du labyrinthe
+     * @param array tableau de direction
+     */
     private void shuffleArray(int[][] array) {
         int index;
         int tempX;
@@ -159,16 +179,27 @@ public class Mazes {
         }          
         return res;
     }
-    // retourne la cellule à la position x,y
+    /**
+     * retourne la cellule aux coordonnées données
+     * @param width de la cellule
+     * @param height de la cellule
+     * @return la cellule
+     */
     public Cell getCell(int width, int height) {
         return maze[height][width];
     }
 
-    // retourne la largeur du labyrinthe
+    /**
+     * retourne la largeur du labyrinthe
+     * @return la largeur du labyrinthe
+     */
     public int getWidth() {
         return width;
     }
-    // retourne la hauteur du labyrinthe
+    /**
+     * retourne la hauteur du labyrinthe
+     * @return la hauteur du labyrinthe
+     */
     public int getHeight() {
         return height;
     }
