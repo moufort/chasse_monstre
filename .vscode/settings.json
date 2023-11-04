@@ -1,6 +1,7 @@
 {
     "java.project.referencedLibraries": [
         "lib/javafx/*.jar",
+        "lib/javafx-sdk-17.0.9/lib/*.jar",
         "test-lib\\**\\*.jar"
     ],
     "java.project.sourcePaths": [

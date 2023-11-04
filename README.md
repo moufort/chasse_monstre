@@ -14,3 +14,7 @@
 
 ## Description
 Ce projet est un jeu de chasse au monstre. Le but pour le chasseur est de trouver le monstre, pour le montre est d'atteindre la sortie sans se faire tirer dessus par le chasseur. Le jeu se joue en tour par tour, tout se le jeu est coder en java et pour l'interface graphique nous utilisons le javaFX.
+
+## Lancement de l'application
+Pour pourvoir lancer l'application, vous devez ouvrir un terminal, vous placer à la racine du dossier, puis de taper : 
+java --module-path ./lib/javafx --add-modules javafx.controls -jar .\H4_SAE3A.jar
