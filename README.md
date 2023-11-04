@@ -18,3 +18,6 @@ Ce projet est un jeu de chasse au monstre. Le but pour le chasseur est de trouve
 ## Lancement de l'application
 Pour pourvoir lancer l'application, vous devez ouvrir un terminal, vous placer à la racine du dossier, puis de taper : 
 java --module-path ./lib/javafx --add-modules javafx.controls -jar .\H4_SAE3A.jar
+
+Si le fichier éxécutable .jar ne fonctionne pas, alors veuillez taper la commande : 
+java --module-path .\lib\javafx --add-modules javafx.controls -cp .\bin javafx.Launch
