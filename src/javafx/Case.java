@@ -206,7 +206,7 @@ public class Case{
             }
         }else{
             c = this.cell.getCoordinate();
-            if(Launch.game.getHunter().shoot2(c)){
+            if(Launch.game.getHunter().shoot(c)){
                 // gm.modifyHunterLabyrinthe(c);
                 Launch.game.setTurn(Game.MONSTER);
                 Launch.game.nextTurn(Game.MONSTER);
