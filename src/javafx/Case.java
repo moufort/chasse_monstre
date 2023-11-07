@@ -4,6 +4,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -20,6 +21,7 @@ public class Case{
 
     private Cell cell;
     private GraphicMazes gm;
+    private boolean hasBeenShooted = false;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
@@ -127,6 +129,17 @@ public class Case{
         return square;
     }
 
+    public static Node showShootedCase(Node node){
+        Rectangle square = createSquare();
+        square.setFill(Color.RED);
+        square.setOpacity(0.3);
+
+        StackPane stack = new StackPane();
+        stack.getChildren().addAll(node, square);
+
+        return stack;
+    }
+
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
@@ -161,6 +174,12 @@ public class Case{
             } 
         }
 
+        if(hasBeenShooted){
+            n = showShootedCase(n);
+        }
+
+        
+
         n.setOnMouseClicked(e -> {
             clickCaseAction(e);
         });
@@ -191,6 +210,7 @@ public class Case{
                 // gm.modifyHunterLabyrinthe(c);
                 Launch.game.setTurn(Game.MONSTER);
                 Launch.game.nextTurn(Game.MONSTER);
+                // this.gm.getMaze().getCell(cell.getCoordinate().getCol(), cell.getCoordinate().getRow()).hasBeenShooted = true;
             } 
         }
     }

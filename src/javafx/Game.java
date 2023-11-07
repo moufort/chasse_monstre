@@ -76,7 +76,7 @@ public class Game{
         Button param = new Button("Paramètres");
 
         jouer.setOnMousePressed(e -> {
-            initializeGame();;
+            initializeGame();
         });
         param.setOnMouseClicked(e -> {
             showParam();

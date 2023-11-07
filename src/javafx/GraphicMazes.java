@@ -49,8 +49,10 @@ public class GraphicMazes {
             h = new HBox();
             for(int j = 0 ;j < 2 * maze.getWidth() + 1; j++){
                 h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
+                h.setSpacing(0.5);
             }
             v.getChildren().add(h);
+            v.setSpacing(0.5);
         }
         return v;
     }
@@ -65,8 +67,10 @@ public class GraphicMazes {
             h = new HBox();
             for(int j = 0 ; j < 2 * maze.getWidth() + 1; j++){
                 h.getChildren().add(new Case(Launch.game.getHunter().getHunterMazes().getCell(j,i), this).showCase());
+                h.setSpacing(0.5);
             }
             v.getChildren().add(h);
+            v.setSpacing(0.5);
         }
         return v;
     }
@@ -81,10 +85,16 @@ public class GraphicMazes {
         Launch.game.setNbTurn(Launch.game.getNbTurn() + 1);
     }
 
+    public Mazes getMaze() {
+        return maze;
+    }
+
     // /** Permet de modifier le labyrinthe du Chasseur après avoir tiré sur une case
     //  * @param shootingCase Les coordonées de la case sur lequel le chasseur à tirer
     //  */
     // public void modifyHunterLabyrinthe(Coordinate shootingCase){
     //     Launch.game.getHunter().getHunterMazes().getCell(shootingCase.getCol(), shootingCase.getRow()).setInfo(maze.getCell(shootingCase.getCol(), shootingCase.getRow()).getState());
     // }
+
+    
 }
