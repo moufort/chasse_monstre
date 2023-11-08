@@ -3,7 +3,14 @@
         "lib/javafx/*.jar",
         "lib/javafx-sdk-17.0.9/lib/*.jar",
         "test-lib\\**\\*.jar",
+<<<<<<< HEAD
+        "test-lib/**/*.jar",
+        "lib/junit-platform-console-standalone-1.10.0.jar",
+        "lib/junit-platform-console-standalone-1.10.1.jar",
+        "lib/cam-player-api-base.jar"
+=======
         "test-lib/**/*.jar"
+>>>>>>> bdf0a4e8acf9a25f8a185c7941fb7f83df2602cf
     ],
     "java.project.sourcePaths": [
         "src"
