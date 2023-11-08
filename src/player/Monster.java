@@ -8,7 +8,7 @@ import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
 
-public class Monster extends Player {
+public class Monster extends Player{
     static final int DOWN = 0;
     static final int RIGHT = 1;
     static final int UP = 2;
