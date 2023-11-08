@@ -3,8 +3,9 @@ package player;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
+import main.java.fr.univlille.iutinfo.utils.*;
 
-public class Monster extends Player {
+public class Monster extends Player{
 
     boolean[][] maze;
 

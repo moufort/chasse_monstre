@@ -1,5 +1,7 @@
 package javafx;
 
+import main.java.fr.univlille.iutinfo.utils.Observer;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import map.Mazes;
 import player.*;
 
@@ -8,7 +10,7 @@ import player.*;
  * CLASSE PRINCIPALE, EQUIVALENT AU MENU
  * 
  */
-public class Main{
+public class Main implements Observer{
 
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
@@ -37,7 +39,7 @@ public class Main{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        Mazes maze = new Mazes(3, 3);
+        Mazes maze = new Mazes(5, 5);
         monster = new Monster(maze.printMaze());
         m = new GraphicMazes(maze);
         monster.initialize(maze);
@@ -68,5 +70,17 @@ public class Main{
 
     public void setNbTurn(int nbTurn) {
         this.nbTurn = nbTurn;
+    }
+
+    @Override
+    public void update(Subject subj) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
+    }
+
+    @Override
+    public void update(Subject subj, Object data) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 }
