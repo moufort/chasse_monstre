@@ -1,7 +1,5 @@
 package javafx;
 
-import main.java.fr.univlille.iutinfo.utils.Observer;
-import main.java.fr.univlille.iutinfo.utils.Subject;
 import map.Mazes;
 import player.*;
 

@@ -3,6 +3,8 @@ package javafx;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import main.java.fr.univlille.iutinfo.utils.Observer;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -14,7 +16,7 @@ import map.Mazes;
  * 
  */
 
-public class GraphicMazes {
+public class GraphicMazes implements Observer{
 
     private Mazes maze;
 
@@ -69,6 +71,17 @@ public class GraphicMazes {
 
     public Mazes getMaze() {
         return maze;
+    }
+
+    @Override
+    public void update(Subject subj) {
+        System.out.println();
+    }
+
+    @Override
+    public void update(Subject subj, Object data) {
+        Coordinate c = (Coordinate) data;
+        System.out.println("" + c.getCol() + " " + c.getRow());
     }
     
 }

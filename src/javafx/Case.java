@@ -7,6 +7,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import map.Cell;
 import map.Coordinate;
 
@@ -16,7 +17,7 @@ import map.Coordinate;
  * 
  */
 
-public class Case{
+public class Case extends Subject{
 
     private Cell cell;
     private GraphicMazes gm;
@@ -29,6 +30,7 @@ public class Case{
     public Case(Cell cell, GraphicMazes gm){
         this.cell = cell;
         this.gm = gm;
+        attach(gm);
     }
 
     /**Crée un Node contenant un rectangle de couleur
@@ -85,35 +87,21 @@ public class Case{
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
     public Node showCase(){
-        Node n;
+        Node n = null;
 
         if(cell == null || cell.getState() == null){
             n = showRectangleCase(Color.BLACK);
         }else{
-           switch (cell.getState()) {
-                case EMPTY:
-                    if(cell.getMonsterTurn() > 0 ){
-                        n = showStackPaneNode(Color.LIGHTBLUE, "" + cell.getMonsterTurn());
-                    }else{
-                        n = showRectangleCase(Color.LIGHTBLUE);
+            if(cell.getMonsterTurn() > 0 ){
+                n = showStackPaneNode(Color.LIGHTBLUE, "" + cell.getMonsterTurn());
+            }else{
+               for(CaseInfo c : CaseInfo.values()){
+                    if(c.getCellInfo().equals(cell.getState())){
+                        n = showStackPaneNode(c.getColor(), c.getTitle());
                     }
-                    break;
-                case WALL:
-                    n = showRectangleCase(Color.GREY);
-                    break;
-                case MONSTER:
-                    n = showStackPaneNode(Color.LIGHTBLUE, "M");
-                    break;
-                case HUNTER:
-                    n = showStackPaneNode(Color.LIGHTBLUE, "H");
-                    break;
-                case EXIT:
-                    n = showStackPaneNode(Color.LIGHTBLUE, "E");
-                    break;
-                default: 
-                    n = showRectangleCase(Color.BLACK);
-            } 
-        }
+                } 
+            }
+        }  
 
         if(hasBeenShooted){
             n = showShootedCase(n);
@@ -134,6 +122,7 @@ public class Case{
         if(Launch.game.getTurn().equals(Main.MONSTER)){
             c = new Coordinate(Launch.game.getMonster().getCoord().getRow(), Launch.game.getMonster().getCoord().getCol());
             if(Launch.game.getMonster().isValidMove(this.cell.getCoordinate())){
+                // notifyObservers(c);
                 gm.modifyLabyrinthe(c);
                 Launch.game.setTurn(Main.HUNTER);
                 Show.nextTurn(Main.HUNTER);
