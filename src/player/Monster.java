@@ -51,7 +51,7 @@ public class Monster extends Player {
         return res;
     }
 
-    public boolean play(Coordinate newCoord) {
+    public boolean isValidMove(Coordinate newCoord) {
         if(!maze[newCoord.getRow()][newCoord.getCol()]) {
             setCoord(newCoord);
             return true;
