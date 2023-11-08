@@ -47,7 +47,7 @@ public class Hunter extends Player {
         if(!m.getCell(coord.getCol(), coord.getRow()).getState().equals(null)){
             if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EXIT)){
                 hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.EMPTY);
-                } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.MONSTER)) {
+            } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.MONSTER)) {
                 hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.MONSTER);
                 setHunterWins(true);
             }else{

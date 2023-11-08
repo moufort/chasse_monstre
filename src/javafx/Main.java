@@ -15,7 +15,7 @@ public class Main implements Observer{
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
 
-    private int nbTurn = 0;
+    private int nbTurn = 1;
     private GraphicMazes m;
 
     private String turn;
