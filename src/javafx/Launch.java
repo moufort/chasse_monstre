@@ -5,11 +5,11 @@ import javafx.stage.Stage;
 
 public class Launch extends Application {
 
-    public static Game game;
+    public static Main game;
 
     @Override
     public void start(Stage arg0) throws Exception {
-        game = new Game();
+        game = new Main();
         game.start();
     }
 

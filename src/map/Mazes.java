@@ -15,12 +15,15 @@ public class Mazes {
      * @param height
      */
     public Mazes(int width, int height) {
-        this.width = 2*width;
-        this.height = height;
-        this.maze = new Cell[2 * this.height + 1][2 * this.width + 1];
+        if (width % 2 == 0) this.width = width+1;
+        else this.width = width;
+        if (height % 2 == 0) this.height = height+1;
+        else this.height = height;
+        
+        this.maze = new Cell[this.height][this.width];
         this.random = new Random();
         initializeMaze();
-        generateMaze(1, 1);
+        generateMaze(1 ,1);
         setDistantEntryAndExit();
     }
 
@@ -31,11 +34,11 @@ public class Mazes {
      * @param cellInfo
      */
     public Mazes(int width, int height, CellInfo cellInfo) {
-        this.width = 3*width;
+        this.width = width;
         this.height = height;
-        this.maze = new Cell[2 * this.height + 1][2 * this.width + 1];
-        for (int i = 0; i < 2 * height + 1; i++) {
-            for (int j = 0; j < 2 * width + 1; j++) {
+        this.maze = new Cell[this.height+1][this.width+1];
+        for (int i = 0; i < height ; i++) {
+            for (int j = 0; j < width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(cellInfo);
             }
@@ -46,8 +49,8 @@ public class Mazes {
      * Initialise le maze avec des murs
      */
     private void initializeMaze() {
-        for (int i = 0; i < 2 * height + 1; i++) {
-            for (int j = 0; j < 2 * width + 1; j++) {
+        for (int i = 0; i < height ; i++) {
+            for (int j = 0; j < width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(CellInfo.WALL);
             }
@@ -70,7 +73,7 @@ public class Mazes {
             int nextX = x + dx;
             int nextY = y + dy;
             // si la cellule suivante est dans le labyrinthe et est un mur
-            if (nextX > 0 && nextX < 2 * width && nextY > 0 && nextY < 2 * height && maze[nextY][nextX].getState()==CellInfo.WALL) {
+            if (nextX > 0 && nextX < width && nextY > 0 && nextY < height && maze[nextY][nextX].getState()==CellInfo.WALL) {
                 int wallX = x + dx / 2;
                 int wallY = y + dy / 2;
                 maze[wallY][wallX].setInfo(CellInfo.EMPTY);
@@ -84,10 +87,10 @@ public class Mazes {
     private void setDistantEntryAndExit() {
         int sideEntry;
         int sideExit;
-        int xS=0;
-        int yS = 0;
-        int xE = 0;
-        int yE =0;
+        int xExit=0;
+        int yExit = 0;
+        int xEntry = 0;
+        int yEntry =0;
         // tant que l'entrée et la sortie sont trop proches
         do {
             sideEntry = random.nextInt(4); // côté pour l'entrée aléatoire
@@ -96,47 +99,47 @@ public class Mazes {
             // en fonction du côté obtenu, oon choisit une position aléatoire sur ce côté pour l'entrée
             switch (sideEntry) {   
                 case 0: // Haut
-                    xS = random.nextInt(width) * 2 + 1;
-                    yS = 1;
+                    xEntry = random.nextInt(width-2)+1 ;
+                    yEntry = 1;
                     break;
                 case 1: // Droite
-                    xS = 2 * width-1;
-                    yS = random.nextInt(height) * 2 + 1;
+                    xEntry = width-2;
+                    yEntry = random.nextInt(height-2)+1 ;
                     break;
                 case 2: // Bas
-                    xS = random.nextInt(width) * 2 + 1;
-                    yS = 2 * height-1;
+                    xEntry = random.nextInt(width-2)+1  ;
+                    yEntry = height-1;
                     break;
                 case 3: // Gauche
-                    xS = 1;
-                    yS = random.nextInt(height) * 2 + 1;
+                    xEntry = 1;
+                    yEntry = random.nextInt(height-2)+1  ;
                     break;
             }
             // en fonction du côté obtenu, on choisit une position aléatoire sur ce côté pour la sortie
             switch (sideExit) {
                 case 0: // Haut
-                    xE = random.nextInt(width) * 2 + 1;
-                    yE = 0;
+                    xExit = random.nextInt(width-2)+1  ;
+                    yExit = 0;
                     break;
                 case 1: // Droite
-                    xE = 2 * width;
-                    yE = random.nextInt(height) * 2 + 1;
+                    xExit = width-1;
+                    yExit = random.nextInt(height-2)+1  ;
                     break;
                 case 2: // Bas
-                    xE = random.nextInt(width) * 2 + 1;
-                    yE = 2 * height;
+                    xExit = random.nextInt(width-2)+1   ;
+                    yExit = height-1;
                     break;
                 case 3: // Gauche
-                    xE = 0;
-                    yE = random.nextInt(height) * 2 + 1;
+                    xExit = 0;
+                    yExit = random.nextInt(height-2)+1  ;
                     break;
             }
 
         }// tant que l'entrée et la sortie sont trop proches
-         while (Math.abs(xS - xE) < width && Math.abs(yS - yE) < height);
+        while (((yEntry - yExit) < 2/width && Math.abs(xEntry - xExit) < 2/height ) || (yExit - yEntry) < 2/width && (xExit - xEntry) < 2/height );
 
-        maze[yS][xS].setInfo(CellInfo.MONSTER); 
-        maze[yE][xE].setInfo(CellInfo.EXIT);
+        maze[yEntry][xEntry].setInfo(CellInfo.MONSTER); 
+        maze[yExit][xExit].setInfo(CellInfo.EXIT);
     }
 
     /** melange les direction de génération du labyrinthe
@@ -161,8 +164,8 @@ public class Mazes {
     // retourne les coordonnées du monster
     public Coordinate printMaze() {
         Coordinate res = new Coordinate(0, 0);
-        for (int i = 0; i < 2 * height + 1; i++) {
-            for (int j = 0; j < 2 * width + 1; j++) {
+        for (int i = 0; i < height ; i++) {
+            for (int j = 0; j < width ; j++) {
                 Cell c = maze[i][j];
                 if (c.getState() == CellInfo.WALL) {
                     System.out.print( "#" ); // Red color for #
@@ -205,7 +208,7 @@ public class Mazes {
     }
 
     public static void main(String[] args) {
-        Mazes mazes = new Mazes(5, 5);
+        Mazes mazes = new Mazes(10, 10);
         mazes.printMaze();
     }
 

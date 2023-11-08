@@ -20,6 +20,7 @@ public class Case{
 
     private Cell cell;
     private GraphicMazes gm;
+    private boolean hasBeenShooted = false;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
@@ -127,6 +128,17 @@ public class Case{
         return square;
     }
 
+    public static Node showShootedCase(Node node){
+        Rectangle square = createSquare();
+        square.setFill(Color.RED);
+        square.setOpacity(0.3);
+
+        StackPane stack = new StackPane();
+        stack.getChildren().addAll(node, square);
+
+        return stack;
+    }
+
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
@@ -161,6 +173,12 @@ public class Case{
             } 
         }
 
+        if(hasBeenShooted){
+            n = showShootedCase(n);
+        }
+
+        
+
         n.setOnMouseClicked(e -> {
             clickCaseAction(e);
         });
@@ -178,19 +196,20 @@ public class Case{
     public void clickCaseAction(MouseEvent e){
         // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
         Coordinate c;
-        if(Launch.game.getTurn().equals(Game.MONSTER)){
+        if(Launch.game.getTurn().equals(Main.MONSTER)){
             c = new Coordinate(Launch.game.getMonster().getCoord().getRow(), Launch.game.getMonster().getCoord().getCol());
             if(Launch.game.getMonster().isValidMove(this.cell.getCoordinate())){
                 gm.modifyLabyrinthe(c);
-                Launch.game.setTurn(Game.HUNTER);
-                Launch.game.nextTurn(Game.HUNTER);
+                Launch.game.setTurn(Main.HUNTER);
+                Show.nextTurn(Main.HUNTER);
             }
         }else{
             c = this.cell.getCoordinate();
             if(Launch.game.getHunter().shoot(c)){
                 // gm.modifyHunterLabyrinthe(c);
-                Launch.game.setTurn(Game.MONSTER);
-                Launch.game.nextTurn(Game.MONSTER);
+                Launch.game.setTurn(Main.MONSTER);
+                Show.nextTurn(Main.MONSTER);
+                // this.gm.getMaze().getCell(cell.getCoordinate().getCol(), cell.getCoordinate().getRow()).hasBeenShooted = true;
             } 
         }
     }

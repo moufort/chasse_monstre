@@ -3,6 +3,24 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Mazes",
+            "request": "launch",
+            "mainClass": "map.Mazes",
+<<<<<<< HEAD
+            "projectName": "H4_SAE3A_78a243b6"
+=======
+            "projectName": "H4_SAE3A_d5b5e7a8"
+        },
+        {
+            "type": "java",
+            "name": "Launch",
+            "request": "launch",
+            "mainClass": "javafx.Launch",
+            "projectName": "H4_SAE3A_d5b5e7a8"
+>>>>>>> 7f42d1cfdb71f060c8342d03fd8f52ad019d2890
+        },
+        {
+            "type": "java",
             "name": "Launch",
             "request": "launch",
             "mainClass": "javafx.Launch",

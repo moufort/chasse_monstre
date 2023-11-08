@@ -90,7 +90,7 @@ public class Game{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        maze = new Mazes(3, 3);
+        maze = new Mazes(9, 9);
         monster = new Monster(maze.printMaze());
         m = new GraphicMazes(maze);
         monster.initialize(maze);
