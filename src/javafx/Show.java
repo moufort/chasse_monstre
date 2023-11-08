@@ -67,6 +67,12 @@ public class Show{
                 Launch.game.showMaze(Main.MONSTER);
             }else{
                 Launch.game.showMaze(Main.HUNTER);
+                /*if (!Launch.game.getHunter().getHunterWins()){
+                    stage.close();   
+                }
+                if(Launch.game.getHunter().getHunterWins()){
+                    stage.close();
+                }*/
             }
         });
     }

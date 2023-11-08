@@ -245,6 +245,10 @@ public class Mazes {
         return maze[height][width];
     }
 
+    public Cell getCell(Coordinate coord) {
+        return maze[coord.getRow()][coord.getCol()];
+    }
+
     /**
      * retourne la largeur du labyrinthe
      * @return la largeur du labyrinthe

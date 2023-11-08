@@ -36,9 +36,19 @@ public class Hunter extends Player {
         return hunterMazes;
     }
 
+    /*
+     * Permet de savoir si le monstre a gagné.
+     */
     public boolean monsterWin(){
-        return true;
+        return m.getExit().equals(m.MonsterPose());
+    }
 
+    /*
+     * Permet de savoir si le chasseur a gagné.
+     */
+
+    public boolean hunterWin(Coordinate coord){
+        return m.getCell(coord).equals(m.MonsterPose());
     }
 
     /**
@@ -48,15 +58,16 @@ public class Hunter extends Player {
      * le tir n'a pas été effectué.
      */
     public boolean shoot(Coordinate coord){
-        if(!m.getCell(coord.getCol(), coord.getRow()).getState().equals(null)){
-            if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EXIT)){
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.EMPTY);
-            } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.MONSTER)) {
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.MONSTER);
+        if(!m.getCell(coord).getState().equals(null)){
+            if(m.getCell(coord).getState().equals(CellInfo.EXIT)){
+                hunterMazes.getCell(coord).setInfo(CellInfo.EMPTY);
+            } else if(hunterWin(coord)) {
                 setHunterWins(true);
+            }else if(monsterWin()){
+                setHunterWins(false);
             }else{
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(m.getCell(coord.getCol(), coord.getRow()).getState());
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setMonsterTurn(m.getCell(coord.getCol(), coord.getRow()).getMonsterTurn());
+                hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
+                hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
             }
             return true;
         }
