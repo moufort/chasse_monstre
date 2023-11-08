@@ -1,6 +1,11 @@
 package javafx;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class Show{
@@ -16,5 +21,53 @@ public class Show{
         stage.setTitle(title);
         stage.setScene(scene);
         stage.show();
+    }
+
+    /** Permet d'afficher la section paramètre du menu (encore vide pour l'instant)
+     */
+    public static void showParam(){
+        // Show.showStage(new Scene(v), "Paramètre");
+    }
+
+    /** Permet d'afficher le menu de départ
+     */
+    public static void showMenu(){
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("Menu");
+        Button jouer = new Button("Jouer");
+        Button param = new Button("Paramètres");
+
+        jouer.setOnMousePressed(e -> {
+            Launch.game.initializeGame();
+        });
+        param.setOnMouseClicked(e -> {
+            showParam();
+        });
+
+        v.getChildren().addAll(label,jouer,param);
+
+        Show.showStage(new Scene(v), "MonsterHunter");
+    }
+
+    /** Permet le changement de joueur aprés que l'un est joué son tour
+     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
+     */
+    public static void nextTurn(String player){
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("C'est au tour du " + player + "\n Cliquez sur la fenêtre quand vous êtes prêt");
+        v.getChildren().addAll(label);
+        Show.showStage(new Scene(v),"changement de joueur");
+
+        v.setOnMouseClicked(e -> {
+            if(player.equals(Main.MONSTER)){
+                Launch.game.showMaze(Main.MONSTER);
+            }else{
+                Launch.game.showMaze(Main.HUNTER);
+            }
+        });
     }
 }

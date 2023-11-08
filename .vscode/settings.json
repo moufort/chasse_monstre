@@ -3,9 +3,7 @@
         "lib/javafx/*.jar",
         "lib/javafx-sdk-17.0.9/lib/*.jar",
         "test-lib\\**\\*.jar",
-        "test-lib/**/*.jar",
-        "lib/junit-platform-console-standalone-1.10.0.jar",
-        "lib/junit-platform-console-standalone-1.10.1.jar"
+        "test-lib/**/*.jar"
     ],
     "java.project.sourcePaths": [
         "src"
