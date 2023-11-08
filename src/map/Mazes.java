@@ -45,6 +45,8 @@ public class Mazes {
         }
     }
 
+
+
     /**
      * Initialise le maze avec des murs
      */
@@ -91,6 +93,7 @@ public class Mazes {
         int yExit = 0;
         int xEntry = 0;
         int yEntry =0;
+        boolean out = false;
         // tant que l'entrée et la sortie sont trop proches
         do {
             sideEntry = random.nextInt(4); // côté pour l'entrée aléatoire
@@ -99,48 +102,78 @@ public class Mazes {
             // en fonction du côté obtenu, oon choisit une position aléatoire sur ce côté pour l'entrée
             switch (sideEntry) {   
                 case 0: // Haut
-                    xEntry = random.nextInt(width-2)+1 ;
+                    xEntry = random.nextInt(width-2) + 1;
                     yEntry = 1;
                     break;
                 case 1: // Droite
                     xEntry = width-2;
-                    yEntry = random.nextInt(height-2)+1 ;
+                    yEntry = random.nextInt(height-2) + 1;
                     break;
                 case 2: // Bas
-                    xEntry = random.nextInt(width-2)+1  ;
-                    yEntry = height-1;
+                    xEntry = random.nextInt(width-2) + 1;
+                    yEntry = height-2;
                     break;
                 case 3: // Gauche
                     xEntry = 1;
-                    yEntry = random.nextInt(height-2)+1  ;
+                    yEntry = random.nextInt(height-2) + 1;  ;
                     break;
             }
             // en fonction du côté obtenu, on choisit une position aléatoire sur ce côté pour la sortie
             switch (sideExit) {
                 case 0: // Haut
-                    xExit = random.nextInt(width-2)+1  ;
+                    xExit = random.nextInt(width) ;
                     yExit = 0;
                     break;
                 case 1: // Droite
                     xExit = width-1;
-                    yExit = random.nextInt(height-2)+1  ;
+                    yExit = random.nextInt(height) ;
                     break;
                 case 2: // Bas
-                    xExit = random.nextInt(width-2)+1   ;
+                    xExit = random.nextInt(width)   ;
                     yExit = height-1;
                     break;
                 case 3: // Gauche
                     xExit = 0;
-                    yExit = random.nextInt(height-2)+1  ;
+                    yExit = random.nextInt(height)  ;
                     break;
             }
 
+
+            if (this.isAccessible(xEntry, yEntry)&& this.isAccessible(xExit, yExit)){
+                out = true; 
+            }
+            
         }// tant que l'entrée et la sortie sont trop proches
-        while (((yEntry - yExit) < 2/width && Math.abs(xEntry - xExit) < 2/height ) || (yExit - yEntry) < 2/width && (xExit - xEntry) < 2/height );
+        while ( !out || sideEntry == sideExit);
 
         maze[yEntry][xEntry].setInfo(CellInfo.MONSTER); 
         maze[yExit][xExit].setInfo(CellInfo.EXIT);
+        
+        
     }
+
+
+    /**
+     * regarde si la cell est accessible ou non, c a dire un des 4 voisins est vide
+     * @param x
+     * @param y
+     * @return true si la cell est accessible
+     */
+    public boolean isAccessible(int x, int y) {
+        // regarde si la cell est accessible ou non, c a dire un des 4 voisins est vide
+        for (Voisin v : Voisin.values()) {
+            int xVoisin = x + v.getDeltaX();
+            int yVoisin = y + v.getDeltaY();
+            try{
+                if (maze[yVoisin][xVoisin].getState() == CellInfo.EMPTY) {
+                    return true;
+                }
+            }catch(ArrayIndexOutOfBoundsException e){}
+        }
+        return false;
+    }
+
+
 
     /** melange les direction de génération du labyrinthe
      * @param array tableau de direction
@@ -162,7 +195,7 @@ public class Mazes {
 
     // affiche le labyrinthe
     // retourne les coordonnées du monster
-    public Coordinate printMaze() {
+    public void printMaze() {
         Coordinate res = new Coordinate(0, 0);
         for (int i = 0; i < height ; i++) {
             for (int j = 0; j < width ; j++) {
@@ -179,9 +212,27 @@ public class Mazes {
                 }
             }
             System.out.println();
+        }        
+    }
+
+    /**
+     * retourne la position du monstre
+     * @return la position du monstre
+     */
+    public Coordinate MonsterPose(){
+        Coordinate res = new Coordinate(0, 0);
+        for (int i = 0; i < height ; i++) {
+            for (int j = 0; j < width ; j++) {
+                Cell c = maze[i][j];
+                if (c.getState() == CellInfo.MONSTER) {
+                    return res = c.getCoordinate();
+                }
+            }
         }          
         return res;
+
     }
+
     /**
      * retourne la cellule aux coordonnées données
      * @param width de la cellule
