@@ -30,7 +30,7 @@ public class GraphicMazes {
      */
     public void makeGraphicMazes(String player){
         VBox v;
-        maze.printMaze();
+        maze.MonsterPose();
         if(player.equals("Monster")){
             v = makeGraphicMazesMonster();
         }else{

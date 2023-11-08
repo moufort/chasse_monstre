@@ -37,8 +37,8 @@ public class Main{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        Mazes maze = new Mazes(3, 3);
-        monster = new Monster(maze.printMaze());
+        Mazes maze = new Mazes(30, 10);
+        monster = new Monster(maze.MonsterPose());
         m = new GraphicMazes(maze);
         monster.initialize(maze);
         hunter = new Hunter(maze);
