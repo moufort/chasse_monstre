@@ -12,7 +12,6 @@ public class Hunter extends Player {
 
     public Hunter(Mazes m) {
         this.m = m;
-        this.hunterWins = false;
         initialize(m.getWidth(), m.getHeight());
     }
 
@@ -35,6 +34,11 @@ public class Hunter extends Player {
 
     public Mazes getHunterMazes() {
         return hunterMazes;
+    }
+
+    public boolean monsterWin(){
+        return true;
+
     }
 
     /**

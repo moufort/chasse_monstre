@@ -3,6 +3,7 @@ package player;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
+import map.Voisines;
 import main.java.fr.univlille.iutinfo.utils.*;
 
 public class Monster extends Player{
@@ -23,13 +24,13 @@ public class Monster extends Player{
     }
 
     public boolean setCoord(int x, int y) {
-        if (x >= maze.length || x < 0 || y >= maze[0].length || y < 0) return false;
-        this.coord = new Coordinate(x, y);
-        return true;
+        return setCoord(new Coordinate(x, y));
     }
 
-    public void setCoord(Coordinate coord) {
+    public boolean setCoord(Coordinate coord) {
+        if (coord.getCol() >= maze.length || coord.getCol() < 0 || coord.getRow() >= maze[0].length || coord.getRow() < 0) return false;
         this.coord = coord;
+        return true;
     }
 
     public Coordinate getCoord() {
@@ -41,7 +42,7 @@ public class Monster extends Player{
      * @return un tableau de boolean à 2 dimenssions où true correspond à WALL et false correspond à EMPTY
      */
     public boolean[][] toMonsterTab(Mazes maze) {
-        boolean[][] res = new boolean[maze.getHeight()][maze.getWidth() ];
+        boolean[][] res = new boolean[maze.getHeight()][maze.getWidth()];
         for (int i = 0; i < maze.getWidth() ; i++) {
             for (int j = 0; j < maze.getHeight() ; j++) {
                 if (maze.getCell(i, j).getState().equals(CellInfo.WALL)) {
@@ -53,9 +54,15 @@ public class Monster extends Player{
     }
 
     public boolean isValidMove(Coordinate newCoord) {
-        if(!maze[newCoord.getRow()][newCoord.getCol()]) {
-            setCoord(newCoord);
-            return true;
+        if(maze[newCoord.getRow()][newCoord.getCol()]) {
+            return false;
+        }
+        int x;
+        int y;
+        for (Voisines v : Voisines.values()) {
+            x = coord.getCol()+v.getDeltaX();
+            y = coord.getRow()+v.getDeltaY();
+            if (newCoord.getCol() == x && newCoord.getRow() == y) return setCoord(newCoord);
         }
         return false;
     }

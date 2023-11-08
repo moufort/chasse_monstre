@@ -8,6 +8,9 @@ public class Mazes {
     private int height;
     private Cell[][] maze;
     private Random random;
+    private Coordinate entry;
+    private Coordinate exit;
+
 
     /**
     * Constructeur de la classe Mazes.
@@ -137,8 +140,6 @@ public class Mazes {
                     yExit = random.nextInt(height)  ;
                     break;
             }
-
-
             if (this.isAccessible(xEntry, yEntry)&& this.isAccessible(xExit, yExit)){
                 out = true; 
             }
@@ -148,8 +149,9 @@ public class Mazes {
 
         maze[yEntry][xEntry].setInfo(CellInfo.MONSTER); 
         maze[yExit][xExit].setInfo(CellInfo.EXIT);
-        
-        
+
+        setEntry(new Coordinate(xEntry, yEntry));
+        setExit(new Coordinate(xExit, yExit));
     }
 
 
@@ -256,6 +258,21 @@ public class Mazes {
      */
     public int getHeight() {
         return height;
+    }
+
+    public Coordinate getEntry() {
+        return entry;
+    }
+
+    public Coordinate getExit() {
+        return exit;
+    }
+
+    public void setEntry(Coordinate entry) {
+        this.entry = entry;
+    }
+    public void setExit(Coordinate exit) {
+        this.exit = exit;
     }
 
     public static void main(String[] args) {
