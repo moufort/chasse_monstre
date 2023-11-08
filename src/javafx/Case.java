@@ -198,7 +198,7 @@ public class Case{
         Coordinate c;
         if(Launch.game.getTurn().equals(Main.MONSTER)){
             c = new Coordinate(Launch.game.getMonster().getCoord().getRow(), Launch.game.getMonster().getCoord().getCol());
-            if(Launch.game.getMonster().play(this.cell.getCoordinate())){
+            if(Launch.game.getMonster().isValidMove(this.cell.getCoordinate())){
                 gm.modifyLabyrinthe(c);
                 Launch.game.setTurn(Main.HUNTER);
                 Show.nextTurn(Main.HUNTER);
