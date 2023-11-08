@@ -31,88 +31,21 @@ public class Case{
         this.gm = gm;
     }
 
-    /** Permet de retourner une Case déssiner pour des cases vides
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showEmptyCase(){
+    public static Node showRectangleCase(Color color){
         Rectangle square = createSquare();
-        square.setFill(Color.LIGHTBLUE);
+        square.setFill(color);
         return square;
     }
 
-    /** Permet de retourner une Case déssiner pour des cases Mur
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showWallCase(){
+    public static Node showStackPaneNode(Color color, String titre){
         Rectangle square = createSquare();
-        square.setFill(Color.GREY);
-        return square;
-    }
-
-    /** Permet de retourner une Case déssiner pour des cases Monstre
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showMonsterCase(){
-        Rectangle square = createSquare();
-        square.setFill(Color.LIGHTBLUE);
+        square.setFill(color);
         
-        Label l = new Label("M");
-
-        StackPane stack = new StackPane();
-        stack.getChildren().addAll(square,l);
-        return stack;
-    }
-
-    /** Permet de retourner une Case déssiner pour des cases Hunter
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showHunterCase(){
-        Rectangle square = createSquare();
-        square.setFill(Color.LIGHTBLUE);
-        
-        Label l = new Label("H");
-
-        StackPane stack = new StackPane();
-        stack.getChildren().addAll(square,l);
-        return stack;
-    }
-
-    /** Permet de retourner une Case déssiner pour des cases Exit
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showExitCase(){
-        Rectangle square = createSquare();
-        square.setFill(Color.LIGHTBLUE);
-        
-        Label l = new Label("E");
-
-        StackPane stack = new StackPane();
-        stack.getChildren().addAll(square,l);
-        return stack;
-    }
-
-    /** Permet de retourner une Case déssiner pour des cases numeroter
-     * @param 
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showNumerotedCase(int turn){
-        Rectangle square = createSquare();
-        square.setFill(Color.LIGHTBLUE);
-        
-        Label l = new Label(""+turn);
+        Label l = new Label(titre);
 
         StackPane stack = new StackPane();
         stack.getChildren().addAll(square, l);
         return stack;
-    }
-
-    /** Permet de retourner une Case déssiner pour des cases inconnus
-     * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
-     */
-    public static Node showUnknowCase(){
-        Rectangle square = createSquare();
-        square.setFill(Color.BLACK);
-        return square;
     }
 
     /** Permet de crée un Rectangle, base de toutes les cases
@@ -146,38 +79,36 @@ public class Case{
         Node n;
 
         if(cell == null || cell.getState() == null){
-            n = showUnknowCase();
+            n = showRectangleCase(Color.BLACK);
         }else{
            switch (cell.getState()) {
                 case EMPTY:
                     if(cell.getMonsterTurn() > 0 ){
-                        n = showNumerotedCase(cell.getMonsterTurn());
+                        n = showStackPaneNode(Color.LIGHTBLUE, "" + cell.getMonsterTurn());
                     }else{
-                        n = showEmptyCase();
+                        n = showRectangleCase(Color.LIGHTBLUE);
                     }
                     break;
                 case WALL:
-                    n = showWallCase();
+                    n = showRectangleCase(Color.GREY);
                     break;
                 case MONSTER:
-                    n = showMonsterCase();
+                    n = showStackPaneNode(Color.LIGHTBLUE, "M");
                     break;
                 case HUNTER:
-                    n = showHunterCase();
+                    n = showStackPaneNode(Color.LIGHTBLUE, "H");
                     break;
                 case EXIT:
-                    n = showExitCase();
+                    n = showStackPaneNode(Color.LIGHTBLUE, "E");
                     break;
                 default: 
-                    n = showUnknowCase();
+                    n = showRectangleCase(Color.BLACK);
             } 
         }
 
         if(hasBeenShooted){
             n = showShootedCase(n);
         }
-
-        
 
         n.setOnMouseClicked(e -> {
             clickCaseAction(e);
@@ -194,7 +125,6 @@ public class Case{
      * @param e un MouseEvent d'un clique sur la case
      */
     public void clickCaseAction(MouseEvent e){
-        // System.out.println("row: " + cell.getCoordinate().getRow() + " col: " + cell.getCoordinate().getCol() + "   " + cell.getState().name());
         Coordinate c;
         if(Launch.game.getTurn().equals(Main.MONSTER)){
             c = new Coordinate(Launch.game.getMonster().getCoord().getRow(), Launch.game.getMonster().getCoord().getCol());

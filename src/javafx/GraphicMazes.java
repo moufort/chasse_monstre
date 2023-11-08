@@ -31,10 +31,10 @@ public class GraphicMazes {
     public void makeGraphicMazes(String player){
         VBox v;
         maze.MonsterPose();
-        if(player.equals("Monster")){
-            v = makeGraphicMazesMonster();
+        if(player.equals(Main.MONSTER)){
+            v = makeGraphicMazesPlayer(maze);
         }else{
-            v = makeGraphicMazesHunter();
+            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes());
         }
         Show.showStage(new Scene(v), "jeu");
     }
@@ -42,31 +42,13 @@ public class GraphicMazes {
     /** Permet d'afficher la vue du monstre
      * @return Une VBox avec une grille de case correspondant à la vue du Monstre
      */
-    public VBox makeGraphicMazesMonster(){
+    public VBox makeGraphicMazesPlayer(Mazes maze){
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
                 h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
-                h.setSpacing(0.5);
-            }
-            v.getChildren().add(h);
-            v.setSpacing(0.5);
-        }
-        return v;
-    }
-
-    /** Permet d'afficher la vue du Hunter
-     * @return Une VBox avec une grille de case correspondant à la vue du Chasseur
-     */
-    public VBox makeGraphicMazesHunter(){
-        VBox v = new VBox();
-        HBox h;
-        for(int i = 0; i <  maze.getHeight() ; i++){
-            h = new HBox();
-            for(int j = 0 ; j <  maze.getWidth(); j++){
-                h.getChildren().add(new Case(Launch.game.getHunter().getHunterMazes().getCell(j,i), this).showCase());
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
