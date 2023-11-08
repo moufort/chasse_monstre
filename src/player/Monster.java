@@ -4,7 +4,6 @@ import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
 import map.Voisines;
-import main.java.fr.univlille.iutinfo.utils.*;
 
 public class Monster extends Player{
 
@@ -28,7 +27,6 @@ public class Monster extends Player{
     }
 
     public boolean setCoord(Coordinate coord) {
-        if (coord.getCol() >= maze.length || coord.getCol() < 0 || coord.getRow() >= maze[0].length || coord.getRow() < 0) return false;
         this.coord = coord;
         return true;
     }
@@ -53,7 +51,14 @@ public class Monster extends Player{
         return res;
     }
 
+    /**Vérifie que la coordonnée en paramètre est valide pour un déplacement, c'est-à-dire que la case n'est pas un mur 
+     * et que la cordonnée est à la distance définie par les vecteurs de l'enum Voisines en partant des coordonnées du Monster
+     * Si elle est correspondante, alors le Monster effectue le mouvement
+     * @param newCoord la coordonnée à tseter
+     * @return un booléen indiquant true si le Monster a pu se déplacer
+     */
     public boolean isValidMove(Coordinate newCoord) {
+        if (newCoord.getCol() >= maze.length || newCoord.getCol() < 0 || newCoord.getRow() >= maze[0].length || newCoord.getRow() < 0) return false;
         if(maze[newCoord.getRow()][newCoord.getCol()]) {
             return false;
         }

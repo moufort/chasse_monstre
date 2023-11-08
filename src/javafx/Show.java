@@ -68,6 +68,9 @@ public class Show{
             }else{
                 Launch.game.showMaze(Main.HUNTER);
             }
-        });
+        }
+        
+        
+        );
     }
 }

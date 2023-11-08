@@ -3,7 +3,7 @@ package map;
 public class Coordinate {
     private int row;
     private int col;
-    
+
     public Coordinate(int row, int col) {
         this.row = row;
         this.col = col;
@@ -17,5 +17,21 @@ public class Coordinate {
     }
     public int getCol() {
         return col;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Coordinate other = (Coordinate) obj;
+        if (row != other.row)
+            return false;
+        if (col != other.col)
+            return false;
+        return true;
     }
 }
