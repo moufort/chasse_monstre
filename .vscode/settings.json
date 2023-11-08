@@ -5,7 +5,8 @@
         "test-lib\\**\\*.jar",
         "test-lib/**/*.jar",
         "lib/junit-platform-console-standalone-1.10.0.jar",
-        "lib/junit-platform-console-standalone-1.10.1.jar"
+        "lib/junit-platform-console-standalone-1.10.1.jar",
+        "lib/cam-player-api-base.jar"
     ],
     "java.project.sourcePaths": [
         "src"
