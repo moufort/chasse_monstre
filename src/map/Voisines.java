@@ -1,4 +1,4 @@
-package tpsae;
+package map;
 
 public enum Voisines {
     DROITE(1, 0),

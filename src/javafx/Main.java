@@ -15,7 +15,7 @@ public class Main implements Observer{
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
 
-    private int nbTurn = 0;
+    private int nbTurn = 1;
     private GraphicMazes m;
 
     private String turn;
@@ -39,7 +39,7 @@ public class Main implements Observer{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        Mazes maze = new Mazes(30, 10);
+        Mazes maze = new Mazes(15, 15);
         monster = new Monster(maze.MonsterPose());
         m = new GraphicMazes(maze);
         monster.initialize(maze);
