@@ -70,13 +70,5 @@ public class GraphicMazes {
     public Mazes getMaze() {
         return maze;
     }
-
-    // /** Permet de modifier le labyrinthe du Chasseur après avoir tiré sur une case
-    //  * @param shootingCase Les coordonées de la case sur lequel le chasseur à tirer
-    //  */
-    // public void modifyHunterLabyrinthe(Coordinate shootingCase){
-    //     Launch.game.getHunter().getHunterMazes().getCell(shootingCase.getCol(), shootingCase.getRow()).setInfo(maze.getCell(shootingCase.getCol(), shootingCase.getRow()).getState());
-    // }
-
     
 }

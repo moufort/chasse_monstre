@@ -123,10 +123,6 @@ public class Case{
             clickCaseAction(e);
         });
 
-        // n.setOnKeyPressed(e -> {
-        //     keyPressedAction(e);
-        // });
-
         return n;
     }
 
@@ -145,17 +141,9 @@ public class Case{
         }else{
             c = this.cell.getCoordinate();
             if(Launch.game.getHunter().shoot(c)){
-                // gm.modifyHunterLabyrinthe(c);
                 Launch.game.setTurn(Main.MONSTER);
                 Show.nextTurn(Main.MONSTER);
-                // this.gm.getMaze().getCell(cell.getCoordinate().getCol(), cell.getCoordinate().getRow()).hasBeenShooted = true;
             } 
         }
     }
-
-    // public void keyPressedAction(KeyEvent e){
-    //     // if(e.getCharacter()){
-    //         System.out.println(e.getCharacter());
-    //     // }
-    // }
 }

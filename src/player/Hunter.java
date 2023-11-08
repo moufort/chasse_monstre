@@ -1,5 +1,6 @@
 package player;
 
+import map.Cell;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -48,15 +49,17 @@ public class Hunter extends Player {
      * le tir n'a pas été effectué.
      */
     public boolean shoot(Coordinate coord){
-        if(!m.getCell(coord.getCol(), coord.getRow()).getState().equals(null)){
-            if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.EXIT)){
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.EMPTY);
-            } else if(m.getCell(coord.getCol(), coord.getRow()).getState().equals(CellInfo.MONSTER)) {
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(CellInfo.MONSTER);
+        Cell mCell = m.getCell(coord.getCol(), coord.getRow());
+        Cell hunterMazesCell = hunterMazes.getCell(coord.getCol(), coord.getRow());
+        if(!mCell.getState().equals(null)){
+            if(mCell.getState().equals(CellInfo.EXIT)){
+                hunterMazesCell.setInfo(CellInfo.EMPTY);
+            } else if(mCell.getState().equals(CellInfo.MONSTER)) {
+                hunterMazesCell.setInfo(CellInfo.MONSTER);
                 setHunterWins(true);
             }else{
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setInfo(m.getCell(coord.getCol(), coord.getRow()).getState());
-                hunterMazes.getCell(coord.getCol(), coord.getRow()).setMonsterTurn(m.getCell(coord.getCol(), coord.getRow()).getMonsterTurn());
+                hunterMazesCell.setInfo(mCell.getState());
+                hunterMazesCell.setMonsterTurn(mCell.getMonsterTurn());
             }
             return true;
         }

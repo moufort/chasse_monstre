@@ -10,7 +10,7 @@ import player.*;
  * CLASSE PRINCIPALE, EQUIVALENT AU MENU
  * 
  */
-public class Main implements Observer{
+public class Main{
 
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
@@ -70,17 +70,5 @@ public class Main implements Observer{
 
     public void setNbTurn(int nbTurn) {
         this.nbTurn = nbTurn;
-    }
-
-    @Override
-    public void update(Subject subj) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
-    }
-
-    @Override
-    public void update(Subject subj, Object data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 }
