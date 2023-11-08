@@ -45,9 +45,9 @@ public class GraphicMazes {
     public VBox makeGraphicMazesMonster(){
         VBox v = new VBox();
         HBox h;
-        for(int i = 0; i < 2 * maze.getHeight() + 1; i++){
+        for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
-            for(int j = 0 ;j < 2 * maze.getWidth() + 1; j++){
+            for(int j = 0 ;j <  maze.getWidth() ; j++){
                 h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
             }
             v.getChildren().add(h);
@@ -61,9 +61,9 @@ public class GraphicMazes {
     public VBox makeGraphicMazesHunter(){
         VBox v = new VBox();
         HBox h;
-        for(int i = 0; i < 2 * maze.getHeight() + 1; i++){
+        for(int i = 0; i <  maze.getHeight() ; i++){
             h = new HBox();
-            for(int j = 0 ; j < 2 * maze.getWidth() + 1; j++){
+            for(int j = 0 ; j <  maze.getWidth(); j++){
                 h.getChildren().add(new Case(Launch.game.getHunter().getHunterMazes().getCell(j,i), this).showCase());
             }
             v.getChildren().add(h);

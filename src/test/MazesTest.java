@@ -13,8 +13,8 @@ public class MazesTest {
         int exit = 0;
         for(int i = 0; i < 100; i++){
             Mazes mazes = new Mazes(5, 5);
-            for(int j = 0; j < 2*mazes.getWidth()+1; j++){
-                for(int k = 0; k < 2*mazes.getHeight()+1; k++){
+            for(int j = 0; j < mazes.getWidth(); j++){
+                for(int k = 0; k < mazes.getHeight(); k++){
                     if(mazes.getCell(j, k).getState() == CellInfo.MONSTER){
                         entry++;
                     }
@@ -32,10 +32,10 @@ public class MazesTest {
     public void test_exit_border(){
         for(int i = 0; i < 100; i++){
             Mazes mazes = new Mazes(5, 5);
-            for(int j = 0; j < 2*mazes.getWidth()+1; j++){
-                for(int k = 0; k < 2*mazes.getHeight()+1; k++){
+            for(int j = 0; j < mazes.getWidth(); j++){
+                for(int k = 0; k < mazes.getHeight(); k++){
                     if(mazes.getCell(j, k).getState() == CellInfo.EXIT){
-                        assertTrue(j == 0 || j == 2*mazes.getWidth() || k == 0 || k == 2*mazes.getHeight());
+                        assertTrue(j == 0 || j == mazes.getWidth() || k == 0 || k == mazes.getHeight());
                     }
                 }
             }
@@ -46,10 +46,10 @@ public class MazesTest {
     public void test_entry_border(){
         for(int i = 0; i < 100; i++){
             Mazes mazes = new Mazes(5, 5);
-            for(int j = 0; j < 2*mazes.getWidth()+1; j++){
-                for(int k = 0; k < 2*mazes.getHeight()+1; k++){
+            for(int j = 0; j < mazes.getWidth(); j++){
+                for(int k = 0; k < mazes.getHeight(); k++){
                     if(mazes.getCell(j, k).getState() == CellInfo.MONSTER){
-                        assertTrue(j == 1 || j == 2*mazes.getWidth()-1 || k == 1 || k == 2*mazes.getHeight()-1);
+                        assertTrue(j == 1 || j == mazes.getWidth()-1 || k == 1 || k == mazes.getHeight()-1);
                     }
                 }
             }
