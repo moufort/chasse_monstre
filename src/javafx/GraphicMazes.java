@@ -39,8 +39,8 @@ public class GraphicMazes {
         Show.showStage(new Scene(v), "jeu");
     }
 
-    /** Permet d'afficher la vue du monstre
-     * @return Une VBox avec une grille de case correspondant à la vue du Monstre
+    /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
+     * @return Une VBox avec une grille de case correspondant à la vue du joueur
      */
     public VBox makeGraphicMazesPlayer(Mazes maze){
         VBox v = new VBox();

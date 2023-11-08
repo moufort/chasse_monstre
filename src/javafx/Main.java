@@ -39,11 +39,7 @@ public class Main implements Observer{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-<<<<<<< HEAD
         Mazes maze = new Mazes(10, 10);
-=======
-        Mazes maze = new Mazes(15, 15);
->>>>>>> 1f78ccab360ba4e10e07da8e75653a10385b100a
         monster = new Monster(maze.MonsterPose());
         m = new GraphicMazes(maze);
         monster.initialize(maze);

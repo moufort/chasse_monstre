@@ -31,12 +31,21 @@ public class Case{
         this.gm = gm;
     }
 
+    /**Crée un Node contenant un rectangle de couleur
+     * @param color La Couleur du rectangle
+     * @return Un Node du rectangle
+     */
     public static Node showRectangleCase(Color color){
         Rectangle square = createSquare();
         square.setFill(color);
         return square;
     }
 
+    /**Crée un Node contenant un StackPane avec un rectangle de couleur et un texte au millieu
+     * @param color La Couleur du rectangle
+     * @param titre Le texte au centre du rectangle
+     * @return Un Node du StackPane
+     */
     public static Node showStackPaneNode(Color color, String titre){
         Rectangle square = createSquare();
         square.setFill(color);
