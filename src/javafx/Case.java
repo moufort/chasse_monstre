@@ -122,8 +122,8 @@ public class Case{
         Rectangle square = new Rectangle();
         square.setX(0);
         square.setY(0);
-        square.setWidth(50.0f);
-        square.setHeight(50.0f);
+        square.setWidth(25.0f);
+        square.setHeight(25.0f);
 
         return square;
     }
