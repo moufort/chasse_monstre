@@ -10,6 +10,7 @@ import map.Coordinate;
 public abstract class Player extends Subject{
     protected List<Strategy> attached;
     protected Coordinate coord;
+    protected boolean win;
 
     protected Player() {
         attached = new ArrayList<>();

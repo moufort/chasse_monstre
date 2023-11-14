@@ -63,14 +63,25 @@ public class Show{
         Show.showStage(new Scene(v),"changement de joueur");
 
         v.setOnMouseClicked(e -> {
-            if(player.equals(Main.MONSTER)){
+            if (Launch.game.getMonster().getMonsterWin()){
+                stage.close();
+            }
+            else if (Launch.game.getHunter().getHunterWins()) {
+                stage.close();
+            }
+            else if(player.equals(Main.MONSTER)){
                 Launch.game.showMaze(Main.MONSTER);
             }else{
                 Launch.game.showMaze(Main.HUNTER);
             }
+<<<<<<< HEAD
         }
         
         
         );
+=======
+            
+        });
+>>>>>>> antoine
     }
 }

@@ -12,9 +12,10 @@ public class Launch extends Application {
         game = new Main();
         game.start();
     }
-
+ 
     public static void main(String[] args) {
         Application.launch(args);
     }
     
 }
+ 

@@ -8,17 +8,24 @@ import map.Voisines;
 public class Monster extends Player{
 
     boolean[][] maze;
+    Coordinate exit;
 
     public Monster(Coordinate coord) {
         super();
         this.coord = coord;
     }
 
+    public boolean getMonsterWin() {
+        return this.win;
+    }
+
+
     public void initialize(boolean[][] maze) {
         this.maze =  maze;
     }
 
     public void initialize(Mazes maze) {
+        this.exit = maze.getExit();
         initialize(toMonsterTab(maze));
     }
 
@@ -27,6 +34,10 @@ public class Monster extends Player{
     }
 
     public boolean setCoord(Coordinate coord) {
+        if (coord.getCol() >= maze.length || coord.getCol() < 0 || coord.getRow() >= maze[0].length || coord.getRow() < 0) return false;
+        if (this.exit.equals(coord)){ 
+            this.win = true;
+        }
         this.coord = coord;
         return true;
     }
@@ -34,6 +45,8 @@ public class Monster extends Player{
     public Coordinate getCoord() {
         return this.coord;
     }
+
+
 
     /**Converti un tableau de Cell en tableau de boolean
      * @param maze le Mazes à convertir

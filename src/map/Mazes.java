@@ -11,7 +11,6 @@ public class Mazes {
     private Coordinate entry;
     private Coordinate exit;
 
-
     /**
     * Constructeur de la classe Mazes.
      * @param width
@@ -147,8 +146,8 @@ public class Mazes {
         }// tant que l'entrée et la sortie sont trop proches
         while ( !out || sideEntry == sideExit);
 
-        maze[yEntry][xEntry].setInfo(CellInfo.MONSTER); 
-        maze[yExit][xExit].setInfo(CellInfo.EXIT);
+        maze[xEntry][yEntry].setInfo(CellInfo.MONSTER); 
+        maze[xExit][yExit].setInfo(CellInfo.EXIT);
 
         setEntry(new Coordinate(xEntry, yEntry));
         setExit(new Coordinate(xExit, yExit));
@@ -245,6 +244,10 @@ public class Mazes {
         return maze[height][width];
     }
 
+    public Cell getCell(Coordinate coord) {
+        return maze[coord.getRow()][coord.getCol()];
+    }
+
     /**
      * retourne la largeur du labyrinthe
      * @return la largeur du labyrinthe
@@ -278,6 +281,8 @@ public class Mazes {
     public static void main(String[] args) {
         Mazes mazes = new Mazes(10, 10);
         mazes.printMaze();
+        System.out.println(mazes.getEntry().getRow() + " " + mazes.getEntry().getCol());
+        System.out.println(mazes.MonsterPose().getRow() + " " + mazes.MonsterPose().getCol());
     }
 
 }
