@@ -19,6 +19,7 @@ import map.Mazes;
 public class GraphicMazes implements Observer{
 
     private Mazes maze;
+    private Coordinate ShootedCase;
 
     /** Constructeur de la clase Case
      * @param maze Le labyrinthe sur lequel on joue
@@ -30,13 +31,13 @@ public class GraphicMazes implements Observer{
     /** Permet de choisir quel vue afficher, monstre ou hunter
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public void makeGraphicMazes(String player){
+    public void makeGraphicMazes(String player, boolean cliquable){
         VBox v;
         maze.MonsterPose();
         if(player.equals(Main.MONSTER)){
-            v = makeGraphicMazesPlayer(maze);
+            v = makeGraphicMazesPlayer(maze, cliquable);
         }else{
-            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes());
+            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes(), cliquable);
         }
         Show.showStage(new Scene(v), "jeu");
     }
@@ -44,13 +45,13 @@ public class GraphicMazes implements Observer{
     /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
      * @return Une VBox avec une grille de case correspondant à la vue du joueur
      */
-    public VBox makeGraphicMazesPlayer(Mazes maze){
+    public VBox makeGraphicMazesPlayer(Mazes maze, boolean cliquable){
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
+                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase(cliquable));
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -72,6 +73,14 @@ public class GraphicMazes implements Observer{
     public Mazes getMaze() {
         return maze;
     }
+    
+    public Coordinate getShootedCase() {
+        return ShootedCase;
+    }
+
+    public void setShootedCase(Coordinate shootedCase) {
+        ShootedCase = shootedCase;
+    }
 
     @Override
     public void update(Subject subj) {
@@ -83,5 +92,5 @@ public class GraphicMazes implements Observer{
         Coordinate c = (Coordinate) data;
         System.out.println("" + c.getCol() + " " + c.getRow());
     }
-    
+
 }

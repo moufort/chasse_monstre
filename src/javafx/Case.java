@@ -1,6 +1,7 @@
 package javafx;
 
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -21,7 +22,6 @@ public class Case extends Subject{
 
     private Cell cell;
     private GraphicMazes gm;
-    private boolean hasBeenShooted = false;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
@@ -86,31 +86,33 @@ public class Case extends Subject{
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
-    public Node showCase(){
+    public Node showCase(boolean cliquable){
         Node n = null;
 
         if(cell == null || cell.getState() == null){
             n = showRectangleCase(Color.BLACK);
         }else{
-            if(cell.getMonsterTurn() > 0 ){
-                n = showStackPaneNode(Color.LIGHTBLUE, "" + cell.getMonsterTurn());
-            }else{
-               for(CaseInfo c : CaseInfo.values()){
-                    if(c.getCellInfo().equals(cell.getState())){
-                        n = showStackPaneNode(c.getColor(), c.getTitle());
+            for(CaseInfo c : CaseInfo.values()){
+                if(c.getCellInfo().equals(cell.getState())){
+                    if(c.equals(CaseInfo.EMPTY) && cell.getMonsterTurn() > 0){
+                        n = showStackPaneNode(Color.LIGHTBLUE, "" + cell.getMonsterTurn());
+                    }else{
+                       n = showStackPaneNode(c.getColor(), c.getTitle()); 
                     }
-                } 
-            }
-        }  
+                    
+                }
+            } 
+        }
 
-        if(hasBeenShooted){
+        if(cell.getCoordinate().equals(gm.getShootedCase())){
             n = showShootedCase(n);
         }
 
-        n.setOnMouseClicked(e -> {
-            clickCaseAction(e);
-        });
-
+        if(cliquable){
+            n.setOnMouseClicked(e -> {
+                clickCaseAction(e);
+            });
+        }
         return n;
     }
 
@@ -125,12 +127,26 @@ public class Case extends Subject{
                 // notifyObservers(c);
                 gm.modifyLabyrinthe(c);
                 Launch.game.setTurn(Main.HUNTER);
+
+                Launch.game.showMaze(Main.MONSTER,false);
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException e1) {
+                    e1.printStackTrace();
+                }
                 Show.nextTurn(Main.HUNTER);
             }
         }else{
             c = this.cell.getCoordinate();
             if(Launch.game.getHunter().shoot(c)){
+                gm.setShootedCase(c);
                 Launch.game.setTurn(Main.MONSTER);
+                Launch.game.showMaze(Main.HUNTER,false);
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException e1) {
+                    e1.printStackTrace();
+                }
                 Show.nextTurn(Main.MONSTER);
             } 
         }

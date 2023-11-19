@@ -4,12 +4,11 @@ import javafx.scene.paint.Color;
 import map.CellInfo;
 
 public enum CaseInfo {
-    EMPTY(CellInfo.EMPTY, Color.LIGHTBLUE, null), 
     WALL(CellInfo.WALL, Color.GREY, null),
     MONSTER(CellInfo.MONSTER, Color.LIGHTBLUE, "M"),
     HUNTER(CellInfo.HUNTER, Color.LIGHTBLUE, "H"),
+    EMPTY(CellInfo.EMPTY, Color.LIGHTBLUE, null),
     EXIT(CellInfo.EXIT, Color.LIGHTBLUE, "E");
-    // UNKNOW(null, Color.BLACK, null);
 
     private CellInfo cellInfo;
     private Color color;

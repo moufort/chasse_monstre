@@ -30,14 +30,14 @@ public class Main{
     /** Permet d'afficher un labyrinthe
      * @param player Un String désignant si il faut afficher le labyrinthe du monstre ou du chasseur
      */
-    public void showMaze(String player){
-        m.makeGraphicMazes(player);
+    public void showMaze(String player, boolean cliquable){
+        m.makeGraphicMazes(player, true);
     }
     
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        Mazes maze = new Mazes(10, 10);
+        Mazes maze = new Mazes(4, 4);
         monster = new Monster(maze.MonsterPose());
         m = new GraphicMazes(maze);
         monster.initialize(maze);
