@@ -53,16 +53,10 @@ public class Hunter extends Player {
      * le tir n'a pas été effectué.
      */
     public boolean shoot(Coordinate coord){
-        if(!m.getCell(coord).getState().equals(null)){
-            if(m.getCell(coord).getState().equals(CellInfo.EXIT)){
-                hunterMazes.getCell(coord).setInfo(CellInfo.EMPTY);
-            }            
-            else{
+        if(!m.getCell(coord).getState().equals(null) && !m.getCell(coord).getState().equals(CellInfo.EXIT)){
                 hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
                 hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
-            }
             setHunterWins(hunterWin(coord));
-            
             return true;
         }
         return false;
