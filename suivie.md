@@ -8,7 +8,7 @@ Antoine Gaienier :
 
 Quentin Moutte :
     - semaine 45 (du 6/11 au 12/11) : refactorisation du code javafx
-    - semaine 46 (du 13/11 au 19/11) : ajoute de fenetre (parametre et choix joueur), Monstre voit le tir du chasseur, et ajout d'un temps de latence pour que le joueur puisse voir son action.
+    - semaine 46 (du 13/11 au 19/11) : ajout de fenetre (parametre et choix joueur), Monstre voit le tir du chasseur, et ajout d'un temps de latence pour que le joueur puisse voir son action.
     - semaine 47 (du 20/11 au 26/11) :
     - semaine 48 (du 27/11 au 3/12) :
     - semaine 49 (du 4/12 au 10/12) :

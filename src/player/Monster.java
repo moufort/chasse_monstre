@@ -15,11 +15,6 @@ public class Monster extends Player{
         this.coord = coord;
     }
 
-    public boolean getMonsterWin() {
-        return this.win;
-    }
-
-
     public void initialize(boolean[][] maze) {
         this.maze =  maze;
     }
@@ -35,10 +30,9 @@ public class Monster extends Player{
 
     public boolean setCoord(Coordinate coord) {
         if (coord.getCol() >= maze.length || coord.getCol() < 0 || coord.getRow() >= maze[0].length || coord.getRow() < 0) return false;
-        if (this.exit.equals(coord)){ 
-            this.win = true;
-        }
+        Coordinate c = this.coord;
         this.coord = coord;
+        notifyObservers(c);
         return true;
     }
 

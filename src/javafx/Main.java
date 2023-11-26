@@ -13,10 +13,8 @@ public class Main{
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
 
-    private int nbTurn = 1;
+    private Show show;
     private GraphicMazes m;
-
-    private String turn;
 
     private Monster monster;
     private Hunter hunter;
@@ -24,14 +22,15 @@ public class Main{
     /** Cette fonction démarre le programme du jeu
      */
     public void start() throws Exception {
-        Show.showMenu();
+        show = new Show();
+        show.showMenu();
     }
 
     /** Permet d'afficher un labyrinthe
      * @param player Un String désignant si il faut afficher le labyrinthe du monstre ou du chasseur
      */
-    public void showMaze(String player, boolean cliquable){
-        m.makeGraphicMazes(player, true);
+    public void showMaze(String player){
+        m.makeGraphicMazes(player);
     }
     
     /** Permet d'initialiser une partie
@@ -39,11 +38,17 @@ public class Main{
     public void initializeGame(){
         Mazes maze = new Mazes(4, 4);
         monster = new Monster(maze.MonsterPose());
-        m = new GraphicMazes(maze);
+        m = new GraphicMazes(maze, this);
         monster.initialize(maze);
         hunter = new Hunter(maze);
-        turn = MONSTER;
-        Show.nextTurn(MONSTER);
+
+        monster.attach(m);
+        hunter.attach(m);
+
+        monster.attach(show);
+        hunter.attach(show);
+
+        show.nextTurn(MONSTER);
     }
     
     public Monster getMonster() {
@@ -54,19 +59,9 @@ public class Main{
         return hunter;
     }
 
-    public String getTurn() {
-        return turn;
+    public Show getShow() {
+        return show;
     }
 
-    public void setTurn(String turn) {
-        this.turn = turn;
-    }
-
-    public int getNbTurn() {
-        return nbTurn;
-    }
-
-    public void setNbTurn(int nbTurn) {
-        this.nbTurn = nbTurn;
-    }
+    
 }

@@ -3,7 +3,6 @@ package test;
 import map.Coordinate;
 import map.Mazes;
 import player.Hunter;
-import player.Monster;
 
 import static org.junit.Assert.assertTrue;
 
@@ -18,7 +17,6 @@ public class HunterTest {
     public void testHunter() {
         mazes = new Mazes(5, 5);
         hunter = new Hunter(mazes);
-        hunter.initialize(mazes.getHeight(), mazes.getWidth());
         assertTrue(hunter.shoot(new Coordinate(1, 4)));
         assertTrue(hunter.shoot(new Coordinate(10, 3)));
     }

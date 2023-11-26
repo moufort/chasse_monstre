@@ -2,8 +2,10 @@ package map;
  
 import java.util.Random;
 
+import main.java.fr.univlille.iutinfo.utils.Subject;
 
-public class Mazes {
+
+public class Mazes extends Subject{
     private int width;
     private int height;
     private Cell[][] maze;

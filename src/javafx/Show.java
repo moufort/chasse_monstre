@@ -14,8 +14,10 @@ import javafx.scene.control.TextFormatter.Change;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import main.java.fr.univlille.iutinfo.utils.Observer;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 
-public class Show{
+public class Show implements Observer{
 
     private static Stage stage = new Stage();
 
@@ -23,7 +25,7 @@ public class Show{
      * @param scene la scene à afficher
      * @param title le titre de la scène à afficher
      */
-    public static void showStage(Scene scene, String title){
+    public void showStage(Scene scene, String title){
         System.out.println(title);
         // stage.setFullScreen(true);
         stage.setTitle(title);
@@ -33,7 +35,7 @@ public class Show{
 
     /** Permet d'afficher la section paramètre du menu (encore vide pour l'instant)
      */
-    public static void showParam(){
+    public void showParam(){
         VBox v = new VBox();
 
         HBox tailleCase = new HBox();
@@ -72,12 +74,12 @@ public class Show{
 
         
 
-        Show.showStage(new Scene(v), "Paramètre");
+        showStage(new Scene(v), "Paramètre");
     }
 
     /** Permet d'afficher le menu de départ
      */
-    public static void showMenu(){
+    public void showMenu(){
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
@@ -94,37 +96,31 @@ public class Show{
 
         v.getChildren().addAll(label,jouer,param);
 
-        Show.showStage(new Scene(v), "MonsterHunter");
+        showStage(new Scene(v), "MonsterHunter");
     }
 
     /** Permet le changement de joueur aprés que l'un est joué son tour
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public static void nextTurn(String player){
+    public void nextTurn(String player){
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
         Label label = new Label("C'est au tour du " + player + "\n Cliquez sur la fenêtre quand vous êtes prêt");
         v.getChildren().addAll(label);
-        Show.showStage(new Scene(v),"changement de joueur");
+        showStage(new Scene(v),"changement de joueur");
 
         v.setOnMouseClicked(e -> {
-            if (Launch.game.getMonster().getMonsterWin()){
-                stage.close();
-            }
-            else if (Launch.game.getHunter().getHunterWins()) {
-                stage.close();
-            }
-            else if(player.equals(Main.MONSTER)){
-                Launch.game.showMaze(Main.MONSTER,true);
+            if(player.equals(Main.MONSTER)){
+                Launch.game.showMaze(Main.MONSTER);
             }else{
-                Launch.game.showMaze(Main.HUNTER, true);
+                Launch.game.showMaze(Main.HUNTER);
             }
             
         });
     }
 
-    public static void showSelectPlayer(){
+    public void showSelectPlayer(){
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
@@ -145,6 +141,30 @@ public class Show{
 
         v.getChildren().addAll(label,JcJ,JcIA, IAcIA);
 
-        Show.showStage(new Scene(v), "MonsterHunter");
+        showStage(new Scene(v), "MonsterHunter");
+    }
+
+    public void showWin(String winner){
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("Le gagnant est le " + winner);
+        v.getChildren().addAll(label);
+        showStage(new Scene(v),"changement de joueur");
+
+        v.setOnMouseClicked(e -> {
+            showMenu();
+        });
+    }
+
+    @Override
+    public void update(Subject subj) {
+    }
+
+    @Override
+    public void update(Subject subj, Object data) {
+        if(data.toString().equals(Main.MONSTER) || (data.toString().equals(Main.HUNTER))){
+            showWin((String) data);
+        }
     }
 }

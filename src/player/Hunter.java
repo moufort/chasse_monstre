@@ -1,6 +1,6 @@
 package player;
 
-import map.Cell;
+import javafx.Main;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -12,38 +12,19 @@ public class Hunter extends Player {
 
     public Hunter(Mazes m) {
         this.m = m;
-        initialize(m.getWidth(), m.getHeight());
-    }
-
-    /**
-     * Initialisation du labyrinthe visible par le chasseur.
-     * @param nbRows Nombres de lignes du labyrinthe.
-     * @param nbCols Nombres de colonnes du labyrinthe.
-     */
-    public void initialize(int nbCols, int nbRows) {
-        this.hunterMazes = new Mazes(nbCols, nbRows, null);
-    }
-    
-    public void setHunterWins(boolean value) {
-        this.win = value;
-    }
-
-    public boolean getHunterWins() {
-        return this.win;
+        this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), null);
     }
 
     public Mazes getHunterMazes() {
         return hunterMazes;
     }
-    /*
-     * Permet de savoir si le chasseur a gagné.
-     */
-    public boolean hunterWin(Coordinate coord){
-        return m.getCell(coord).getCoordinate().equals(m.MonsterPose());
-    }
 
-    public boolean monsterWin(Coordinate coord){
-        return m.getCell(coord).equals(m.getExit());
+    public void win(Coordinate coord){
+        if (m.getCell(coord).getCoordinate().equals(m.MonsterPose())){
+            notifyObservers(Main.HUNTER);
+        }else if(m.MonsterPose().equals(m.getExit())){
+            notifyObservers(Main.MONSTER);
+        }
     }
 
     /**
@@ -56,7 +37,8 @@ public class Hunter extends Player {
         if(!m.getCell(coord).getState().equals(null) && !m.getCell(coord).getState().equals(CellInfo.EXIT)){
             hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
             hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
-            setHunterWins(hunterWin(coord));
+            win(coord);
+            notifyObservers(coord);
             return true;
         }
         return false;

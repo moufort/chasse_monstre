@@ -1,9 +1,7 @@
 package javafx;
 
 import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -86,7 +84,7 @@ public class Case extends Subject{
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
-    public Node showCase(boolean cliquable){
+    public Node showCase(){
         Node n = null;
 
         if(cell == null || cell.getState() == null){
@@ -104,15 +102,15 @@ public class Case extends Subject{
             } 
         }
 
-        if(cell.getCoordinate().equals(gm.getShootedCase())){
+        if(cell.getCoordinate().equals(gm.getShootedCase()) && gm.getTurn().equals(Main.MONSTER)){
             n = showShootedCase(n);
         }
 
-        if(cliquable){
+        // if(cliquable){
             n.setOnMouseClicked(e -> {
                 clickCaseAction(e);
             });
-        }
+        // }
         return n;
     }
 
@@ -121,34 +119,11 @@ public class Case extends Subject{
      */
     public void clickCaseAction(MouseEvent e){
         Coordinate c;
-        if(Launch.game.getTurn().equals(Main.MONSTER)){
-            c = new Coordinate(Launch.game.getMonster().getCoord().getRow(), Launch.game.getMonster().getCoord().getCol());
-            if(Launch.game.getMonster().isValidMove(this.cell.getCoordinate())){
-                // notifyObservers(c);
-                gm.modifyLabyrinthe(c);
-                Launch.game.setTurn(Main.HUNTER);
-
-                Launch.game.showMaze(Main.MONSTER,false);
-                try {
-                    Thread.sleep(2000);
-                } catch (InterruptedException e1) {
-                    e1.printStackTrace();
-                }
-                Show.nextTurn(Main.HUNTER);
-            }
+        if(gm.getTurn().equals(Main.MONSTER)){
+            Launch.game.getMonster().isValidMove(this.cell.getCoordinate());
         }else{
             c = this.cell.getCoordinate();
-            if(Launch.game.getHunter().shoot(c)){
-                gm.setShootedCase(c);
-                Launch.game.setTurn(Main.MONSTER);
-                Launch.game.showMaze(Main.HUNTER,false);
-                try {
-                    Thread.sleep(2000);
-                } catch (InterruptedException e1) {
-                    e1.printStackTrace();
-                }
-                Show.nextTurn(Main.MONSTER);
-            } 
+            Launch.game.getHunter().shoot(c);
         }
     }
 }

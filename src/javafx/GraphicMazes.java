@@ -20,38 +20,43 @@ public class GraphicMazes implements Observer{
 
     private Mazes maze;
     private Coordinate ShootedCase;
+    private Main game;
+
+    private int nbTurn = 1;
+    private String turn = Main.MONSTER;
 
     /** Constructeur de la clase Case
      * @param maze Le labyrinthe sur lequel on joue
      */
-    public GraphicMazes(Mazes maze){
+    public GraphicMazes(Mazes maze, Main game){
         this.maze = maze;
+        this.game = game;
     }
     
     /** Permet de choisir quel vue afficher, monstre ou hunter
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public void makeGraphicMazes(String player, boolean cliquable){
+    public void makeGraphicMazes(String player){
         VBox v;
         maze.MonsterPose();
         if(player.equals(Main.MONSTER)){
-            v = makeGraphicMazesPlayer(maze, cliquable);
+            v = makeGraphicMazesPlayer(maze);
         }else{
-            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes(), cliquable);
+            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes());
         }
-        Show.showStage(new Scene(v), "jeu");
+        game.getShow().showStage(new Scene(v), "jeu");
     }
 
     /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
      * @return Une VBox avec une grille de case correspondant à la vue du joueur
      */
-    public VBox makeGraphicMazesPlayer(Mazes maze, boolean cliquable){
+    public VBox makeGraphicMazesPlayer(Mazes maze){
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase(cliquable));
+                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -65,9 +70,8 @@ public class GraphicMazes implements Observer{
      */
     public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setInfo(CellInfo.EMPTY);
-        maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(Launch.game.getNbTurn());
+        maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(nbTurn);
         maze.getCell(Launch.game.getMonster().getCoord().getCol(), Launch.game.getMonster().getCoord().getRow()).setInfo(CellInfo.MONSTER);
-        Launch.game.setNbTurn(Launch.game.getNbTurn() + 1);
     }
 
     public Mazes getMaze() {
@@ -84,13 +88,39 @@ public class GraphicMazes implements Observer{
 
     @Override
     public void update(Subject subj) {
-        System.out.println();
+        // if(subj.equals(Launch.game.getMonster())){
+        //     Show.nextTurn(Main.HUNTER);
+        // }else{
+        //     Show.nextTurn(Main.MONSTER);
+        // }
     }
 
     @Override
     public void update(Subject subj, Object data) {
-        Coordinate c = (Coordinate) data;
-        System.out.println("" + c.getCol() + " " + c.getRow());
+        if(!data.toString().equals(Main.MONSTER) && !(data.toString().equals(Main.HUNTER))){
+            Coordinate c = (Coordinate) data;
+            if(subj.equals(Launch.game.getMonster())){
+                modifyLabyrinthe(c);
+                nbTurn ++;
+                turn = Main.HUNTER;
+                game.getShow().nextTurn(turn);
+            }else{
+                setShootedCase(c);
+                turn = Main.MONSTER;
+                game.getShow().nextTurn(turn);
+            }
+        }
+        
     }
+
+    public int getNbTurn() {
+        return nbTurn;
+    }
+
+    public String getTurn() {
+        return turn;
+    }
+
+    
 
 }
