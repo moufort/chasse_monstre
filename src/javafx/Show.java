@@ -1,9 +1,13 @@
 package javafx;
 
+import java.io.IOException;
+import java.net.URL;
 import java.util.function.UnaryOperator;
 
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
@@ -166,5 +170,20 @@ public class Show implements Observer{
         if(data.toString().equals(Main.MONSTER) || (data.toString().equals(Main.HUNTER))){
             showWin((String) data);
         }
+    }
+
+    public void Charge(String fichier, String title) throws IOException {
+        FXMLLoader loader = new FXMLLoader();
+        URL fxmlFileUrl = getClass().getResource(fichier);
+        if (fxmlFileUrl == null) {
+            System.out.println("Impossible de charger le fichier fxml");
+            System.exit(-1);
+        }
+        loader.setLocation(fxmlFileUrl);
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.setTitle(title);
+        stage.show();
     }
 }

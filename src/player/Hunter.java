@@ -9,10 +9,12 @@ public class Hunter extends Player {
 
     private Mazes hunterMazes;
     private Mazes m;
+    private boolean win;
 
     public Hunter(Mazes m) {
         this.m = m;
         this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), null);
+        win = false;
     }
 
     public Mazes getHunterMazes() {
@@ -21,8 +23,10 @@ public class Hunter extends Player {
 
     public void win(Coordinate coord){
         if (m.getCell(coord).getCoordinate().equals(m.MonsterPose())){
+            win = true;
             notifyObservers(Main.HUNTER);
         }else if(m.MonsterPose().equals(m.getExit())){
+            win = true;
             notifyObservers(Main.MONSTER);
         }
     }
@@ -38,7 +42,9 @@ public class Hunter extends Player {
             hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
             hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
             win(coord);
-            notifyObservers(coord);
+            if(!win){
+                notifyObservers(coord);
+            }
             return true;
         }
         return false;

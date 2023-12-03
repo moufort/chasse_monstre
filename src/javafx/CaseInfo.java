@@ -32,4 +32,8 @@ public enum CaseInfo {
         return title;
     }
 
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
 }

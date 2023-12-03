@@ -23,7 +23,8 @@ public class Main{
      */
     public void start() throws Exception {
         show = new Show();
-        show.showMenu();
+        // show.showMenu();
+        show.Charge("fxml/Menu.fxml", "Menu");
     }
 
     /** Permet d'afficher un labyrinthe
@@ -62,6 +63,4 @@ public class Main{
     public Show getShow() {
         return show;
     }
-
-    
 }
