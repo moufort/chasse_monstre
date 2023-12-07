@@ -1,6 +1,6 @@
 Antoine Gaienier :
-    - semaine 45 (du 6/11 au 12/11) :
-    - semaine 46 (du 13/11 au 19/11) :
+    - semaine 45 (du 6/11 au 12/11) : coorection de la génération du lab / ajout de test a Mazes /
+    - semaine 46 (du 13/11 au 19/11) : Mise en place de régle de fin de partie
     - semaine 47 (du 20/11 au 26/11) : 
     - semaine 48 (du 27/11 au 3/12) : Malade
     - semaine 49 (du 4/12 au 10/12) : refacto de maze / choisir le % de Wall / plusieur chemin dans le maze/ correction bug (sortie pastoujours accessible) / Boost pour le Montre et le Hunter
