@@ -20,13 +20,16 @@ public class Main{
     private Monster monster;
     private Hunter hunter;
 
+    private boolean monsterBot;
+    private boolean hunterBot;
+
     /** Cette fonction démarre le programme du jeu
      */
     public void start() throws Exception {
         show = new Show();
-        controller = new Controller(show, this);
-        // show.showMenu();
-        controller.afficherJouer();
+        // controller = new Controller(show, this);
+        show.showMenu();
+        // controller.afficherJouer();
     }
 
     /** Permet d'afficher un labyrinthe
@@ -46,10 +49,15 @@ public class Main{
      */
     public void initializeGame(){
         Mazes maze = new Mazes(20, 20, 0.85,0.0);
-        monster = new Monster(maze.MonsterPose());
+        // monster = new Monster(maze.MonsterPose());
+        monster = new MonsterStrategy(maze.MonsterPose(), maze);
         m = new GraphicMazes(maze, this);
-        monster.initialize(maze);
-        hunter = new Hunter(maze);
+        // monster.initialize(maze);
+        // hunter = new Hunter(maze);
+        hunter = new HunterStrategy(maze);
+
+        monsterBot = true;
+        hunterBot = true;
 
         monster.attach(m);
         hunter.attach(m);
@@ -71,4 +79,14 @@ public class Main{
     public Show getShow() {
         return show;
     }
+
+    public boolean isMonsterBot() {
+        return monsterBot;
+    }
+
+    public boolean isHunterBot() {
+        return hunterBot;
+    }
+
+    
 }

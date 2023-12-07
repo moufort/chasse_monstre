@@ -9,6 +9,8 @@ import javafx.scene.shape.Rectangle;
 import main.java.fr.univlille.iutinfo.utils.Subject;
 import map.Cell;
 import map.Coordinate;
+import player.HunterStrategy;
+import player.MonsterStrategy;
 
 /*
  * 
@@ -120,10 +122,18 @@ public class Case extends Subject{
     public void clickCaseAction(MouseEvent e){
         Coordinate c;
         if(gm.getTurn().equals(Main.MONSTER)){
-            Launch.game.getMonster().isValidMove(this.cell.getCoordinate());
+            if(gm.getGame().isMonsterBot()){
+                ((MonsterStrategy) Launch.game.getMonster()).play(gm.getShootedCase());
+            }else{
+                Launch.game.getMonster().isValidMove(this.cell.getCoordinate());
+            }
         }else{
             c = this.cell.getCoordinate();
-            Launch.game.getHunter().shoot(c);
+            if(gm.getGame().isHunterBot()){
+                ((HunterStrategy) Launch.game.getHunter()).play(gm.getNbTurn());
+            }else{
+                Launch.game.getHunter().shoot(c);
+            }
         }
     }
 }

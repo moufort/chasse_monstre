@@ -10,9 +10,10 @@ public class Monster extends Player{
     private boolean[][] maze;
     private Coordinate exit;
 
-    public Monster(Coordinate coord) {
+    public Monster(Coordinate coord, Mazes maze) {
         super();
         this.coord = coord;
+        initialize(maze);
     }
 
     public void initialize(boolean[][] maze) {

@@ -121,6 +121,12 @@ public class GraphicMazes implements Observer{
         return turn;
     }
 
+    public Main getGame() {
+        return game;
+    }
+
+    
+
     
 
     

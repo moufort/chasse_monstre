@@ -1,21 +1,21 @@
 package player;
 
-import java.util.LinkedList;
-import java.util.Queue;
 import java.util.Stack;
 
 import map.Coordinate;
+import map.Mazes;
 import map.Voisin;
 
 public class MonsterStrategy extends Monster {
-    private Boolean marques[][] = new Boolean[getMaze().length][getMaze()[0].length];
+    private Boolean marques[][];
     private Coordinate lastHunterShot;
 
-    public MonsterStrategy(Coordinate coord) {
-        super(coord);
+    public MonsterStrategy(Coordinate coord, Mazes maze) {
+        super(coord, maze);
+        marques = new Boolean[getMaze().length][getMaze()[0].length];
         for (int i = 0; i < marques.length; i++) {
             for (int j = 0; j < marques[0].length; j++) {
-                marques[i][j] = null;
+                marques[i][j] = false;
             }
         }
     }
@@ -51,7 +51,7 @@ public class MonsterStrategy extends Monster {
         for (Voisin v : Voisin.values()) {
             int x = c.getCol()+v.getDeltaX();
             int y = c.getRow()+v.getDeltaY();
-            if (x >= 0 && y >= 0 && !c.equals(lastHunterShot) && !getMaze()[x][y] && !marques[x][y]) {
+            if (x >= 0 && y >= 0 && !c.equals(lastHunterShot) && !getMaze()[x][y] && !marques[x][y]) { 
                 return new Coordinate(x, y);
             }
         }
