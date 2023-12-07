@@ -14,7 +14,7 @@ public class MazesTest {
         int entry = 0;
         
         for(int i = 0; i < 100; i++){
-            Mazes mazes = new Mazes(5, 5, 0.0);
+            Mazes mazes = new Mazes(5, 5, 0.0,0.0);
             for(int j = 0; j < mazes.getWidth(); j++){
                 for(int k = 0; k < mazes.getHeight(); k++){
                     if(mazes.getCell(j, k).getState() == CellInfo.MONSTER){
