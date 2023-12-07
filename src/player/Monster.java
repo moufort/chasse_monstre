@@ -3,7 +3,7 @@ package player;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
-import map.Voisines;
+import map.Voisin;
 
 public class Monster extends Player{
 
@@ -59,7 +59,7 @@ public class Monster extends Player{
     }
 
     /**Vérifie que la coordonnée en paramètre est valide pour un déplacement, c'est-à-dire que la case n'est pas un mur 
-     * et que la cordonnée est à la distance définie par les vecteurs de l'enum Voisines en partant des coordonnées du Monster
+     * et que la cordonnée est à la distance définie par les vecteurs de l'enum Voisin en partant des coordonnées du Monster
      * Si elle est correspondante, alors le Monster effectue le mouvement
      * @param newCoord la coordonnée à tseter
      * @return un booléen indiquant true si le Monster a pu se déplacer
@@ -71,7 +71,7 @@ public class Monster extends Player{
         }
         int x;
         int y;
-        for (Voisines v : Voisines.values()) {
+        for (Voisin v : Voisin.values()) {
             x = coord.getCol()+v.getDeltaX();
             y = coord.getRow()+v.getDeltaY();
             if (newCoord.getCol() == x && newCoord.getRow() == y) return setCoord(newCoord);

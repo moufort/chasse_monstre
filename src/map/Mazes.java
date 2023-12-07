@@ -1,5 +1,9 @@
 package map;
  
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 import main.java.fr.univlille.iutinfo.utils.Subject;
@@ -9,26 +13,30 @@ public class Mazes extends Subject{
     private int width;
     private int height;
     private Cell[][] maze;
+    private List<Coordinate> listWall;
     private Random random;
     private Coordinate entry;
     private Coordinate exit;
+    private Double obstaclePercentage;
 
     /**
     * Constructeur de la classe Mazes.
      * @param width
      * @param height
      */
-    public Mazes(int width, int height) {
+    public Mazes(int width, int height, Double obstaclePercentage) {
         if (width % 2 == 0) this.width = width+1;
         else this.width = width;
         if (height % 2 == 0) this.height = height+1;
         else this.height = height;
-        
+        this.listWall = new ArrayList<Coordinate>(width*height);
         this.maze = new Cell[this.height][this.width];
         this.random = new Random();
+        this.obstaclePercentage = obstaclePercentage;
         initializeMaze();
         generateMaze(1 ,1);
         setDistantEntryAndExit();
+        removeWall();
     }
 
     /**
@@ -38,9 +46,12 @@ public class Mazes extends Subject{
      * @param cellInfo
      */
     public Mazes(int width, int height, CellInfo cellInfo) {
-        this.width = width;
-        this.height = height;
-        this.maze = new Cell[this.height+1][this.width+1];
+        if (width % 2 == 0) this.width = width+1;
+        else this.width = width;
+        if (height % 2 == 0) this.height = height+1;
+        else this.height = height;
+        
+        this.maze = new Cell[this.height][this.width];
         for (int i = 0; i < height ; i++) {
             for (int j = 0; j < width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
@@ -59,6 +70,11 @@ public class Mazes extends Subject{
             for (int j = 0; j < width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(CellInfo.WALL);
+                if(i != 0 && j != 0 && i !=  width-1 && j != height-1){
+                    System.out.println(i+ " , "+ j);
+                    listWall.add(new Coordinate(i, j));
+                }
+                
             }
         }
     }
@@ -83,6 +99,7 @@ public class Mazes extends Subject{
                 int wallX = x + dx / 2;
                 int wallY = y + dy / 2;
                 maze[wallY][wallX].setInfo(CellInfo.EMPTY);
+                listWall.remove(new Coordinate(wallY, wallX));
                 generateMaze(nextX, nextY);
             }
         }
@@ -145,11 +162,12 @@ public class Mazes extends Subject{
                 out = true; 
             }
             
-        }// tant que l'entrée et la sortie sont trop proches
+        }
         while ( !out || sideEntry == sideExit);
 
         maze[xEntry][yEntry].setInfo(CellInfo.MONSTER); 
         maze[xExit][yExit].setInfo(CellInfo.EXIT);
+        listWall.remove(new Coordinate(xEntry, yEntry));
 
         setEntry(new Coordinate(xEntry, yEntry));
         setExit(new Coordinate(xExit, yExit));
@@ -193,6 +211,19 @@ public class Mazes extends Subject{
             array[index][1] = array[i][1];
             array[i][0] = tempX;
             array[i][1] = tempY;
+        }
+    }
+
+    /**
+     * supprime 10% des murs du labyrinthe
+     */
+    public void removeWall() {
+        int nbWall = (int) (listWall.size()*(1 - obstaclePercentage));
+        for (int i = 0; i < nbWall; i++) {
+            int index = random.nextInt(listWall.size());
+            Coordinate coord = listWall.get(index);
+            maze[coord.getRow()][coord.getCol()].setInfo(CellInfo.EMPTY);
+            listWall.remove(index);
         }
     }
 
@@ -280,8 +311,12 @@ public class Mazes extends Subject{
         this.exit = exit;
     }
 
+    public  Cell[][] getMaze(){
+        return this.maze;
+    }
+
     public static void main(String[] args) {
-        Mazes mazes = new Mazes(10, 10);
+        Mazes mazes = new Mazes(10, 10, 0.3);
         mazes.printMaze();
         System.out.println(mazes.getEntry().getRow() + " " + mazes.getEntry().getCol());
         System.out.println(mazes.MonsterPose().getRow() + " " + mazes.MonsterPose().getCol());

@@ -12,7 +12,7 @@ public class MazesTest {
         int entry = 0;
         
         for(int i = 0; i < 100; i++){
-            Mazes mazes = new Mazes(5, 5);
+            Mazes mazes = new Mazes(5, 5, 0.0);
             for(int j = 0; j < mazes.getWidth(); j++){
                 for(int k = 0; k < mazes.getHeight(); k++){
                     if(mazes.getCell(j, k).getState() == CellInfo.MONSTER){
@@ -29,7 +29,7 @@ public class MazesTest {
     public void test_exit(){
         int exit = 0;
         for(int i = 0; i < 100; i++){
-            Mazes mazes = new Mazes(5, 5);
+            Mazes mazes = new Mazes(5, 5,0.0);
             for(int j = 0; j < mazes.getWidth(); j++){
                 for(int k = 0; k < mazes.getHeight(); k++){
                     if(mazes.getCell(j, k).getState() == CellInfo.EXIT){
@@ -46,7 +46,7 @@ public class MazesTest {
     public void test_exit_border(){
         int onBorderer = 0;
         for(int i = 0; i < 100; i++){
-            Mazes mazes = new Mazes(5, 5);
+            Mazes mazes = new Mazes(5, 5,0.0);
             if(mazes.getExit().getRow() == 0 || mazes.getExit().getRow() == mazes.getWidth()-1 || mazes.getExit().getCol() == 0 ||  mazes.getExit().getCol() == mazes.getHeight()-1){
                 onBorderer ++;
             }
@@ -59,7 +59,7 @@ public class MazesTest {
     public void test_entry_border(){
         int onBorderer = 0;
         for(int i = 0; i < 100; i++){
-            Mazes mazes = new Mazes(5, 5);
+            Mazes mazes = new Mazes(5, 5,0.0);
             if(mazes.getEntry().getRow() == 1 || mazes.getEntry().getRow() == mazes.getWidth()-2 || mazes.getEntry().getCol() == 1 ||  mazes.getEntry().getCol() == mazes.getHeight()-2){
                 onBorderer ++;
             }
