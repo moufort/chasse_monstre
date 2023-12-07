@@ -173,7 +173,7 @@ public class Show implements Observer{
     }
 
     public void Charge(String fichier, String title) throws IOException {
-        // fichier = "../";
+        // fichier = "../../";
         // System.out.println(getClass().getResource(fichier));
         URL fxmlFileUrl = getClass().getResource(fichier);
         if (fxmlFileUrl == null) {

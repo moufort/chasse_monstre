@@ -24,8 +24,9 @@ public class Main{
      */
     public void start() throws Exception {
         show = new Show();
-        show.showMenu();
-        //show.Charge("fxml/Menu.fxml", "Menu");
+        controller = new Controller(show, this);
+        // show.showMenu();
+        controller.afficherJouer();
     }
 
     /** Permet d'afficher un labyrinthe

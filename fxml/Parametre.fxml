@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ColorPicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -122,5 +123,15 @@
             </ColorPicker>
          </children>
       </HBox>
+      <Button mnemonicParsing="false" onAction="#sauvegarderParam" text="Sauvegarder">
+         <VBox.margin>
+            <Insets left="260.0" top="30.0" />
+         </VBox.margin>
+      </Button>
+      <Button mnemonicParsing="false" text="Menu">
+         <VBox.margin>
+            <Insets left="280.0" top="10.0" />
+         </VBox.margin>
+      </Button>
    </children>
 </VBox>

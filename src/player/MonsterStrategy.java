@@ -1,0 +1,60 @@
+package player;
+
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Stack;
+
+import map.Coordinate;
+import map.Voisin;
+
+public class MonsterStrategy extends Monster {
+    private Boolean marques[][] = new Boolean[getMaze().length][getMaze()[0].length];
+    private Coordinate lastHunterShot;
+
+    public MonsterStrategy(Coordinate coord) {
+        super(coord);
+        for (int i = 0; i < marques.length; i++) {
+            for (int j = 0; j < marques[0].length; j++) {
+                marques[i][j] = null;
+            }
+        }
+    }
+    
+    public Coordinate play(Coordinate lastHunterShot) {
+        this.lastHunterShot = lastHunterShot;
+        Stack<Coordinate> p = new Stack<>();
+        p.add(getCoord());
+        poserMarque(p.peek());
+
+        while (!p.isEmpty()) {
+            Coordinate c = p.peek();
+            if (c.equals(getExit())) {
+                System.out.println("sortie trouvée !");
+                break;
+            } else {
+                Coordinate c2 = getFirst(c);
+                if (c2 == null) p.pop();
+                else {
+                    poserMarque(c2);
+                    p.add(c2);
+                }
+            }
+        }
+        return p.firstElement();
+    }
+
+    private void poserMarque(Coordinate coord) {
+        marques[coord.getCol()][coord.getRow()] = true;
+    }
+
+    private Coordinate getFirst(Coordinate c) {
+        for (Voisin v : Voisin.values()) {
+            int x = c.getCol()+v.getDeltaX();
+            int y = c.getRow()+v.getDeltaY();
+            if (x >= 0 && y >= 0 && !c.equals(lastHunterShot) && !getMaze()[x][y] && !marques[x][y]) {
+                return new Coordinate(x, y);
+            }
+        }
+        return null;
+    }
+}
