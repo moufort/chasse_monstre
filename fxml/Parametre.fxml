@@ -8,8 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.java">
    <children>
       <Label text="Paramétre" textAlignment="CENTER">
          <font>
@@ -26,7 +25,7 @@
                   <Insets left="100.0" />
                </HBox.margin>
             </Label>
-            <TextField>
+            <TextField fx:id="longeurCase">
                <HBox.margin>
                   <Insets left="100.0" />
                </HBox.margin>
@@ -43,7 +42,7 @@
                   <Insets left="100.0" />
                </HBox.margin>
             </Label>
-            <TextField>
+            <TextField fx:id="hauteurCase">
                <HBox.margin>
                   <Insets left="100.0" />
                </HBox.margin>
@@ -57,7 +56,7 @@
                   <Insets right="100.0" />
                </HBox.margin>
             </Label>
-            <ColorPicker>
+            <ColorPicker fx:id="wallColor">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -74,7 +73,7 @@
                   <Insets right="100.0" />
                </HBox.margin>
             </Label>
-            <ColorPicker>
+            <ColorPicker fx:id="emptyColor">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -88,7 +87,7 @@
                   <Insets right="100.0" />
                </HBox.margin>
             </Label>
-            <ColorPicker>
+            <ColorPicker fx:id="monsterColor">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -102,7 +101,7 @@
                   <Insets right="100.0" />
                </HBox.margin>
             </Label>
-            <ColorPicker>
+            <ColorPicker fx:id="hunterColor">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -116,7 +115,7 @@
                   <Insets right="100.0" />
                </HBox.margin>
             </Label>
-            <ColorPicker>
+            <ColorPicker fx:id="exitColor">
                <HBox.margin>
                   <Insets />
                </HBox.margin>

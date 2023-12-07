@@ -173,12 +173,14 @@ public class Show implements Observer{
     }
 
     public void Charge(String fichier, String title) throws IOException {
-        FXMLLoader loader = new FXMLLoader();
+        // fichier = "../";
+        // System.out.println(getClass().getResource(fichier));
         URL fxmlFileUrl = getClass().getResource(fichier);
         if (fxmlFileUrl == null) {
             System.out.println("Impossible de charger le fichier fxml");
             System.exit(-1);
         }
+        FXMLLoader loader = new FXMLLoader();
         loader.setLocation(fxmlFileUrl);
         Parent root = loader.load();
         Scene scene = new Scene(root);

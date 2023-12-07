@@ -15,6 +15,7 @@ public class Main{
 
     private Show show;
     private GraphicMazes m;
+    private Controller controller;
 
     private Monster monster;
     private Hunter hunter;
@@ -23,8 +24,10 @@ public class Main{
      */
     public void start() throws Exception {
         show = new Show();
+        controller = new Controller(show, this);
         // show.showMenu();
-        show.Charge("fxml/Menu.fxml", "Menu");
+        controller.afficherJouer();
+        
     }
 
     /** Permet d'afficher un labyrinthe
@@ -33,6 +36,12 @@ public class Main{
     public void showMaze(String player){
         m.makeGraphicMazes(player);
     }
+
+    // public void initialiserJcIA(String joueur){
+    //     if(joueur.equals(MONSTER)){
+            
+    //     }
+    // }
     
     /** Permet d'initialiser une partie
      */
