@@ -56,6 +56,14 @@ public class Controller {
     @FXML
     private ColorPicker exitColor;
 
+    public void sauvegarderParam(){
+        CaseInfo.WALL.setColor(wallColor.getValue());
+        CaseInfo.EMPTY.setColor(emptyColor.getValue());
+        CaseInfo.MONSTER.setColor(monsterColor.getValue());
+        CaseInfo.HUNTER.setColor(hunterColor.getValue());
+        CaseInfo.EXIT.setColor(exitColor.getValue());
+    }
+
 
     ////////////////// ChoixJoueur /////////////////////////////
 
