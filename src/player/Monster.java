@@ -7,8 +7,8 @@ import map.Voisin;
 
 public class Monster extends Player{
 
-    boolean[][] maze;
-    Coordinate exit;
+    private boolean[][] maze;
+    private Coordinate exit;
 
     public Monster(Coordinate coord) {
         super();
@@ -40,7 +40,13 @@ public class Monster extends Player{
         return this.coord;
     }
 
+    public boolean[][] getMaze() {
+        return maze;
+    }
 
+    public Coordinate getExit() {
+        return exit;
+    }
 
     /**Converti un tableau de Cell en tableau de boolean
      * @param maze le Mazes à convertir
