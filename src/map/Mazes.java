@@ -311,6 +311,10 @@ public class Mazes extends Subject{
         this.exit = exit;
     }
 
+    public  Cell[][] getMaze(){
+        return this.maze;
+    }
+
     public static void main(String[] args) {
         Mazes mazes = new Mazes(10, 10, 0.3);
         mazes.printMaze();
