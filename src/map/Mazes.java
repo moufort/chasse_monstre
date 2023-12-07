@@ -5,38 +5,43 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-
 import main.java.fr.univlille.iutinfo.utils.Subject;
-
 
 public class Mazes extends Subject{
     private int width;
     private int height;
     private Cell[][] maze;
     private List<Coordinate> listWall;
+    private List<Coordinate> ListEmptyCell;
     private Random random;
     private Coordinate entry;
     private Coordinate exit;
     private Double obstaclePercentage;
+    private Double boostPercentage;
 
     /**
     * Constructeur de la classe Mazes.
      * @param width
      * @param height
+     * @param obstaclePercentage
+     * @param boostPercentage
      */
-    public Mazes(int width, int height, Double obstaclePercentage) {
+    public Mazes(int width, int height, Double obstaclePercentage, Double boostPercentage) {
         if (width % 2 == 0) this.width = width+1;
         else this.width = width;
         if (height % 2 == 0) this.height = height+1;
         else this.height = height;
         this.listWall = new ArrayList<Coordinate>(width*height);
+        this.ListEmptyCell = new ArrayList<Coordinate>(width*height);
         this.maze = new Cell[this.height][this.width];
         this.random = new Random();
         this.obstaclePercentage = obstaclePercentage;
+        this.boostPercentage = boostPercentage;
         initializeMaze();
         generateMaze(1 ,1);
         setDistantEntryAndExit();
         removeWall();
+        setBoosts();
     }
 
     /**
@@ -60,8 +65,6 @@ public class Mazes extends Subject{
         }
     }
 
-
-
     /**
      * Initialise le maze avec des murs
      */
@@ -70,8 +73,8 @@ public class Mazes extends Subject{
             for (int j = 0; j < width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(CellInfo.WALL);
-                if(i != 0 && j != 0 && i !=  width-1 && j != height-1){
-                    System.out.println(i+ " , "+ j);
+                if(validCoord(new Coordinate(i, j))){
+                    //System.out.println(i+ " , "+ j);
                     listWall.add(new Coordinate(i, j));
                 }
                 
@@ -100,6 +103,7 @@ public class Mazes extends Subject{
                 int wallY = y + dy / 2;
                 maze[wallY][wallX].setInfo(CellInfo.EMPTY);
                 listWall.remove(new Coordinate(wallY, wallX));
+                ListEmptyCell.add(new Coordinate(wallY, wallX));
                 generateMaze(nextX, nextY);
             }
         }
@@ -109,7 +113,6 @@ public class Mazes extends Subject{
      */
     private void setDistantEntryAndExit() {
         int sideEntry;
-        int sideExit;
         int xExit=0;
         int yExit = 0;
         int xEntry = 0;
@@ -118,53 +121,44 @@ public class Mazes extends Subject{
         // tant que l'entrée et la sortie sont trop proches
         do {
             sideEntry = random.nextInt(4); // côté pour l'entrée aléatoire
-            sideExit = random.nextInt(4); // côté pour la sortie aléatoire
+            
             
             // en fonction du côté obtenu, oon choisit une position aléatoire sur ce côté pour l'entrée
             switch (sideEntry) {   
                 case 0: // Haut
-                    xEntry = random.nextInt(width-2) + 1;
-                    yEntry = 1;
+                    // x = height
+                    // y = width
+                    xEntry = 1;
+                    yEntry = random.nextInt(width-2)+1;
+                    xExit = height-1;
+                    yExit = random.nextInt(width-2)+1;
                     break;
                 case 1: // Droite
-                    xEntry = width-2;
-                    yEntry = random.nextInt(height-2) + 1;
-                    break;
-                case 2: // Bas
-                    xEntry = random.nextInt(width-2) + 1;
-                    yEntry = height-2;
-                    break;
-                case 3: // Gauche
-                    xEntry = 1;
-                    yEntry = random.nextInt(height-2) + 1;  ;
-                    break;
-            }
-            // en fonction du côté obtenu, on choisit une position aléatoire sur ce côté pour la sortie
-            switch (sideExit) {
-                case 0: // Haut
-                    xExit = random.nextInt(width) ;
+                    xEntry = random.nextInt(height-2)+1;
+                    yEntry = width-2;
+                    xExit = random.nextInt(height-2)+1;
                     yExit = 0;
                     break;
-                case 1: // Droite
-                    xExit = width-1;
-                    yExit = random.nextInt(height) ;
-                    break;
                 case 2: // Bas
-                    xExit = random.nextInt(width)   ;
-                    yExit = height-1;
+                    xEntry = height-2;
+                    yEntry = random.nextInt(width-2)+1;
+                    xExit = 0;
+                    yExit = random.nextInt(width-2)+1;
                     break;
                 case 3: // Gauche
-                    xExit = 0;
-                    yExit = random.nextInt(height)  ;
+                    xEntry = random.nextInt(height-2)+1;
+                    yEntry = 1;
+                    xExit = random.nextInt(height-2)+1;
+                    yExit = width-1;
                     break;
             }
+         
             if (this.isAccessible(xEntry, yEntry)&& this.isAccessible(xExit, yExit)){
                 out = true; 
             }
             
         }
-        while ( !out || sideEntry == sideExit);
-
+        while ( !out);
         maze[xEntry][yEntry].setInfo(CellInfo.MONSTER); 
         maze[xExit][yExit].setInfo(CellInfo.EXIT);
         listWall.remove(new Coordinate(xEntry, yEntry));
@@ -215,30 +209,66 @@ public class Mazes extends Subject{
     }
 
     /**
-     * supprime 10% des murs du labyrinthe
+     * supprime X% des murs du labyrinthe
      */
     public void removeWall() {
-        int nbWall = (int) (listWall.size()*(1 - obstaclePercentage));
+        int nbWall = (int) (listWall.size()*(1- obstaclePercentage));
         for (int i = 0; i < nbWall; i++) {
             int index = random.nextInt(listWall.size());
             Coordinate coord = listWall.get(index);
-            maze[coord.getRow()][coord.getCol()].setInfo(CellInfo.EMPTY);
-            listWall.remove(index);
+            removeOneWall(coord);
         }
     }
+
+    public void removeOneWall( Coordinate wall){
+        if(!validCoord(wall)){
+            throw new IllegalArgumentException("Coordonnées non valides");
+        } 
+        else{ 
+            maze[wall.getRow()][wall.getCol()].setInfo(CellInfo.EMPTY);
+            listWall.remove(wall);
+            ListEmptyCell.add(wall);
+        }
+    }
+
+    /**
+     * place les évènements dans le labyrinthe
+     */
+    public void setBoosts(){
+        int nbEvent = (int) (ListEmptyCell.size()*(boostPercentage));
+        for (int i = 0; i < nbEvent; i++) {
+            int index = random.nextInt(ListEmptyCell.size());
+            Coordinate coord = ListEmptyCell.get(index);
+            
+            // chaoisir un Event aléatoire
+            int event = random.nextInt(Boost.values().length);
+            int j = 0;
+            for (Boost e : Boost.values()) {
+                if( j == event){
+                    maze[coord.getRow()][coord.getCol()].setBoost(e);
+                    break;
+                }
+                j++;
+            }
+        }
+
+    }
+
+    public boolean validCoord(Coordinate coord){
+        return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getRow() <  width-1 &&  coord.getCol() < height-1;
+    }
+
 
     // affiche le labyrinthe
     // retourne les coordonnées du monster
     public void printMaze() {
-        Coordinate res = new Coordinate(0, 0);
         for (int i = 0; i < height ; i++) {
             for (int j = 0; j < width ; j++) {
                 Cell c = maze[i][j];
                 if (c.getState() == CellInfo.WALL) {
                     System.out.print( "#" ); // Red color for #
                 } else if (c.getState() == CellInfo.MONSTER) {
-                    System.out.print("\u001B[32m" + "A" + "\u001B[0m"); // Green color for entry
-                    res = c.getCoordinate();
+                    System.out.print("\u001B[32m" + "A" + "\u001B[0m"); // Green color for entry   
                 } else if (c.getState() == CellInfo.EXIT) {
                     System.out.print("\u001B[34m" + "E" + "\u001B[0m"); // Blue color for exit
                 } else {
@@ -314,12 +344,25 @@ public class Mazes extends Subject{
     public  Cell[][] getMaze(){
         return this.maze;
     }
+    
+
+    public List<Coordinate> getListWall() {
+        return listWall;
+    }
+
+    public Double getObstaclePercentage() {
+        return obstaclePercentage;
+    }
+
+    public void setObstaclePercentage(Double obstaclePercentage) {
+        this.obstaclePercentage = obstaclePercentage;
+    }
 
     public static void main(String[] args) {
-        Mazes mazes = new Mazes(10, 10, 0.3);
+        Mazes mazes = new Mazes(10, 10, 0.3,0.0);
         mazes.printMaze();
         System.out.println(mazes.getEntry().getRow() + " " + mazes.getEntry().getCol());
         System.out.println(mazes.MonsterPose().getRow() + " " + mazes.MonsterPose().getCol());
     }
 
-}
+} 
