@@ -23,8 +23,8 @@ public class Main{
      */
     public void start() throws Exception {
         show = new Show();
-        // show.showMenu();
-        show.Charge("fxml/Menu.fxml", "Menu");
+        show.showMenu();
+        //show.Charge("fxml/Menu.fxml", "Menu");
     }
 
     /** Permet d'afficher un labyrinthe
@@ -37,7 +37,7 @@ public class Main{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        Mazes maze = new Mazes(4, 4);
+        Mazes maze = new Mazes(20, 20, 0.85);
         monster = new Monster(maze.MonsterPose());
         m = new GraphicMazes(maze, this);
         monster.initialize(maze);

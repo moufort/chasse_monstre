@@ -13,7 +13,7 @@ public class Hunter extends Player {
 
     public Hunter(Mazes m) {
         this.m = m;
-        this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), null);
+        this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), (CellInfo) null);
         win = false;
     }
 
