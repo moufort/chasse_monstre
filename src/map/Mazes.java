@@ -23,8 +23,10 @@ public class Mazes extends Subject{
     * Constructeur de la classe Mazes.
      * @param width
      * @param height
+     * @param obstaclePercentage
+     * @param boostPercentage
      */
-    public Mazes(int width, int height, Double obstaclePercentage) {
+    public Mazes(int width, int height, Double obstaclePercentage, Double boostPercentage) {
         if (width % 2 == 0) this.width = width+1;
         else this.width = width;
         if (height % 2 == 0) this.height = height+1;
@@ -34,7 +36,7 @@ public class Mazes extends Subject{
         this.maze = new Cell[this.height][this.width];
         this.random = new Random();
         this.obstaclePercentage = obstaclePercentage;
-        this.boostPercentage = 0.1;
+        this.boostPercentage = boostPercentage;
         initializeMaze();
         generateMaze(1 ,1);
         setDistantEntryAndExit();
@@ -357,7 +359,7 @@ public class Mazes extends Subject{
     }
 
     public static void main(String[] args) {
-        Mazes mazes = new Mazes(10, 10, 0.3);
+        Mazes mazes = new Mazes(10, 10, 0.3,0.0);
         mazes.printMaze();
         System.out.println(mazes.getEntry().getRow() + " " + mazes.getEntry().getCol());
         System.out.println(mazes.MonsterPose().getRow() + " " + mazes.MonsterPose().getCol());
