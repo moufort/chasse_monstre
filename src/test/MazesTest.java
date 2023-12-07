@@ -1,6 +1,8 @@
 package test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 import org.junit.Test;
 import map.CellInfo;
 import map.*;
@@ -65,5 +67,16 @@ public class MazesTest {
             }
         }
         assertEquals(100, onBorderer);
+    }
+
+    //test removeWall
+    @Test
+    public void test_removeWall(){
+        Mazes mazes= new Mazes(10,10 , 1.0);
+        int size = mazes.getListWall().size(); 
+        mazes.setObstaclePercentage(0.5);
+        mazes.removeWall();
+        assertTrue(size > mazes.getListWall().size());
+
     }
 }
