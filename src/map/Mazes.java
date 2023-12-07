@@ -121,9 +121,7 @@ public class Mazes extends Subject{
         // tant que l'entrée et la sortie sont trop proches
         do {
             sideEntry = random.nextInt(4); // côté pour l'entrée aléatoire
-            
-            
-            // en fonction du côté obtenu, oon choisit une position aléatoire sur ce côté pour l'entrée
+            // en fonction du côté obtenu, oon choisit une position aléatoire sur ce côté pour l'entrée et a l'opposé pour la sortie
             switch (sideEntry) {   
                 case 0: // Haut
                     // x = height
@@ -152,17 +150,14 @@ public class Mazes extends Subject{
                     yExit = width-1;
                     break;
             }
-         
             if (this.isAccessible(xEntry, yEntry)&& this.isAccessible(xExit, yExit)){
                 out = true; 
             }
-            
         }
         while ( !out);
         maze[xEntry][yEntry].setInfo(CellInfo.MONSTER); 
         maze[xExit][yExit].setInfo(CellInfo.EXIT);
         listWall.remove(new Coordinate(xEntry, yEntry));
-
         setEntry(new Coordinate(xEntry, yEntry));
         setExit(new Coordinate(xExit, yExit));
     }
@@ -175,7 +170,6 @@ public class Mazes extends Subject{
      * @return true si la cell est accessible
      */
     public boolean isAccessible(int x, int y) {
-        // regarde si la cell est accessible ou non, c a dire un des 4 voisins est vide
         for (Voisin v : Voisin.values()) {
             int xVoisin = x + v.getDeltaX();
             int yVoisin = y + v.getDeltaY();
@@ -220,6 +214,10 @@ public class Mazes extends Subject{
         }
     }
 
+    /**
+     * supprime un mur du labyrinthe et le remplace par une case vide 
+     * @param wall
+     */
     public void removeOneWall( Coordinate wall){
         if(!validCoord(wall)){
             throw new IllegalArgumentException("Coordonnées non valides");
@@ -232,7 +230,8 @@ public class Mazes extends Subject{
     }
 
     /**
-     * place les évènements dans le labyrinthe
+     * place des Boost dans le labyrinthe de manière aléatoire sur des cases vides
+
      */
     public void setBoosts(){
         int nbEvent = (int) (ListEmptyCell.size()*(boostPercentage));
@@ -254,13 +253,19 @@ public class Mazes extends Subject{
 
     }
 
+    /**
+     * retourne true si les coordonnées sont valides (dans le cadre labyrinthe) 
+     * @param coord
+     * @return true si les coordonnées sont valides
+     */
     public boolean validCoord(Coordinate coord){
         return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getRow() <  width-1 &&  coord.getCol() < height-1;
     }
 
 
-    // affiche le labyrinthe
-    // retourne les coordonnées du monster
+    /**
+     * affiche le labyrinthe dans la console
+     */
     public void printMaze() {
         for (int i = 0; i < height ; i++) {
             for (int j = 0; j < width ; j++) {
