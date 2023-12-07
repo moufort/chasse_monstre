@@ -30,9 +30,11 @@ public class Mazes extends Subject{
         if (height % 2 == 0) this.height = height+1;
         else this.height = height;
         this.listWall = new ArrayList<Coordinate>(width*height);
+        this.ListEmptyCell = new ArrayList<Coordinate>(width*height);
         this.maze = new Cell[this.height][this.width];
         this.random = new Random();
         this.obstaclePercentage = obstaclePercentage;
+        this.boostPercentage = 0.1;
         initializeMaze();
         generateMaze(1 ,1);
         setDistantEntryAndExit();
