@@ -1,5 +1,8 @@
 package player;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.Main;
 import map.CellInfo;
 import map.Coordinate;
@@ -10,6 +13,7 @@ public class Hunter extends Player {
     private Mazes hunterMazes;
     private Mazes m;
     private boolean win;
+    private List<Coordinate> shootList = new ArrayList<>();
 
     public Hunter(Mazes m) {
         this.m = m;
@@ -42,11 +46,16 @@ public class Hunter extends Player {
             hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
             hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
             win(coord);
+            shootList.add(coord);
             if(!win){
                 notifyObservers(coord);
             }
             return true;
         }
         return false;
+    }
+
+    public List<Coordinate> getShootList() {
+        return shootList;
     }
 }
