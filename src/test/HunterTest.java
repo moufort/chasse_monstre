@@ -1,5 +1,6 @@
 package test;
 
+import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
 import player.Hunter;
@@ -15,7 +16,7 @@ public class HunterTest {
 
     @Test
     public void testHunter() {
-        mazes = new Mazes(5, 5);
+        mazes = new Mazes(5, 5, (CellInfo) null);
         hunter = new Hunter(mazes);
         assertTrue(hunter.shoot(new Coordinate(1, 4)));
         assertTrue(hunter.shoot(new Coordinate(10, 3)));
