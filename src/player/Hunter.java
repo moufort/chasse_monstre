@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.Main;
+import map.Boost;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -51,6 +52,18 @@ public class Hunter extends Player {
                 notifyObservers(coord);
             }
             return true;
+        }
+        //regarde si la case contient un boost flash
+        if(m.getCell(coord).getBoost() == Boost.FLASH){
+            //met a jour les casse dans un rayon de 3 cases
+            for(int i = coord.getRow() - 3; i <= coord.getRow() + 3; i++){
+                for(int j = coord.getCol() - 3; j <= coord.getCol() + 3; j++){
+                    if(i >= 0 && i < m.getWidth() && j >= 0 && j < m.getHeight()){
+                        hunterMazes.getCell(new Coordinate(i, j)).setInfo(m.getCell(new Coordinate(i, j)).getState());
+                        hunterMazes.getCell(new Coordinate(i, j)).setMonsterTurn(m.getCell(new Coordinate(i, j)).getMonsterTurn());
+                    }        
+                }
+            }
         }
         return false;
     }

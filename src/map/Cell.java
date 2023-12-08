@@ -39,4 +39,8 @@ public class Cell {
         this.boost = boost;
     }
 
+    public Boost getBoost() {
+        return boost;
+    }
+
 }
