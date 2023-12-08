@@ -5,6 +5,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import main.java.fr.univlille.iutinfo.utils.Observer;
 import main.java.fr.univlille.iutinfo.utils.Subject;
+import map.Boost;
 import map.CellInfo;
 import map.Coordinate;
 import map.Mazes;
@@ -18,7 +19,16 @@ import map.Mazes;
 
 public class GraphicMazes implements Observer{
 
+<<<<<<< HEAD
     
+=======
+    private Mazes maze;
+    private Coordinate shootedCase;
+    private Main game;
+
+    private int nbTurn = 1;
+    private String turn = Main.MONSTER;
+>>>>>>> cd4c178670d2fab9f51da89f8f3289f16762324f
 
     /** Constructeur de la clase Case
      * @param maze Le labyrinthe sur lequel on joue
@@ -64,9 +74,20 @@ public class GraphicMazes implements Observer{
      * @param lastMonsterCoordinate Les coordonées du monstre avant son déplacement
      */
     public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
+        boostWall(game.getMonster().getCoord());
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setInfo(CellInfo.EMPTY);
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(nbTurn);
         maze.getCell(Launch.game.getMonster().getCoord().getCol(), Launch.game.getMonster().getCoord().getRow()).setInfo(CellInfo.MONSTER);
+    }
+
+    public void boostWall(Coordinate coord){
+        if(maze.getCell(coord).getBoost() == Boost.KILLWALL){
+            //enleve un mur du labyrinthe de maniere aleatoire
+            Coordinate c = maze.getRandomWall();
+            maze.removeOneWall(c);
+            System.out.println("mur enlevé en " + c.toString());
+        }
+        
     }
 
     public Mazes getMaze() {
@@ -74,11 +95,11 @@ public class GraphicMazes implements Observer{
     }
     
     public Coordinate getShootedCase() {
-        return ShootedCase;
+        return shootedCase;
     }
 
     public void setShootedCase(Coordinate shootedCase) {
-        ShootedCase = shootedCase;
+        shootedCase = shootedCase;
     }
 
     @Override
@@ -92,7 +113,7 @@ public class GraphicMazes implements Observer{
 
     @Override
     public void update(Subject subj, Object data) {
-        if(!data.toString().equals(Main.MONSTER) && !(data.toString().equals(Main.HUNTER))){
+        if(!data.toString().equals(Main.MONSTER) && !(data.toString().equals(Main.HUNTER) )){
             Coordinate c = (Coordinate) data;
             if(subj.equals(Launch.game.getMonster())){
                 modifyLabyrinthe(c);
@@ -101,11 +122,16 @@ public class GraphicMazes implements Observer{
                 game.getShow().nextTurn(turn);
             }else{
                 setShootedCase(c);
+                //if(maze.getCell(shootedCase).getBoost()== Boost.MULTISHOOT){
+                    //turn = Main.HUNTER;
+                //}else{
+                    //turn = Main.MONSTER;
+                //}
                 turn = Main.MONSTER;
                 game.getShow().nextTurn(turn);
             }
-        }
-        
+               
+        }        
     }
 
 }

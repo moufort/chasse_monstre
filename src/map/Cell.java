@@ -43,4 +43,8 @@ public class Cell {
         return boost;
     }
 
+    public String toString(){
+        return "Cell : " + coordinate.toString() + " " + info.toString() + " " + monsterTurn + " " + boost.toString() + "\n";
+    }
+
 }
