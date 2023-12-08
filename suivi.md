@@ -15,11 +15,11 @@ Quentin Moutte :
     - semaine 50 (du 11/12 au 17/12) :
 
 Victor Singez :
-    - semaine 45 (du 6/11 au 12/11) :
+    - semaine 45 (du 6/11 au 12/11) : Ajout des méthodes permettant au Hunter de gagner lorsqu'il a trouvé le monstre.
     - semaine 46 (du 13/11 au 19/11) :
     - semaine 47 (du 20/11 au 26/11) : refactorisation de la méthode shoot de la classe Hunter.java pour obtenir un code plus propre.
-    - semaine 48 (du 27/11 au 3/12) :
-    - semaine 49 (du 4/12 au 10/12) :
+    - semaine 48 (du 27/11 au 3/12) : 
+    - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml et Parametre.fxml.
     - semaine 50 (du 11/12 au 17/12) :
 
 Raphael Pladys :
