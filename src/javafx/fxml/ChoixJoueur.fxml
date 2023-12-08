@@ -7,8 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafx/Controller.java">
+<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafx.Controller">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
          <children>
@@ -20,22 +19,22 @@
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Button fx:id="jcjButton" mnemonicParsing="false" text="Joueur contre Joueur">
+            <Button mnemonicParsing="false" onAction="#playJcJ" text="Joueur contre Joueur">
                <VBox.margin>
                   <Insets left="225.0" top="50.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="jciaButton" mnemonicParsing="false" text="Joueur contre IA">
+            <Button mnemonicParsing="false" text="Joueur contre IA">
                <VBox.margin>
                   <Insets left="239.0" top="40.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="iaciaButton" mnemonicParsing="false" text="IA contre IA">
+            <Button mnemonicParsing="false" text="IA contre IA">
                <VBox.margin>
                   <Insets left="252.0" top="50.0" />
                </VBox.margin>
             </Button>
-            <Button fx:id="menuButton" mnemonicParsing="false" onAction="#afficherMenu" text="Retour au menu">
+            <Button mnemonicParsing="false" onAction="#afficherMenu" text="Retour au menu">
                <VBox.margin>
                   <Insets left="239.0" top="50.0" />
                </VBox.margin>

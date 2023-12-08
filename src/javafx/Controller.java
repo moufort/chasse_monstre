@@ -1,16 +1,9 @@
 package javafx;
 
 import java.io.IOException;
-import java.net.URL;
-
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 public class Controller {
 
@@ -20,16 +13,26 @@ public class Controller {
     public Controller(Show show, Main game) {
         this.show = show;
         this.game = game;
+        System.out.println(this);
     }
 
-    ////////////////// MENU /////////////////////////////
+    public Controller() {
+        this.game = Launch.game;
+        this.show = game.getShow();
+    }
+
+    ////////////////// Afficher ecran /////////////////////////////
 
     public void afficherJouer() throws IOException{
         show.Charge("fxml/ChoixJoueur.fxml", "Jouer");
     }
 
     public void afficherParametre() throws IOException{
-        show.Charge("fxml/Parametre.fxml", "Jouer");
+        show.Charge("fxml/Parametre.fxml", "Paramétre");
+    }
+
+    public void afficherMenu() throws IOException{
+        show.Charge("fxml/Menu.fxml", "Jouer");
     }
 
 
@@ -67,8 +70,8 @@ public class Controller {
 
     ////////////////// ChoixJoueur /////////////////////////////
 
-    public void afficherMenu() throws IOException{
-        show.Charge("fxml/Parametre.fxml", "Jouer");
+    public void playJcJ(){
+        game.initializeGame();
     }
 
 }

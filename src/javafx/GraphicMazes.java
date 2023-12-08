@@ -18,12 +18,7 @@ import map.Mazes;
 
 public class GraphicMazes implements Observer{
 
-    private Mazes maze;
-    private Coordinate ShootedCase;
-    private Main game;
-
-    private int nbTurn = 1;
-    private String turn = Main.MONSTER;
+    
 
     /** Constructeur de la clase Case
      * @param maze Le labyrinthe sur lequel on joue
@@ -112,23 +107,5 @@ public class GraphicMazes implements Observer{
         }
         
     }
-
-    public int getNbTurn() {
-        return nbTurn;
-    }
-
-    public String getTurn() {
-        return turn;
-    }
-
-    public Main getGame() {
-        return game;
-    }
-
-    
-
-    
-
-    
 
 }

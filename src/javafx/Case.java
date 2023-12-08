@@ -18,19 +18,18 @@ import player.MonsterStrategy;
  * 
  */
 
-public class Case extends Subject{
+public class Case{
 
     private Cell cell;
-    private GraphicMazes gm;
+    private Show show;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
      * @param gm un GraphicMazes auquel la case est rattacher
      */
-    public Case(Cell cell, GraphicMazes gm){
+    public Case(Cell cell, Show show){
         this.cell = cell;
-        this.gm = gm;
-        attach(gm);
+        this.show = show;
     }
 
     /**Crée un Node contenant un rectangle de couleur
@@ -104,7 +103,7 @@ public class Case extends Subject{
             } 
         }
 
-        if(cell.getCoordinate().equals(gm.getShootedCase()) && gm.getTurn().equals(Main.MONSTER)){
+        if(cell.getCoordinate().equals(show.getGame().getShootedCase()) && show.getGame().getTurn().equals(Main.MONSTER)){
             n = showShootedCase(n);
         }
 
@@ -121,16 +120,16 @@ public class Case extends Subject{
      */
     public void clickCaseAction(MouseEvent e){
         Coordinate c;
-        if(gm.getTurn().equals(Main.MONSTER)){
-            if(gm.getGame().isMonsterBot()){
-                ((MonsterStrategy) Launch.game.getMonster()).play(gm.getShootedCase());
+        if(show.getGame().getTurn().equals(Main.MONSTER)){
+            if(show.getGame().isMonsterBot()){
+                ((MonsterStrategy) Launch.game.getMonster()).play(show.getGame().getShootedCase());
             }else{
                 Launch.game.getMonster().isValidMove(this.cell.getCoordinate());
             }
         }else{
             c = this.cell.getCoordinate();
-            if(gm.getGame().isHunterBot()){
-                ((HunterStrategy) Launch.game.getHunter()).play(gm.getNbTurn());
+            if(show.getGame().isHunterBot()){
+                ((HunterStrategy) Launch.game.getHunter()).play(show.getGame().getNbTurn());
             }else{
                 Launch.game.getHunter().shoot(c);
             }

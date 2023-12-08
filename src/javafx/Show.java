@@ -2,28 +2,29 @@ package javafx;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.function.UnaryOperator;
-
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ColorPicker;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
-import javafx.scene.control.TextFormatter.Change;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.java.fr.univlille.iutinfo.utils.Observer;
 import main.java.fr.univlille.iutinfo.utils.Subject;
+import map.Coordinate;
+import map.Mazes;
 
 public class Show implements Observer{
 
-    private static Stage stage = new Stage();
+    private static Stage stage;
+    private Main game;
+
+    public Show(Main game) {
+        this.game = game;
+        stage = new Stage();
+    }
 
     /** Permet d'afficher une scene et un titre à l'écran dans une fenêtre
      * @param scene la scene à afficher
@@ -35,72 +36,6 @@ public class Show implements Observer{
         stage.setTitle(title);
         stage.setScene(scene);
         stage.show();
-    }
-
-    /** Permet d'afficher la section paramètre du menu (encore vide pour l'instant)
-     */
-    public void showParam(){
-        VBox v = new VBox();
-
-        HBox tailleCase = new HBox();
-
-        UnaryOperator<Change> filter = change -> {
-            String input = change.getText();
-            if (input.matches("[0-9]*")) { 
-                return change;
-            }
-            return null;
-        };
-
-        Label widthLabel = new Label("Largeur :");
-
-        TextField widthField = new TextField();
-        widthField.setTextFormatter(new TextFormatter(filter));
-
-        Label heightLabel = new Label("Hauteur :");
-
-        TextField heightField = new TextField();
-        heightField.setTextFormatter(new TextFormatter(filter));
-
-        tailleCase.getChildren().addAll(widthLabel,widthField , heightLabel, heightField);
-
-        v.getChildren().addAll(tailleCase);
-
-        HBox ColorCase;
-
-        for(CaseInfo c : CaseInfo.values()){
-            ColorCase = new HBox();
-            Label ColorLabel = new Label("Couleur de la case " + c.name() + " : ");
-            ColorPicker colorPicker = new ColorPicker();
-            ColorCase.getChildren().addAll(ColorLabel, colorPicker);
-            v.getChildren().addAll(ColorCase);
-        } 
-
-        
-
-        showStage(new Scene(v), "Paramètre");
-    }
-
-    /** Permet d'afficher le menu de départ
-     */
-    public void showMenu(){
-        VBox v = new VBox(3);
-        v.setPadding(new Insets (3 , 3 , 3 , 3));
-        v.setAlignment(Pos.CENTER);
-        Label label = new Label("Menu");
-        Button jouer = new Button("Jouer");
-        Button param = new Button("Paramètres");
-
-        jouer.setOnMousePressed(e -> {
-            showSelectPlayer();
-        });
-        param.setOnMouseClicked(e -> {
-            showParam();
-        });
-
-        v.getChildren().addAll(label,jouer,param);
-
-        showStage(new Scene(v), "MonsterHunter");
     }
 
     /** Permet le changement de joueur aprés que l'un est joué son tour
@@ -124,57 +59,22 @@ public class Show implements Observer{
         });
     }
 
-    public void showSelectPlayer(){
-        VBox v = new VBox(3);
-        v.setPadding(new Insets (3 , 3 , 3 , 3));
-        v.setAlignment(Pos.CENTER);
-        Label label = new Label("Choisissez le type de joueur :");
-        Button JcJ = new Button("JcJ");
-        Button JcIA = new Button("JcIA");
-        Button IAcIA = new Button("IAcIA");
+    // public void showWin(String winner){
+    //     VBox v = new VBox(3);
+    //     v.setPadding(new Insets (3 , 3 , 3 , 3));
+    //     v.setAlignment(Pos.CENTER);
+    //     Label label = new Label("Le gagnant est le " + winner);
+    //     v.getChildren().addAll(label);
+    //     showStage(new Scene(v),"changement de joueur");
 
-        JcJ.setOnMousePressed(e -> {
-            Launch.game.initializeGame();
-        });
-        JcIA.setOnMouseClicked(e -> {
+    //     v.setOnMouseClicked(e -> {
+    //         showMenu();
+    //     });
+    // }
 
-        });
-        IAcIA.setOnMouseClicked(e -> {
-
-        });
-
-        v.getChildren().addAll(label,JcJ,JcIA, IAcIA);
-
-        showStage(new Scene(v), "MonsterHunter");
-    }
-
-    public void showWin(String winner){
-        VBox v = new VBox(3);
-        v.setPadding(new Insets (3 , 3 , 3 , 3));
-        v.setAlignment(Pos.CENTER);
-        Label label = new Label("Le gagnant est le " + winner);
-        v.getChildren().addAll(label);
-        showStage(new Scene(v),"changement de joueur");
-
-        v.setOnMouseClicked(e -> {
-            showMenu();
-        });
-    }
-
-    @Override
-    public void update(Subject subj) {
-    }
-
-    @Override
-    public void update(Subject subj, Object data) {
-        if(data.toString().equals(Main.MONSTER) || (data.toString().equals(Main.HUNTER))){
-            showWin((String) data);
-        }
-    }
+    
 
     public void Charge(String fichier, String title) throws IOException {
-        // fichier = "../../";
-        // System.out.println(getClass().getResource(fichier));
         URL fxmlFileUrl = getClass().getResource(fichier);
         if (fxmlFileUrl == null) {
             System.out.println("Impossible de charger le fichier fxml");
@@ -188,4 +88,82 @@ public class Show implements Observer{
         stage.setTitle(title);
         stage.show();
     }
+
+    /** Permet de choisir quel vue afficher, monstre ou hunter
+     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
+     */
+    public void makeGraphicMazes(String player){
+        VBox v;
+        game.getMaze().MonsterPose();
+        if(player.equals(Main.MONSTER)){
+            v = makeGraphicMazesPlayer(game.getMaze());
+        }else{
+            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes());
+        }
+        game.getShow().showStage(new Scene(v), "jeu");
+    }
+
+    /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
+     * @return Une VBox avec une grille de case correspondant à la vue du joueur
+     */
+    public VBox makeGraphicMazesPlayer(Mazes maze){
+        VBox v = new VBox();
+        HBox h;
+        for(int i = 0; i < maze.getHeight(); i++){
+            h = new HBox();
+            for(int j = 0 ;j <  maze.getWidth() ; j++){
+                h.getChildren().add(new Case(game.getMaze().getCell(j,i), this).showCase());
+                h.setSpacing(0.5);
+            }
+            v.getChildren().add(h);
+            v.setSpacing(0.5);
+        }
+        return v;
+    }
+
+    public Main getGame() {
+        return game;
+    }
+
+    @Override
+    public void update(Subject subj) {
+    }
+
+    @Override
+    public void update(Subject subj, Object data) {
+        if(data.toString().equals(Main.MONSTER) || (data.toString().equals(Main.HUNTER))){
+            // showWin((String) data);
+        }else{
+            Coordinate c = (Coordinate) data;
+            if(subj.equals(Launch.game.getMonster())){
+                game.modifyLabyrinthe(c);
+                game.incrementNbTurn();
+                game.setTurn(Main.HUNTER);
+                game.getShow().nextTurn(game.getTurn());
+            }else{
+                game.setShootedCase(c);
+                game.setTurn(Main.MONSTER);
+                game.getShow().nextTurn(game.getTurn());
+            }
+        }
+    }
+
+
+    // @Override
+    // public void update(Subject subj, Object data) {
+    //     if(!data.toString().equals(Main.MONSTER) && !(data.toString().equals(Main.HUNTER))){
+    //         Coordinate c = (Coordinate) data;
+    //         if(subj.equals(Launch.game.getMonster())){
+    //             modifyLabyrinthe(c);
+    //             nbTurn ++;
+    //             turn = Main.HUNTER;
+    //             game.getShow().nextTurn(turn);
+    //         }else{
+    //             setShootedCase(c);
+    //             turn = Main.MONSTER;
+    //             game.getShow().nextTurn(turn);
+    //         }
+    //     }
+        
+    // }
 }
