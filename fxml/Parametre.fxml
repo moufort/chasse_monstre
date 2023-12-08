@@ -5,133 +5,181 @@
 <?import javafx.scene.control.ColorPicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.java">
+
+<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.java">
    <children>
-      <Label text="Paramétre" textAlignment="CENTER">
-         <font>
-            <Font name="System Bold" size="20.0" />
-         </font>
-         <VBox.margin>
-            <Insets left="250.0" top="30.0" />
-         </VBox.margin>
-      </Label>
-      <HBox prefHeight="26.0" prefWidth="600.0">
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
          <children>
-            <Label text="Longeur des case:">
-               <HBox.margin>
-                  <Insets left="100.0" />
-               </HBox.margin>
+            <Label text="Paramètres" textAlignment="CENTER" textFill="RED">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="227.0" top="30.0" />
+               </VBox.margin>
             </Label>
-            <TextField fx:id="longeurCase">
-               <HBox.margin>
-                  <Insets left="100.0" />
-               </HBox.margin>
-            </TextField>
+            <HBox prefHeight="26.0" prefWidth="600.0">
+               <children>
+                  <Label text="Longeur des cases :" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="25.0" top="3.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="longeurCase" prefHeight="27.0" prefWidth="54.0">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <Label layoutX="30.0" layoutY="10.0" text="Pourcentage de taille des murs :" textFill="RED">
+                     <padding>
+                        <Insets top="3.0" />
+                     </padding>
+                     <HBox.margin>
+                        <Insets left="25.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="longeurCase1" layoutX="260.0" layoutY="10.0" prefHeight="26.0" prefWidth="54.0">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="26.0" prefWidth="600.0">
+               <children>
+                  <Label text="Hauteur des cases :" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="25.0" top="8.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="hauteurCase" prefHeight="27.0" prefWidth="54.0">
+                     <HBox.margin>
+                        <Insets left="20.0" top="5.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <Label layoutX="110.0" layoutY="13.0" text="Pourcentage de boost :" textFill="RED">
+                     <padding>
+                        <Insets top="8.0" />
+                     </padding>
+                     <HBox.margin>
+                        <Insets left="25.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="hauteurCase1" layoutX="260.0" layoutY="10.0" prefHeight="27.0" prefWidth="54.0">
+                     <HBox.margin>
+                        <Insets left="80.0" top="5.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
+               <children>
+                  <Label text="Choix de la couleur pour la Case WALL:" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="-45.0" right="100.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ColorPicker fx:id="wallColor">
+                     <HBox.margin>
+                        <Insets left="-25.0" />
+                     </HBox.margin>
+                     <value>
+                        <Color red="0.501960813999176" green="0.501960813999176" blue="0.501960813999176" />
+                     </value>
+                  </ColorPicker>
+               </children>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
+               <children>
+                  <Label text="Choix de la couleur pour la Case EMPTY:" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="-44.0" right="100.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ColorPicker fx:id="emptyColor">
+                     <HBox.margin>
+                        <Insets left="-33.0" />
+                     </HBox.margin>
+                     <value>
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                     </value>
+                  </ColorPicker>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
+               <children>
+                  <Label text="Choix de la couleur pour la Case MONSTER:" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="-44.0" right="85.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ColorPicker fx:id="monsterColor">
+                     <HBox.margin>
+                        <Insets left="-41.0" />
+                     </HBox.margin>
+                     <value>
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                     </value>
+                  </ColorPicker>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
+               <children>
+                  <Label text="Choix de la couleur pour la Case HUNTER:" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="-25.0" right="125.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ColorPicker fx:id="hunterColor">
+                     <HBox.margin>
+                        <Insets left="-70.0" right="20.0" />
+                     </HBox.margin>
+                     <value>
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                     </value>
+                  </ColorPicker>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
+               <children>
+                  <Label text="Choix de la couleur pour la Case EXIT:" textFill="RED">
+                     <HBox.margin>
+                        <Insets left="-25.0" right="100.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ColorPicker fx:id="exitColor">
+                     <HBox.margin>
+                        <Insets left="-20.0" right="20.0" />
+                     </HBox.margin>
+                     <value>
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                     </value>
+                  </ColorPicker>
+               </children>
+            </HBox>
+            <Button mnemonicParsing="false" onAction="#sauvegarderParam" text="Sauvegarder">
+               <VBox.margin>
+                  <Insets left="260.0" top="30.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" text="Retour au menu">
+               <VBox.margin>
+                  <Insets left="250.0" top="10.0" />
+               </VBox.margin>
+            </Button>
          </children>
-         <VBox.margin>
-            <Insets top="30.0" />
-         </VBox.margin>
-      </HBox>
-      <HBox prefHeight="26.0" prefWidth="600.0">
-         <children>
-            <Label text="Hauteur des case:">
-               <HBox.margin>
-                  <Insets left="100.0" />
-               </HBox.margin>
-            </Label>
-            <TextField fx:id="hauteurCase">
-               <HBox.margin>
-                  <Insets left="100.0" />
-               </HBox.margin>
-            </TextField>
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
-         <children>
-            <Label text="Choix de la couleur pour la Case WALL:">
-               <HBox.margin>
-                  <Insets right="100.0" />
-               </HBox.margin>
-            </Label>
-            <ColorPicker fx:id="wallColor">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ColorPicker>
-         </children>
-         <VBox.margin>
-            <Insets top="20.0" />
-         </VBox.margin>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
-         <children>
-            <Label text="Choix de la couleur pour la Case EMPTY:">
-               <HBox.margin>
-                  <Insets right="100.0" />
-               </HBox.margin>
-            </Label>
-            <ColorPicker fx:id="emptyColor">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ColorPicker>
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
-         <children>
-            <Label text="Choix de la couleur pour la Case MONSTER:">
-               <HBox.margin>
-                  <Insets right="100.0" />
-               </HBox.margin>
-            </Label>
-            <ColorPicker fx:id="monsterColor">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ColorPicker>
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
-         <children>
-            <Label text="Choix de la couleur pour la Case HUNTER:">
-               <HBox.margin>
-                  <Insets right="100.0" />
-               </HBox.margin>
-            </Label>
-            <ColorPicker fx:id="hunterColor">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ColorPicker>
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefHeight="27.0" prefWidth="200.0">
-         <children>
-            <Label text="Choix de la couleur pour la Case EXIT:">
-               <HBox.margin>
-                  <Insets right="100.0" />
-               </HBox.margin>
-            </Label>
-            <ColorPicker fx:id="exitColor">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </ColorPicker>
-         </children>
-      </HBox>
-      <Button mnemonicParsing="false" onAction="#sauvegarderParam" text="Sauvegarder">
-         <VBox.margin>
-            <Insets left="260.0" top="30.0" />
-         </VBox.margin>
-      </Button>
-      <Button mnemonicParsing="false" text="Menu">
-         <VBox.margin>
-            <Insets left="280.0" top="10.0" />
-         </VBox.margin>
-      </Button>
+      </VBox>
    </children>
-</VBox>
+</AnchorPane>
