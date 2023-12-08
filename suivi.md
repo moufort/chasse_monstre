@@ -19,7 +19,7 @@ Victor Singez :
     - semaine 46 (du 13/11 au 19/11) :
     - semaine 47 (du 20/11 au 26/11) : refactorisation de la méthode shoot de la classe Hunter.java pour obtenir un code plus propre.
     - semaine 48 (du 27/11 au 3/12) : 
-    - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml et Parametre.fxml.
+    - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml, Parametre.fxml et ChoixJoueur.fxml.
     - semaine 50 (du 11/12 au 17/12) :
 
 Raphael Pladys :
