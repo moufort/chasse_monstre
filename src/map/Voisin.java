@@ -1,10 +1,10 @@
 package map;
 
 public enum Voisin {
-    DROITE(1, 0),
-    BAS(0, 1),
-    GAUCHE(-1, 0),
-    HAUT(0, -1);
+    DROITE(0, 1),
+    BAS(1, 0),
+    GAUCHE(0, -1),
+    HAUT(-1, 0);
 
     private int deltaX, deltaY;
 

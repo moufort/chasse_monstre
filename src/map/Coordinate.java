@@ -19,6 +19,10 @@ public class Coordinate {
         return col;
     }
 
+    public String toString(){
+        return "(" + row + "," + col + ")";
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
