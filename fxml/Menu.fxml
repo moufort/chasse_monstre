@@ -1,31 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllrer.java">
+<AnchorPane prefHeight="446.0" prefWidth="600.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllrer.java">
    <children>
-      <Label text="Menu" textAlignment="CENTER">
-         <VBox.margin>
-            <Insets left="280.0" top="50.0" />
-         </VBox.margin>
+      <AnchorPane />
+      <Text layoutX="112.0" layoutY="85.0" strokeType="OUTSIDE" strokeWidth="0.0" text="La Chasse au Monstre" wrappingWidth="380.7294921875">
+         <font>
+            <Font name="System Bold" size="30.0" />
+         </font>
+      </Text>
+      <Text layoutX="206.0" layoutY="174.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Menu du jeu :">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
-      </Label>
-      <Button fx:id="jouerMenuBouton" mnemonicParsing="false" text="Jouer">
-         <VBox.margin>
-            <Insets left="285.0" top="50.0" />
-         </VBox.margin>
+      </Text>
+      <Button fx:id="jouerMenuBouton" cache="true" layoutX="217.0" layoutY="245.0" mnemonicParsing="false" text="Lancer une partie">
+         <cursor>
+            <Cursor fx:constant="NW_RESIZE" />
+         </cursor>
+         <effect>
+            <ColorAdjust brightness="-0.02" contrast="-0.15" />
+         </effect>
       </Button>
-      <Button fx:id="parametreMenuBouton" mnemonicParsing="false" text="Paramétre">
-         <VBox.margin>
-            <Insets left="275.0" top="40.0" />
-         </VBox.margin>
-      </Button>
+      <Button fx:id="parametreMenuBouton" layoutX="214.0" layoutY="295.0" mnemonicParsing="false" text="Paramètres du jeu" />
+      <Text layoutX="70.0" layoutY="436.0" strokeType="OUTSIDE" strokeWidth="0.0" text="2023 - MOUTTE Quentin PLADYS Raphael GAIENIER Antoine SINGEZ Victor" wrappingWidth="447.7294921875">
+         <font>
+            <Font size="12.0" />
+         </font>
+      </Text>
    </children>
-</VBox>
+</AnchorPane>
