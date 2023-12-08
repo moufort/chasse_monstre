@@ -40,7 +40,7 @@ public class MonsterStrategy extends Monster {
                 }
             }
         }
-        return p.firstElement();
+        return p.get(1);
     }
 
     private void poserMarque(Coordinate coord) {
