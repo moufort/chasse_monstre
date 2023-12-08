@@ -65,8 +65,8 @@ public class Mazes extends Subject{
         }
     }
 
-    /**
-     * Initialise le maze avec des murs
+    /*
+     * initialise le maze avec des murs 
      */
     private void initializeMaze() {
         for (int i = 0; i < height ; i++) {
@@ -260,6 +260,10 @@ public class Mazes extends Subject{
      */
     public boolean validCoord(Coordinate coord){
         return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getRow() <  width-1 &&  coord.getCol() < height-1;
+    }
+
+    public boolean validCoord(int x, int y){
+        return validCoord(new Coordinate(x, y));
     }
 
 
