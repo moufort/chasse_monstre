@@ -40,18 +40,19 @@ public class MonsterStrategy extends Monster {
                 }
             }
         }
-        return p.firstElement();
+        return p.get(1);
     }
 
     private void poserMarque(Coordinate coord) {
-        marques[coord.getCol()][coord.getRow()] = true;
+        marques[coord.getRow()][coord.getCol()] = true;
     }
 
     private Coordinate getFirst(Coordinate c) {
         for (Voisin v : Voisin.values()) {
-            int x = c.getCol()+v.getDeltaX();
-            int y = c.getRow()+v.getDeltaY();
+            int x = c.getRow()+v.getDeltaX();
+            int y = c.getCol()+v.getDeltaY();
             if (x >= 0 && y >= 0 && !c.equals(lastHunterShot) && !getMaze()[x][y] && !marques[x][y]) { 
+                System.out.println(x + " : " + y);
                 return new Coordinate(x, y);
             }
         }
