@@ -40,6 +40,7 @@ public class MonsterStrategy extends Monster {
                 }
             }
         }
+        notifyObservers(p.get(1));
         return p.get(1);
     }
 

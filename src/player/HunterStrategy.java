@@ -37,6 +37,8 @@ public class HunterStrategy extends Hunter{
             }
         }
         Random rand = new Random();
-        return coordList.get(rand.nextInt(coordList.size()));
+        Coordinate coord = coordList.get(rand.nextInt(coordList.size()));
+        notifyObservers(coord);
+        return coord;
     }
 }

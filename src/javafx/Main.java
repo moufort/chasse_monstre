@@ -49,11 +49,13 @@ public class Main{
      */
     public void initializeGame(){
         Mazes maze = new Mazes(20, 20, 0.85,0.0);
-        // monster = new Monster(maze.MonsterPose());
-        monster = new MonsterStrategy(maze.MonsterPose(), maze);
+        // monster = new Monster(maze.MonsterPose(), maze);
+        
         m = new GraphicMazes(maze, this);
         // monster.initialize(maze);
         // hunter = new Hunter(maze);
+        
+        monster = new MonsterStrategy(maze.MonsterPose(), maze);
         hunter = new HunterStrategy(maze);
 
         monsterBot = true;
