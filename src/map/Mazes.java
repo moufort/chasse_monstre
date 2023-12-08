@@ -27,9 +27,15 @@ public class Mazes extends Subject{
      * @param boostPercentage
      */
     public Mazes(int width, int height, Double obstaclePercentage, Double boostPercentage) {
-        if (width % 2 == 0) this.width = width+1;
+        if (width % 2 == 0) {
+            this.width = width+1;
+            System.out.println(" largeur paire");
+        }
         else this.width = width;
-        if (height % 2 == 0) this.height = height+1;
+        if (height % 2 == 0) {
+            this.height = height+1;
+            System.out.println(" hauteur paire");
+        }
         else this.height = height;
         this.listWall = new ArrayList<Coordinate>(width*height);
         this.ListEmptyCell = new ArrayList<Coordinate>(width*height);
@@ -51,9 +57,15 @@ public class Mazes extends Subject{
      * @param cellInfo
      */
     public Mazes(int width, int height, CellInfo cellInfo) {
-        if (width % 2 == 0) this.width = width+1;
+        if (width % 2 == 0) {
+            this.width = width+1;
+            System.out.println(" largeur paire");
+        }
         else this.width = width;
-        if (height % 2 == 0) this.height = height+1;
+        if (height % 2 == 0) {
+            this.height = height+1;
+            System.out.println(" hauteur paire");
+        }
         else this.height = height;
         
         this.maze = new Cell[this.height][this.width];
@@ -69,11 +81,11 @@ public class Mazes extends Subject{
      * initialise le maze avec des murs 
      */
     private void initializeMaze() {
-        for (int i = 0; i < height ; i++) {
-            for (int j = 0; j < width ; j++) {
+        for (int i = 0; i < this.height ; i++) {
+            for (int j = 0; j < this.width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(CellInfo.WALL);
-                if(validCoord(new Coordinate(i, j))){
+                if(validCoord(i, j)){
                     //System.out.println(i+ " , "+ j);
                     listWall.add(new Coordinate(i, j));
                 }
@@ -150,8 +162,9 @@ public class Mazes extends Subject{
                     yExit = width-1;
                     break;
             }
-            if (this.isAccessible(xEntry, yEntry)&& this.isAccessible(xExit, yExit)){
-                out = true; 
+            if (isAccessible(yExit, xExit)){
+                out = true;
+                System.out.println(" c bon");
             }
         }
         while ( !out);
@@ -181,8 +194,6 @@ public class Mazes extends Subject{
         }
         return false;
     }
-
-
 
     /** melange les direction de génération du labyrinthe
      * @param array tableau de direction
@@ -259,7 +270,7 @@ public class Mazes extends Subject{
      * @return true si les coordonnées sont valides
      */
     public boolean validCoord(Coordinate coord){
-        return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getRow() <  width-1 &&  coord.getCol() < height-1;
+        return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getCol() < width-1 &&  coord.getRow() < height-1;
     }
 
     public boolean validCoord(int x, int y){
@@ -367,11 +378,19 @@ public class Mazes extends Subject{
         this.obstaclePercentage = obstaclePercentage;
     }
 
+    public Coordinate getRandomWall() {
+        if (listWall.size() == 0) return null;
+        int index = random.nextInt(listWall.size());
+        return listWall.get(index);
+    }
+
     public static void main(String[] args) {
         Mazes mazes = new Mazes(10, 10, 0.3,0.0);
         mazes.printMaze();
         System.out.println(mazes.getEntry().getRow() + " " + mazes.getEntry().getCol());
         System.out.println(mazes.MonsterPose().getRow() + " " + mazes.MonsterPose().getCol());
     }
+
+    
 
 } 

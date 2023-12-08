@@ -48,18 +48,16 @@ public class Main{
     /** Permet d'initialiser une partie
      */
     public void initializeGame(){
-        Mazes maze = new Mazes(20, 20, 0.85,0.0);
-        // monster = new Monster(maze.MonsterPose(), maze);
-        
+        Mazes maze = new Mazes(50, 30, 0.82,0.2);
+        monster = new Monster(maze.MonsterPose(), maze);
+        // monster = new MonsterStrategy(maze.MonsterPose(), maze);
         m = new GraphicMazes(maze, this);
         // monster.initialize(maze);
-        // hunter = new Hunter(maze);
-        
-        monster = new MonsterStrategy(maze.MonsterPose(), maze);
-        hunter = new HunterStrategy(maze);
+        hunter = new Hunter(maze);
+        // hunter = new HunterStrategy(maze);
 
-        monsterBot = true;
-        hunterBot = true;
+        // monsterBot = true;
+        // hunterBot = true;
 
         monster.attach(m);
         hunter.attach(m);
