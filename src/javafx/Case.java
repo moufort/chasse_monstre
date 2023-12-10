@@ -84,7 +84,7 @@ public class Case{
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
-    public Node showCase(){
+    public Node showCase(boolean cliquable){
         Node n = null;
 
         if(cell == null || cell.getState() == null){
@@ -106,11 +106,11 @@ public class Case{
             n = showShootedCase(n);
         }
 
-        // if(cliquable){
+        if(cliquable){
             n.setOnMouseClicked(e -> {
                 clickCaseAction(e);
             });
-        // }
+        }
         return n;
     }
 
@@ -121,16 +121,16 @@ public class Case{
         Coordinate c;
         if(show.getGame().getTurn().equals(Main.MONSTER)){
             if(show.getGame().isMonsterBot()){
-                ((MonsterStrategy) Launch.game.getMonster()).play(show.getGame().getShootedCase());
+                ((MonsterStrategy) show.getGame().getMonster()).play(show.getGame().getShootedCase());
             }else{
-                Launch.game.getMonster().isValidMove(this.cell.getCoordinate());
+                show.getGame().getMonster().isValidMove(this.cell.getCoordinate());
             }
         }else{
             c = this.cell.getCoordinate();
             if(show.getGame().isHunterBot()){
-                ((HunterStrategy) Launch.game.getHunter()).play(show.getGame().getNbTurn());
+                ((HunterStrategy) show.getGame().getHunter()).play(show.getGame().getNbTurn());
             }else{
-                Launch.game.getHunter().shoot(c);
+                show.getGame().getHunter().shoot(c);
             }
         }
     }

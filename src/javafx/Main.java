@@ -51,71 +51,54 @@ public class Main{
     
     /** Permet d'initialiser une partie
      */
-    public void initializeGame(){
+    public void initializeGame(boolean mBot, boolean hBot){
         initializeMaze();
-        monster = new Monster(maze.MonsterPose(), maze);
-        hunter = new Hunter(maze);
-        monsterBot = false;
-        hunterBot = false;
-        startGame();
-    }
 
-    /** Permet d'initialiser une partie
-     */
-    public void initializeGameJcIA(String player){
-        initializeMaze();
-        if(player.equals(MONSTER)){
+        if(mBot){
+           monster = new MonsterStrategy(maze.MonsterPose(), maze);
+           monsterBot = true; 
+        }else{
             monster = new Monster(maze.MonsterPose(), maze);
-            hunter = new HunterStrategy(maze);
-            hunterBot = true;
             monsterBot = false;
+        }
+
+        if(hBot){
+           hunter = new HunterStrategy(maze);
+           hunterBot = true; 
         }else{
             hunter = new Hunter(maze);
-            monster = new MonsterStrategy(maze.MonsterPose(), maze);
-            monsterBot = true;
             hunterBot = false;
-        }
-        startGame();
-    }
-
-    /** Permet d'initialiser une partie
-     */
-    public void initializeGameIAcIA(){
-        initializeMaze();
-        monster = new MonsterStrategy(maze.MonsterPose(), maze);
-        hunter = new HunterStrategy(maze);
-
-        monsterBot = true;
-        hunterBot = true;
+        }        
         startGame();
     }
 
     public void startGame(){
+        nbTurn = 0;
         monster.attach(show);
         hunter.attach(show);
 
         if(isMonsterBot()){
             tourJeu(MONSTER);
+        }else if(isHunterBot()){
+            show.makeGraphicMazes(MONSTER);
         }else{
             show.nextTurn(MONSTER); 
         }
-       
     }
 
 
     public void tourJeu(String player){
-        if(player.equals(MONSTER)){
+        if(isHunterBot() && isMonsterBot()){
             show.makeGraphicMazes(player);
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {e.printStackTrace(); }
+            // try {
+            //     Thread.sleep(2000);
+            // } catch (InterruptedException e) {e.printStackTrace(); } 
+        }
+
+        if(player.equals(MONSTER)){
             ((MonsterStrategy) monster).play(ShootedCase);
         }else if(player.equals(HUNTER)){
-            show.makeGraphicMazes(player);
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {e.printStackTrace(); }
-            ((MonsterStrategy) monster).play(ShootedCase);
+            ((HunterStrategy) hunter).play(nbTurn);
         }
     }
 
@@ -126,7 +109,7 @@ public class Main{
     public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setInfo(CellInfo.EMPTY);
         maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(nbTurn);
-        maze.getCell(Launch.game.getMonster().getCoord().getCol(), Launch.game.getMonster().getCoord().getRow()).setInfo(CellInfo.MONSTER);
+        maze.getCell(monster.getCoord().getCol(), monster.getCoord().getRow()).setInfo(CellInfo.MONSTER);
     }
     
     /** Permet de savoir si un joueur à gagner
@@ -204,6 +187,4 @@ public class Main{
     public void setBoostProportion(double boostProportion) {
         this.boostProportion = boostProportion;
     }
-
-    
 }

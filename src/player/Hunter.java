@@ -26,16 +26,6 @@ public class Hunter extends Player {
         return hunterMazes;
     }
 
-    public void win(Coordinate coord){
-        if (m.getCell(coord).getCoordinate().equals(m.MonsterPose())){
-            win = true;
-            notifyObservers(Main.HUNTER);
-        }else if(m.MonsterPose().equals(m.getExit())){
-            win = true;
-            notifyObservers(Main.MONSTER);
-        }
-    }
-
     /**
      * Permet au chasseur d'effectuer un tir sur une cellule/case du labyrinthe.
      * @param coord Coordonnées d'un tir du chasseur.
@@ -47,7 +37,6 @@ public class Hunter extends Player {
             hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
             hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
             shootBoost(coord);
-            win(coord);
             shootList.add(coord);
             
             if(!win){

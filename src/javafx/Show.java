@@ -89,23 +89,23 @@ public class Show implements Observer{
         VBox v;
         game.getMaze().MonsterPose();
         if(player.equals(Main.MONSTER)){
-            v = makeGraphicMazesPlayer(game.getMaze());
+            v = makeGraphicMazesPlayer(game.getMaze(), !game.isMonsterBot());
         }else{
-            v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes());
+            v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes(), !game.isHunterBot());
         }
-        game.getShow().showStage(new Scene(v), "jeu");
+        showStage(new Scene(v), "jeu");
     }
 
     /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
      * @return Une VBox avec une grille de case correspondant à la vue du joueur
      */
-    public VBox makeGraphicMazesPlayer(Mazes maze){
+    public VBox makeGraphicMazesPlayer(Mazes maze, boolean cliquable){
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(game.getMaze().getCell(j,i), this).showCase());
+                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase(cliquable));
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -116,17 +116,20 @@ public class Show implements Observer{
     
     /** Permet d'afficher une scene pour le gagna tsi il y en as un.
      */
-    public void showWin(){
+    public boolean showWin(){
         String win = game.win();
         if(win.equals(Main.MONSTER)){
             try {
-                Charge("fxml/VictoireMonster.fxml", "Monster Win");
+                Charge("fxml/VictoireMonstre.fxml", "Monster Win");
             } catch (IOException e){ e.printStackTrace();}
+            return true;
         }else if(win.equals(Main.HUNTER)){
             try {
                 Charge("fxml/VictoireChasseur.fxml", "Hunter Win");
             } catch (IOException e){  e.printStackTrace();}
+            return true;
         }
+        return false;
     }
 
     /** A voir
@@ -147,24 +150,31 @@ public class Show implements Observer{
     @Override
     public void update(Subject subj, Object data) {
         Coordinate c = (Coordinate) data;
-        if(subj.equals(Launch.game.getMonster())){
+        
+        if(subj.equals(game.getMonster())){
             game.modifyLabyrinthe(c);
             game.incrementNbTurn();
             game.setTurn(Main.HUNTER);
-            if(game.isMonsterBot()){
+            if(game.isHunterBot()){
                 game.tourJeu(game.getTurn());
+            }else if(game.isMonsterBot()){
+                makeGraphicMazes(game.getTurn());
             }else{
                 nextTurn(game.getTurn());
             }
         }else{
             game.setShootedCase(c);
             game.setTurn(Main.MONSTER);
-            showWin();
-            if(game.isMonsterBot()){
-                game.tourJeu(game.getTurn());
-            }else{
-                nextTurn(game.getTurn());
+            if(!showWin()){
+               if(game.isMonsterBot()){
+                    game.tourJeu(game.getTurn());
+                }else if(game.isHunterBot()){
+                    makeGraphicMazes(game.getTurn());
+                }else{
+                    nextTurn(game.getTurn());
+                } 
             }
+            
             
         }
     }

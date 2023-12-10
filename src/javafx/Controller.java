@@ -13,7 +13,6 @@ public class Controller {
     public Controller(Show show, Main game) {
         this.show = show;
         this.game = game;
-        System.out.println(this);
     }
 
     public Controller() {
@@ -81,16 +80,31 @@ public class Controller {
     ////////////////// ChoixJoueur /////////////////////////////
 
     public void playJcJ(){
-        game.initializeGame();
+        game.initializeGame(false, false);
     }
 
     public void playJcIA() throws IOException{
-        // show.Charge("fxml/ChoixPersonnage.fxml", "Chois Personnage");
-        game.initializeGameJcIA(Main.MONSTER);
+        show.Charge("fxml/ChoixCamp.fxml", "Choix Personnage");
     }
 
     public void playIAcIA(){
-        game.initializeGameIAcIA();
+        game.initializeGame(true, true);
+    }
+
+    /////////////// ChoixCamp ////////////////////////
+
+    public void playMonstercIA(){
+        game.initializeGame(false, true);
+    }
+
+    public void playHuntercIA(){
+        game.initializeGame(true, false);
+    }
+
+    /////////////// Victoire ////////////////////////
+
+    public void restart(){
+        game.initializeGame(game.isMonsterBot(), game.isHunterBot());
     }
 
 }
