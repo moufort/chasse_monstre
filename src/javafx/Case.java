@@ -6,7 +6,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import main.java.fr.univlille.iutinfo.utils.Subject;
 import map.Cell;
 import map.Coordinate;
 import player.HunterStrategy;

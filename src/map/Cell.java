@@ -1,7 +1,5 @@
 package map;
 
-import javafx.event.Event;
-
 public class Cell {
 
     private CellInfo info;

@@ -16,8 +16,8 @@ public class MonsterTest {
 
     @BeforeEach
     public void init() {
-        mon = new Monster(new Coordinate(1, 1));
-        mon.initialize(new boolean[][]{{true,true,false},{true,false,false},{false,false,false}});
+        mon = new Monster(new Coordinate(1, 1), new boolean[][]{{true,true,false},{true,false,false},{false,false,false}});
+        // mon.initialize(new boolean[][]{{true,true,false},{true,false,false},{false,false,false}});
     }
 
     //Teste ce que la fonction isValidMove renvoie lorsque le maze contient un mur sur la case sélectionnée ou non

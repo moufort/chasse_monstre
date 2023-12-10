@@ -39,10 +39,16 @@ public class Controller {
     ////////////////// Parametre /////////////////////////////
 
     @FXML
-    private TextField longeurCase;
+    private TextField widhtMaze;
 
     @FXML
-    private TextField hauteurCase;
+    private TextField heightMaze;
+
+    @FXML
+    private TextField wallProportion;
+
+    @FXML
+    private TextField boostProportion;
 
     @FXML
     private ColorPicker wallColor;
@@ -60,6 +66,10 @@ public class Controller {
     private ColorPicker exitColor;
 
     public void sauvegarderParam(){
+        game.setWidhtMaze(Integer.parseInt(widhtMaze.toString()));
+        game.setHeightMaze(Integer.parseInt(heightMaze.toString()));
+        game.setWallProportion(Double.parseDouble(wallProportion.toString()));
+        game.setBoostProportion(Double.parseDouble(boostProportion.toString()));
         CaseInfo.WALL.setColor(wallColor.getValue());
         CaseInfo.EMPTY.setColor(emptyColor.getValue());
         CaseInfo.MONSTER.setColor(monsterColor.getValue());
@@ -72,6 +82,15 @@ public class Controller {
 
     public void playJcJ(){
         game.initializeGame();
+    }
+
+    public void playJcIA() throws IOException{
+        // show.Charge("fxml/ChoixPersonnage.fxml", "Chois Personnage");
+        game.initializeGameJcIA(Main.MONSTER);
+    }
+
+    public void playIAcIA(){
+        game.initializeGameIAcIA();
     }
 
 }

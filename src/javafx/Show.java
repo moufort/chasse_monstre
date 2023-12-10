@@ -11,11 +11,16 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.java.fr.univlille.iutinfo.utils.Observer;
-import main.java.fr.univlille.iutinfo.utils.Subject;
+import main.java.fr.univlille.iutinfo.utils.*;
+import map.Boost;
 import map.Coordinate;
 import map.Mazes;
 
+/*
+ * 
+ * CLASSE VUE
+ * 
+ */
 public class Show implements Observer{
 
     private static Stage stage;
@@ -37,43 +42,11 @@ public class Show implements Observer{
         stage.setScene(scene);
         stage.show();
     }
-
-    /** Permet le changement de joueur aprés que l'un est joué son tour
-     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
-     */
-    public void nextTurn(String player){
-        VBox v = new VBox(3);
-        v.setPadding(new Insets (3 , 3 , 3 , 3));
-        v.setAlignment(Pos.CENTER);
-        Label label = new Label("C'est au tour du " + player + "\n Cliquez sur la fenêtre quand vous êtes prêt");
-        v.getChildren().addAll(label);
-        showStage(new Scene(v),"changement de joueur");
-
-        v.setOnMouseClicked(e -> {
-            if(player.equals(Main.MONSTER)){
-                Launch.game.showMaze(Main.MONSTER);
-            }else{
-                Launch.game.showMaze(Main.HUNTER);
-            }
-            
-        });
-    }
-
-    // public void showWin(String winner){
-    //     VBox v = new VBox(3);
-    //     v.setPadding(new Insets (3 , 3 , 3 , 3));
-    //     v.setAlignment(Pos.CENTER);
-    //     Label label = new Label("Le gagnant est le " + winner);
-    //     v.getChildren().addAll(label);
-    //     showStage(new Scene(v),"changement de joueur");
-
-    //     v.setOnMouseClicked(e -> {
-    //         showMenu();
-    //     });
-    // }
-
     
-
+    /** Permet d'afficher une scene fxml
+     * @param fichier Un string correspondant au chemin du fichier
+     * @param title le titre de la scène à afficher
+     */
     public void Charge(String fichier, String title) throws IOException {
         URL fxmlFileUrl = getClass().getResource(fichier);
         if (fxmlFileUrl == null) {
@@ -89,6 +62,26 @@ public class Show implements Observer{
         stage.show();
     }
 
+    /** Permet le changement de joueur aprés que l'un est joué son tour
+     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
+     */
+    public void nextTurn(String player){
+        VBox v = new VBox(3);
+        v.setPadding(new Insets (3 , 3 , 3 , 3));
+        v.setAlignment(Pos.CENTER);
+        Label label = new Label("C'est au tour du " + player + "\n Cliquez sur la fenêtre quand vous êtes prêt");
+        v.getChildren().addAll(label);
+        showStage(new Scene(v),"changement de joueur");
+
+        v.setOnMouseClicked(e -> {
+            if(player.equals(Main.MONSTER)){
+                makeGraphicMazes(Main.MONSTER);
+            }else{
+                makeGraphicMazes(Main.HUNTER);
+            }
+        });
+    }
+
     /** Permet de choisir quel vue afficher, monstre ou hunter
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
@@ -98,7 +91,7 @@ public class Show implements Observer{
         if(player.equals(Main.MONSTER)){
             v = makeGraphicMazesPlayer(game.getMaze());
         }else{
-            v = makeGraphicMazesPlayer(Launch.game.getHunter().getHunterMazes());
+            v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes());
         }
         game.getShow().showStage(new Scene(v), "jeu");
     }
@@ -120,50 +113,63 @@ public class Show implements Observer{
         }
         return v;
     }
-
-    public Main getGame() {
-        return game;
+    
+    /** Permet d'afficher une scene pour le gagna tsi il y en as un.
+     */
+    public void showWin(){
+        String win = game.win();
+        if(win.equals(Main.MONSTER)){
+            try {
+                Charge("fxml/VictoireMonster.fxml", "Monster Win");
+            } catch (IOException e){ e.printStackTrace();}
+        }else if(win.equals(Main.HUNTER)){
+            try {
+                Charge("fxml/VictoireChasseur.fxml", "Hunter Win");
+            } catch (IOException e){  e.printStackTrace();}
+        }
     }
 
+    /** A voir
+     */
+    public void boostWall(Coordinate coord){
+        if(game.getMaze().getCell(coord).getBoost() == Boost.KILLWALL){
+            //enleve un mur du labyrinthe de maniere aleatoire
+            Coordinate c = game.getMaze().getRandomWall();
+            game.getMaze().removeOneWall(c);
+            System.out.println("mur enlevé en " + c.toString());
+        }
+    }
+    
     @Override
     public void update(Subject subj) {
     }
 
     @Override
     public void update(Subject subj, Object data) {
-        if(data.toString().equals(Main.MONSTER) || (data.toString().equals(Main.HUNTER))){
-            // showWin((String) data);
-        }else{
-            Coordinate c = (Coordinate) data;
-            if(subj.equals(Launch.game.getMonster())){
-                game.modifyLabyrinthe(c);
-                game.incrementNbTurn();
-                game.setTurn(Main.HUNTER);
-                game.getShow().nextTurn(game.getTurn());
+        Coordinate c = (Coordinate) data;
+        if(subj.equals(Launch.game.getMonster())){
+            game.modifyLabyrinthe(c);
+            game.incrementNbTurn();
+            game.setTurn(Main.HUNTER);
+            if(game.isMonsterBot()){
+                game.tourJeu(game.getTurn());
             }else{
-                game.setShootedCase(c);
-                game.setTurn(Main.MONSTER);
-                game.getShow().nextTurn(game.getTurn());
+                nextTurn(game.getTurn());
             }
+        }else{
+            game.setShootedCase(c);
+            game.setTurn(Main.MONSTER);
+            showWin();
+            if(game.isMonsterBot()){
+                game.tourJeu(game.getTurn());
+            }else{
+                nextTurn(game.getTurn());
+            }
+            
         }
     }
-
-
-    // @Override
-    // public void update(Subject subj, Object data) {
-    //     if(!data.toString().equals(Main.MONSTER) && !(data.toString().equals(Main.HUNTER))){
-    //         Coordinate c = (Coordinate) data;
-    //         if(subj.equals(Launch.game.getMonster())){
-    //             modifyLabyrinthe(c);
-    //             nbTurn ++;
-    //             turn = Main.HUNTER;
-    //             game.getShow().nextTurn(turn);
-    //         }else{
-    //             setShootedCase(c);
-    //             turn = Main.MONSTER;
-    //             game.getShow().nextTurn(turn);
-    //         }
-    //     }
-        
-    // }
+    
+    public Main getGame() {
+        return game;
+    }
 }
