@@ -65,6 +65,7 @@ public class Hunter extends Player {
                     }        
                 }
             }
+            m.getCell(coord).setBoost(null);
         }       
     }
 
