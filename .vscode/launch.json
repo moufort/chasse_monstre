@@ -3,6 +3,14 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Launch",
+            "request": "launch",
+            "mainClass": "javafx.Launch",
+            "projectName": "H4_SAE3A_dc85ef99",
+            "vmArgs": "--module-path lib/javafx --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
             "name": "Mazes",
             "request": "launch",
             "mainClass": "map.Mazes",
