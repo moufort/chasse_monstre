@@ -14,18 +14,11 @@ public class HunterStrategy extends Hunter{
     }
     
     public Coordinate play(int turn) {
+        Coordinate bestValueCoord = getHighestValue();
         int range = 0;
-        int cellValue;
-        Coordinate bestValueCoord = new Coordinate(0, 0);
-        for (Coordinate coord : getShootList()) {
-            cellValue = getHunterMazes().getMaze()[coord.getRow()][coord.getCol()].getMonsterTurn();
-            System.out.println(cellValue);
-            if (cellValue - turn > range) {
-                range =  cellValue - turn;
-                bestValueCoord = coord;
-                System.out.println(range);
-            }
-        }
+        if (getMonsterTurn(bestValueCoord) != 0) range = turn - getMonsterTurn(bestValueCoord);
+        
+        
         ArrayList<Coordinate> coordList = new ArrayList<>();
         Coordinate currCoord;
 
@@ -41,12 +34,17 @@ public class HunterStrategy extends Hunter{
                     coordList.add(currCoord);
             }
         }
+        
+        return randomShoot(coordList);
+    }
+
+    private Coordinate randomShoot(ArrayList<Coordinate> coordList ) {
         Random rand = new Random();
         Coordinate coord = null;
 
         switch (coordList.size()) {
             case 0:
-                coord = new Coordinate(rand.nextInt(getHunterMazes().getHeight()-2)+1, rand.nextInt(getHunterMazes().getWidth()-2)+1);
+                coord = new Coordinate(rand.nextInt(getHunterMazes().getHeight()), rand.nextInt(getHunterMazes().getWidth()));
                 break;
             case 1:
                 coord = coordList.get(0);
@@ -55,8 +53,23 @@ public class HunterStrategy extends Hunter{
                 coord = coordList.get(rand.nextInt(coordList.size()));    
                 break;
         }
-        System.out.println(coord.getCol() + " : " + coord.getRow());
         shoot(coord);
         return coord;
+    }
+
+    private Coordinate getHighestValue() {
+        Coordinate res = new Coordinate(0, 0);
+        int value = 0;
+        for (Coordinate coord : getShootList()) {
+            if (value < getMonsterTurn(coord)) {
+                value = getMonsterTurn(coord);
+                res = coord;
+            }
+        }
+        return res;
+    }
+
+    private int getMonsterTurn(Coordinate coord) {
+        return getHunterMazes().getMaze()[coord.getRow()][coord.getCol()].getMonsterTurn();
     }
 }
