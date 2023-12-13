@@ -67,10 +67,10 @@ public class Controller {
     private ColorPicker exitColor;
 
     public void sauvegarderParam(){
-        game.setWidhtMaze(Integer.parseInt(widhtMaze.toString()));
-        game.setHeightMaze(Integer.parseInt(heightMaze.toString()));
-        game.setWallProportion(Double.parseDouble(wallProportion.toString()));
-        game.setBoostProportion(Double.parseDouble(boostProportion.toString()));
+        game.setWidhtMaze(Integer.parseInt(widhtMaze.getText()));
+        game.setHeightMaze(Integer.parseInt(heightMaze.getText()));
+        game.setWallProportion(Double.parseDouble(wallProportion.getText()));
+        game.setBoostProportion(Double.parseDouble(boostProportion.getText()));
         CaseInfo.WALL.setColor(wallColor.getValue());
         CaseInfo.EMPTY.setColor(emptyColor.getValue());
         CaseInfo.MONSTER.setColor(monsterColor.getValue());

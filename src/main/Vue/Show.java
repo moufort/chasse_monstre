@@ -141,6 +141,7 @@ public class Show implements Observer{
             Coordinate c = game.getMaze().getRandomWall();
             game.getMaze().removeOneWall(c);
             System.out.println("mur enlevé en " + c.toString());
+            game.getMaze().getCell(coord).setBoost(null);
         }
     }
     
