@@ -66,30 +66,25 @@ public class Show implements Observer{
     /** Permet le changement de joueur aprés que l'un est joué son tour
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public void nextTurn(String player){
+    public void nextTurn(){
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
-        Label label = new Label("C'est au tour du " + player + "\n Cliquez sur la fenêtre quand vous êtes prêt");
+        Label label = new Label("C'est au tour du " + game.getTurn() + "\n Cliquez sur la fenêtre quand vous êtes prêt");
         v.getChildren().addAll(label);
         showStage(new Scene(v),"changement de joueur");
 
         v.setOnMouseClicked(e -> {
-            if(player.equals(Main.MONSTER)){
-                makeGraphicMazes(Main.MONSTER);
-            }else{
-                makeGraphicMazes(Main.HUNTER);
-            }
+            makeGraphicMazes();
         });
     }
 
     /** Permet de choisir quel vue afficher, monstre ou hunter
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public void makeGraphicMazes(String player){
+    public void makeGraphicMazes(){
         VBox v;
-        game.getMaze().MonsterPose();
-        if(player.equals(Main.MONSTER)){
+        if(game.getTurn().equals(Main.MONSTER)){
             v = makeGraphicMazesPlayer(game.getMaze(), !game.isMonsterBot());
         }else{
             v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes(), !game.isHunterBot());
@@ -147,7 +142,7 @@ public class Show implements Observer{
     
     @Override
     public void update(Subject subj) {
-        makeGraphicMazes(game.getTurn());
+        makeGraphicMazes();
     }
 
     @Override
@@ -159,26 +154,24 @@ public class Show implements Observer{
             game.incrementNbTurn();
             game.setTurn(Main.HUNTER);
             if(game.isHunterBot()){
-                game.tourJeu(game.getTurn());
+                game.tourJeu();
             }else if(game.isMonsterBot()){
-                makeGraphicMazes(game.getTurn());
+                makeGraphicMazes();
             }else{
-                nextTurn(game.getTurn());
+                nextTurn();
             }
         }else{
             game.setShootedCase(c);
             game.setTurn(Main.MONSTER);
             if(!showWin()){
                if(game.isMonsterBot()){
-                    game.tourJeu(game.getTurn());
+                    game.tourJeu();
                 }else if(game.isHunterBot()){
-                    makeGraphicMazes(game.getTurn());
+                    makeGraphicMazes();
                 }else{
-                    nextTurn(game.getTurn());
+                    nextTurn();
                 } 
             }
-            
-            
         }
     }
     

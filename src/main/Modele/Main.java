@@ -12,7 +12,7 @@ import main.player.*;
  * CLASSE MODELE
  * 
  */
-public class Main extends Subject{
+public class Main{
 
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
@@ -42,7 +42,6 @@ public class Main extends Subject{
      */
     public void start() throws Exception {
         show = new Show(this);
-        this.attach(show);
         
         controller = new Controller(show, this);
         controller.afficherMenu();
@@ -57,20 +56,19 @@ public class Main extends Subject{
     public void initializeGame(boolean mBot, boolean hBot){
         initializeMaze();
 
+        monsterBot = mBot;
+        hunterBot = hBot;
+
         if(mBot){
            monster = new MonsterStrategy(maze.MonsterPose(), maze);
-           monsterBot = true; 
         }else{
             monster = new Monster(maze.MonsterPose(), maze);
-            monsterBot = false;
         }
 
         if(hBot){
            hunter = new HunterStrategy(maze);
-           hunterBot = true; 
         }else{
             hunter = new Hunter(maze);
-            hunterBot = false;
         }        
         startGame();
     }
@@ -83,30 +81,30 @@ public class Main extends Subject{
         hunter.attach(show);
 
         if(isMonsterBot()){
-            tourJeu(MONSTER);
+            tourJeu();
         }else if(isHunterBot()){
-            show.makeGraphicMazes(MONSTER);
+            show.makeGraphicMazes();
         }else{
-            show.nextTurn(MONSTER); 
+            show.nextTurn(); 
         }
     }
 
     /** Cette fonction joue un tour de jeu
      * @param player Le joueur qui doit jouer
      */
-    public void tourJeu(String player){
+    public void tourJeu(){
         if(isHunterBot() && isMonsterBot()){
+            show.makeGraphicMazes();
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException e) {e.printStackTrace(); } 
         }
 
-        if(player.equals(MONSTER)){
+        if(turn.equals(MONSTER)){
             ((MonsterStrategy) monster).play(ShootedCase);
-        }else if(player.equals(HUNTER)){
+        }else if(turn.equals(HUNTER)){
             ((HunterStrategy) hunter).play(nbTurn);
         }
-        notifyObservers();
     }
 
     
