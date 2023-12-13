@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import map.Coordinate;
-import player.Monster;
+import main.map.Coordinate;
+import main.player.Monster;
 
 public class MonsterTest {
     Monster mon;

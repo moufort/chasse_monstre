@@ -1,11 +1,11 @@
-package player;
+package main.player;
 
 
 import java.util.ArrayList;
 import java.util.Random;
-import map.CellInfo;
-import map.Coordinate;
-import map.Mazes;
+import main.map.CellInfo;
+import main.map.Coordinate;
+import main.map.Mazes;
 
 public class HunterStrategy extends Hunter{
 

@@ -1,9 +1,9 @@
 package test;
 
-import map.CellInfo;
-import map.Coordinate;
-import map.Mazes;
-import player.Hunter;
+import main.map.CellInfo;
+import main.map.Coordinate;
+import main.map.Mazes;
+import main.player.Hunter;
 
 import static org.junit.Assert.assertTrue;
 

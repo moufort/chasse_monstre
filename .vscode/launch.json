@@ -3,6 +3,14 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Launch",
+            "request": "launch",
+            "mainClass": "main.Launch",
+            "projectName": "H4_SAE3A_367b6c9f",
+            "vmArgs": "--module-path lib/javafx-sdk-17.0.9/lib --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
             "name": "Mazes",
             "request": "launch",
             "mainClass": "map.Mazes",
@@ -16,22 +24,6 @@
             "mainClass": "javafx.Launch",
             "projectName": "H4_SAE3A_d5b5e7a8",
             "vmArgs": "--module-path lib/javafx --add-modules=javafx.controls,javafx.fxml"
-        },
-        {
-            "type": "java",
-            "name": "Launch",
-            "request": "launch",
-            "mainClass": "javafx.Launch",
-            "projectName": "H4_SAE3A_78a243b6",
-            "vmArgs": "--module-path lib/javafx-sdk-17.0.9/lib --add-modules=javafx.controls,javafx.fxml"
-        },
-        {
-            "type": "java",
-            "name": "Launch",
-            "request": "launch",
-            "mainClass": "javafx.Launch",
-            "projectName": "H4_SAE3A_367b6c9f",
-            "vmArgs": "--module-path lib/javafx-sdk-17.0.9/lib --add-modules=javafx.controls,javafx.fxml"
         }
     ]
 }

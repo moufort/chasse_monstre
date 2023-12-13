@@ -1,4 +1,4 @@
-package map;
+package main.map;
 
 public enum Boost {
     KILLWALL, FLASH, MULTISHOOT; 

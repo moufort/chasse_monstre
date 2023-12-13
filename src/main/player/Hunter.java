@@ -1,13 +1,12 @@
-package player;
+package main.player;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import javafx.Main;
-import map.Boost;
-import map.CellInfo;
-import map.Coordinate;
-import map.Mazes;
+import main.map.Boost;
+import main.map.CellInfo;
+import main.map.Coordinate;
+import main.map.Mazes;
 
 public class Hunter extends Player {
 

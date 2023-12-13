@@ -1,4 +1,4 @@
-package map;
+package main.map;
 
 public enum Voisin {
     DROITE(0, 1),

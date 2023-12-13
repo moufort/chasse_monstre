@@ -1,4 +1,4 @@
-package javafx;
+package main.Vue;
 
 import java.io.IOException;
 import java.net.URL;
@@ -11,10 +11,11 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import main.Modele.Main;
 import main.java.fr.univlille.iutinfo.utils.*;
-import map.Boost;
-import map.Coordinate;
-import map.Mazes;
+import main.map.Boost;
+import main.map.Coordinate;
+import main.map.Mazes;
 
 /*
  * 
@@ -114,18 +115,18 @@ public class Show implements Observer{
         return v;
     }
     
-    /** Permet d'afficher une scene pour le gagna tsi il y en as un.
+    /** Permet d'afficher une scene pour le gagnant si il y en as un.
      */
     public boolean showWin(){
         String win = game.win();
         if(win.equals(Main.MONSTER)){
             try {
-                Charge("fxml/VictoireMonstre.fxml", "Monster Win");
+                Charge("../../ressource/fxml/VictoireMonstre.fxml", "Monster Win");
             } catch (IOException e){ e.printStackTrace();}
             return true;
         }else if(win.equals(Main.HUNTER)){
             try {
-                Charge("fxml/VictoireChasseur.fxml", "Hunter Win");
+                Charge("../../ressource/fxml/VictoireChasseur.fxml", "Hunter Win");
             } catch (IOException e){  e.printStackTrace();}
             return true;
         }
@@ -145,6 +146,7 @@ public class Show implements Observer{
     
     @Override
     public void update(Subject subj) {
+        makeGraphicMazes(game.getTurn());
     }
 
     @Override

@@ -2,9 +2,9 @@ package test;
 
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
-import map.Cell;
-import map.CellInfo;
-import map.Coordinate;
+import main.map.Cell;
+import main.map.CellInfo;
+import main.map.Coordinate;
 
 public class CellTest {
     // test la methode getState

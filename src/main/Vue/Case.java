@@ -1,4 +1,4 @@
-package javafx;
+package main.Vue;
 
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -6,10 +6,12 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import map.Cell;
-import map.Coordinate;
-import player.HunterStrategy;
-import player.MonsterStrategy;
+import main.Modele.CaseInfo;
+import main.Modele.Main;
+import main.map.Cell;
+import main.map.Coordinate;
+import main.player.HunterStrategy;
+import main.player.MonsterStrategy;
 
 /*
  * 
@@ -70,6 +72,10 @@ public class Case{
         return square;
     }
 
+    /**ajoute un rectangle rouge transparant au node afin d'afficher une case rouge désignant dernière case viser par le chasseur
+     * @param node Le node de la case a colorié
+     * @return Un Node du StackPane
+     */
     public static Node showShootedCase(Node node){
         Rectangle square = createSquare();
         square.setFill(Color.RED);

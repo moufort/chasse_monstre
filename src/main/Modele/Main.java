@@ -1,16 +1,18 @@
-package javafx;
+package main.Modele;
 
-import map.CellInfo;
-import map.Coordinate;
-import map.Mazes;
-import player.*;
+import main.Vue.Show;
+import main.java.fr.univlille.iutinfo.utils.Subject;
+import main.map.CellInfo;
+import main.map.Coordinate;
+import main.map.Mazes;
+import main.player.*;
 
 /*
  * 
  * CLASSE MODELE
  * 
  */
-public class Main{
+public class Main extends Subject{
 
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
@@ -40,6 +42,7 @@ public class Main{
      */
     public void start() throws Exception {
         show = new Show(this);
+        this.attach(show);
         
         controller = new Controller(show, this);
         controller.afficherMenu();
@@ -72,6 +75,8 @@ public class Main{
         startGame();
     }
 
+    /** Cette fonction initialise le Jeu
+     */
     public void startGame(){
         nbTurn = 0;
         monster.attach(show);
@@ -86,13 +91,14 @@ public class Main{
         }
     }
 
-
+    /** Cette fonction joue un tour de jeu
+     * @param player Le joueur qui doit jouer
+     */
     public void tourJeu(String player){
         if(isHunterBot() && isMonsterBot()){
-            show.makeGraphicMazes(player);
-            // try {
-            //     Thread.sleep(2000);
-            // } catch (InterruptedException e) {e.printStackTrace(); } 
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {e.printStackTrace(); } 
         }
 
         if(player.equals(MONSTER)){
@@ -100,6 +106,7 @@ public class Main{
         }else if(player.equals(HUNTER)){
             ((HunterStrategy) hunter).play(nbTurn);
         }
+        notifyObservers();
     }
 
     

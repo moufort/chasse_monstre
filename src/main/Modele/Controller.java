@@ -1,9 +1,11 @@
-package javafx;
+package main.Modele;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.TextField;
+import main.Launch;
+import main.Vue.Show;
 
 public class Controller {
 
@@ -16,22 +18,22 @@ public class Controller {
     }
 
     public Controller() {
-        this.game = Launch.game;
+        this.game = Launch.getGame();
         this.show = game.getShow();
     }
 
     ////////////////// Afficher ecran /////////////////////////////
 
     public void afficherJouer() throws IOException{
-        show.Charge("fxml/ChoixJoueur.fxml", "Jouer");
+        show.Charge("../../ressource/fxml/ChoixJoueur.fxml", "Jouer");
     }
 
     public void afficherParametre() throws IOException{
-        show.Charge("fxml/Parametre.fxml", "Paramétre");
+        show.Charge("../../ressource/fxml/Parametre.fxml", "Paramétre");
     }
 
     public void afficherMenu() throws IOException{
-        show.Charge("fxml/Menu.fxml", "Jouer");
+        show.Charge("../../ressource/fxml/Menu.fxml", "Menu");
     }
 
 
@@ -84,7 +86,7 @@ public class Controller {
     }
 
     public void playJcIA() throws IOException{
-        show.Charge("fxml/ChoixCamp.fxml", "Choix Personnage");
+        show.Charge("../../ressource/fxml/ChoixCamp.fxml", "Choix Personnage");
     }
 
     public void playIAcIA(){

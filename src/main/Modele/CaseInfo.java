@@ -1,7 +1,7 @@
-package javafx;
+package main.Modele;
 
 import javafx.scene.paint.Color;
-import map.CellInfo;
+import main.map.CellInfo;
 
 public enum CaseInfo {
     WALL(CellInfo.WALL, Color.GREY, null),

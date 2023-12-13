@@ -1,11 +1,11 @@
-package player;
+package main.player;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import main.Strategy;
 import main.java.fr.univlille.iutinfo.utils.Subject;
-import map.Coordinate;
+import main.map.Coordinate;
 
 public abstract class Player extends Subject{
     protected List<Strategy> attached;
