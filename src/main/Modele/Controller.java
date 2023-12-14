@@ -42,8 +42,8 @@ public class Controller {
     @FXML
     private TextField widhtMaze;
 
-    @FXML
-    private TextField heightMaze;
+    // @FXML
+    // private TextField heightMaze;
 
     @FXML
     private TextField wallProportion;
@@ -68,7 +68,7 @@ public class Controller {
 
     public void sauvegarderParam(){
         game.setWidhtMaze(Integer.parseInt(widhtMaze.getText()));
-        game.setHeightMaze(Integer.parseInt(heightMaze.getText()));
+        game.setHeightMaze(Integer.parseInt(widhtMaze.getText()));
         game.setWallProportion(Double.parseDouble(wallProportion.getText()));
         game.setBoostProportion(Double.parseDouble(boostProportion.getText()));
         CaseInfo.WALL.setColor(wallColor.getValue());
