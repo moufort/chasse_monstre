@@ -4,8 +4,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
-import main.map.CellInfo;
+
 import main.map.*;
+
 
 public class MazesTest {    
     // test si il y a une entrée 
