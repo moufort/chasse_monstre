@@ -1,4 +1,4 @@
-package main.Modele;
+package main.Vue;
 
 import javafx.scene.paint.Color;
 import main.map.CellInfo;
@@ -6,7 +6,7 @@ import main.map.CellInfo;
 public enum CaseInfo {
     WALL(CellInfo.WALL, Color.GREY, null),
     MONSTER(CellInfo.MONSTER, Color.LIGHTBLUE, "M"),
-    HUNTER(CellInfo.HUNTER, Color.LIGHTBLUE, "H"),
+    HUNTER(CellInfo.HUNTER, Color.RED, "H"),
     EMPTY(CellInfo.EMPTY, Color.LIGHTBLUE, null),
     EXIT(CellInfo.EXIT, Color.LIGHTBLUE, "E");
 

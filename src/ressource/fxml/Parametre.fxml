@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
-<?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ColorPicker?>
@@ -17,7 +11,7 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.Modele.Controller">
+<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.Modele.Controller">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style.css">
          <children>
@@ -88,7 +82,7 @@
                         <Insets left="-10.0" />
                      </HBox.margin>
                      <value>
-                        <Color blue="0.501960813999176" green="0.501960813999176" red="0.501960813999176" />
+                        <Color red="0.501960813999176" green="0.501960813999176" blue="0.501960813999176" />
                      </value>
                   </ColorPicker>
                </children>
@@ -108,7 +102,7 @@
                         <Insets left="-33.0" />
                      </HBox.margin>
                      <value>
-                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
                      </value>
                   </ColorPicker>
                </children>
@@ -125,7 +119,7 @@
                         <Insets left="-41.0" />
                      </HBox.margin>
                      <value>
-                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
                      </value>
                   </ColorPicker>
                </children>
@@ -142,7 +136,7 @@
                         <Insets left="-70.0" right="20.0" />
                      </HBox.margin>
                      <value>
-                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
+                        <Color red="1.0" />
                      </value>
                   </ColorPicker>
                </children>
@@ -159,7 +153,7 @@
                         <Insets left="-20.0" right="20.0" />
                      </HBox.margin>
                      <value>
-                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
+                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
                      </value>
                   </ColorPicker>
                </children>

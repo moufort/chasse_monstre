@@ -6,7 +6,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import main.Modele.CaseInfo;
 import main.Modele.Main;
 import main.map.Cell;
 import main.map.Coordinate;
@@ -78,7 +77,7 @@ public class Case{
      */
     public static Node showShootedCase(Node node){
         Rectangle square = createSquare();
-        square.setFill(Color.RED);
+        square.setFill(CaseInfo.HUNTER.getColor());
         square.setOpacity(0.3);
 
         StackPane stack = new StackPane();
@@ -90,7 +89,7 @@ public class Case{
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
-    public Node showCase(boolean cliquable){
+    public Node showCase(){
         Node n = null;
 
         if(cell == null || cell.getState() == null){
@@ -99,11 +98,10 @@ public class Case{
             for(CaseInfo c : CaseInfo.values()){
                 if(c.getCellInfo().equals(cell.getState())){
                     if(c.equals(CaseInfo.EMPTY) && cell.getMonsterTurn() > 0){
-                        n = showStackPaneNode(Color.LIGHTBLUE, "" + cell.getMonsterTurn());
+                        n = showStackPaneNode(CaseInfo.EMPTY.getColor(), "" + cell.getMonsterTurn());
                     }else{
                        n = showStackPaneNode(c.getColor(), c.getTitle()); 
                     }
-                    
                 }
             } 
         }
@@ -112,11 +110,11 @@ public class Case{
             n = showShootedCase(n);
         }
 
-        if(cliquable){
+        // if(cliquable){
             n.setOnMouseClicked(e -> {
                 clickCaseAction(e);
             });
-        }
+        // }
         return n;
     }
 

@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.TextField;
 import main.Launch;
+import main.Vue.CaseInfo;
 import main.Vue.Show;
 
 public class Controller {

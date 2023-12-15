@@ -1,7 +1,6 @@
 package main.Modele;
 
 import main.Vue.Show;
-import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
@@ -26,7 +25,7 @@ public class Main{
     private Mazes maze;
     private Coordinate ShootedCase;
 
-    private int nbTurn = 1;
+    private int nbTurn;
     private String turn = MONSTER;
 
     private boolean monsterBot;
@@ -76,7 +75,8 @@ public class Main{
     /** Cette fonction initialise le Jeu
      */
     public void startGame(){
-        nbTurn = 0;
+        nbTurn = 1;
+        ShootedCase = null;
         monster.attach(show);
         hunter.attach(show);
 
@@ -95,15 +95,12 @@ public class Main{
     public void tourJeu(){
         if(isHunterBot() && isMonsterBot()){
             show.makeGraphicMazes();
-            try {
-                Thread.sleep(2000);
-            } catch (InterruptedException e) {e.printStackTrace(); } 
-        }
-
-        if(turn.equals(MONSTER)){
-            ((MonsterStrategy) monster).play(ShootedCase);
-        }else if(turn.equals(HUNTER)){
-            ((HunterStrategy) hunter).play(nbTurn);
+        }else{
+            if(turn.equals(MONSTER)){
+                ((MonsterStrategy) monster).play(ShootedCase);
+            }else if(turn.equals(HUNTER)){
+                ((HunterStrategy) hunter).play(nbTurn);
+            } 
         }
     }
 
@@ -112,9 +109,9 @@ public class Main{
      * @param lastMonsterCoordinate Les coordonées du monstre avant son déplacement
      */
     public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
-        maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setInfo(CellInfo.EMPTY);
-        maze.getCell(lastMonsterCoordinate.getCol(), lastMonsterCoordinate.getRow()).setMonsterTurn(nbTurn);
-        maze.getCell(monster.getCoord().getCol(), monster.getCoord().getRow()).setInfo(CellInfo.MONSTER);
+        maze.getCell(lastMonsterCoordinate).setInfo(CellInfo.EMPTY);
+        maze.getCell(lastMonsterCoordinate).setMonsterTurn(nbTurn);
+        maze.getCell(monster.getCoord()).setInfo(CellInfo.MONSTER);
     }
     
     /** Permet de savoir si un joueur à gagner

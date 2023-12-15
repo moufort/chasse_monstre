@@ -37,10 +37,9 @@ public class Show implements Observer{
      * @param title le titre de la scène à afficher
      */
     public void showStage(Scene scene, String title){
-        System.out.println(title);
-        // stage.setFullScreen(true);
         stage.setTitle(title);
         stage.setScene(scene);
+        // stage.setFullScreen(true);
         stage.show();
     }
     
@@ -70,7 +69,7 @@ public class Show implements Observer{
         VBox v = new VBox(3);
         v.setPadding(new Insets (3 , 3 , 3 , 3));
         v.setAlignment(Pos.CENTER);
-        Label label = new Label("C'est au tour du " + game.getTurn() + "\n Cliquez sur la fenêtre quand vous êtes prêt");
+        Label label = new Label("C'est au tour du " + game.getTurn() + ".\n Cliquez sur la fenêtre quand vous êtes prêt");
         v.getChildren().addAll(label);
         showStage(new Scene(v),"changement de joueur");
 
@@ -85,9 +84,9 @@ public class Show implements Observer{
     public void makeGraphicMazes(){
         VBox v;
         if(game.getTurn().equals(Main.MONSTER)){
-            v = makeGraphicMazesPlayer(game.getMaze(), !game.isMonsterBot());
+            v = makeGraphicMazesPlayer(game.getMaze());
         }else{
-            v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes(), !game.isHunterBot());
+            v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes());
         }
         showStage(new Scene(v), "jeu");
     }
@@ -95,13 +94,13 @@ public class Show implements Observer{
     /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
      * @return Une VBox avec une grille de case correspondant à la vue du joueur
      */
-    public VBox makeGraphicMazesPlayer(Mazes maze, boolean cliquable){
+    public VBox makeGraphicMazesPlayer(Mazes maze){
         VBox v = new VBox();
         HBox h;
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase(cliquable));
+                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -135,7 +134,7 @@ public class Show implements Observer{
             //enleve un mur du labyrinthe de maniere aleatoire
             Coordinate c = game.getMaze().getRandomWall();
             game.getMaze().removeOneWall(c);
-            System.out.println("mur enlevé en " + c.toString());
+            // System.out.println("mur enlevé en " + c.toString());
             game.getMaze().getCell(coord).setBoost(null);
         }
     }
