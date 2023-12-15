@@ -88,7 +88,7 @@ public class Show implements Observer{
         }else{
             v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes());
         }
-        showStage(new Scene(v), "jeu");
+        showStage(new Scene(v), "jeu, Tour " + game.getNbTurn());
     }
 
     /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
@@ -150,7 +150,6 @@ public class Show implements Observer{
         
         if(subj.equals(game.getMonster())){
             game.modifyLabyrinthe(c);
-            game.incrementNbTurn();
             game.setTurn(Main.HUNTER);
             if(game.isHunterBot()){
                 game.tourJeu();
@@ -162,6 +161,7 @@ public class Show implements Observer{
         }else{
             game.setShootedCase(c);
             game.setTurn(Main.MONSTER);
+            game.incrementNbTurn();
             if(!showWin()){
                if(game.isMonsterBot()){
                     game.tourJeu();

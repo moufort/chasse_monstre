@@ -1,8 +1,5 @@
 package main.player;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import main.map.Boost;
 import main.map.Cell;
 import main.map.CellInfo;
@@ -63,8 +60,9 @@ public class Hunter extends Player {
             for(int i = coord.getRow() - 2; i <= coord.getRow() + 2; i++){
                 for(int j = coord.getCol() - 2; j <= coord.getCol() + 2; j++){
                     if(i >= 0 && i < m.getWidth() && j >= 0 && j < m.getHeight()){
-                        hunterMazes.getCell(new Coordinate(i, j)).setInfo(m.getCell(new Coordinate(i, j)).getState());
-                        hunterMazes.getCell(new Coordinate(i, j)).setMonsterTurn(m.getCell(new Coordinate(i, j)).getMonsterTurn());
+                        Coordinate c = new Coordinate(i, j);
+                        hunterMazes.getCell(c).setInfo(m.getCell(c).getState());
+                        hunterMazes.getCell(c).setMonsterTurn(m.getCell(c).getMonsterTurn());
                     }        
                 }
             }

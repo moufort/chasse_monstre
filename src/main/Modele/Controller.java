@@ -68,15 +68,35 @@ public class Controller {
     private ColorPicker exitColor;
 
     public void sauvegarderParam(){
-        game.setWidhtMaze(Integer.parseInt(widhtMaze.getText()));
-        game.setHeightMaze(Integer.parseInt(widhtMaze.getText()));
-        game.setWallProportion(Double.parseDouble(wallProportion.getText()));
-        game.setBoostProportion(Double.parseDouble(boostProportion.getText()));
+        // if(isInt(Integer.parseInt(widhtMaze.getText()))){
+            game.setWidhtMaze(Integer.parseInt(widhtMaze.getText()));
+            game.setHeightMaze(Integer.parseInt(widhtMaze.getText()));
+        // }
+
+        if(isPercentage(Integer.parseInt(wallProportion.getText()))){
+            game.setWallProportion(Double.parseDouble(wallProportion.getText())/100);
+        }
+
+        if(isPercentage(Integer.parseInt(boostProportion.getText()))){
+            game.setBoostProportion(Double.parseDouble(boostProportion.getText())/100);
+        }
         CaseInfo.WALL.setColor(wallColor.getValue());
         CaseInfo.EMPTY.setColor(emptyColor.getValue());
         CaseInfo.MONSTER.setColor(monsterColor.getValue());
         CaseInfo.HUNTER.setColor(hunterColor.getValue());
         CaseInfo.EXIT.setColor(exitColor.getValue());
+        try {
+            afficherMenu();
+        }catch (IOException e){e.printStackTrace();}
+    }
+
+    // public boolean isInt(int i){
+    //     if()
+
+    // }
+
+    public boolean isPercentage(int i){
+        return i <= 100 && i >= 0;
     }
 
 
