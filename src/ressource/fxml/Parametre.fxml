@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ColorPicker?>
@@ -11,7 +17,7 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.Modele.Controller">
+<AnchorPane stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.Modele.Controller">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style.css">
          <children>
@@ -32,7 +38,7 @@
                   </Label>
                   <TextField fx:id="widhtMaze" prefHeight="27.0" prefWidth="54.0" text="8">
                      <HBox.margin>
-                        <Insets left="20.0" />
+                        <Insets left="37.0" />
                      </HBox.margin>
                   </TextField>
                   <Label layoutX="30.0" layoutY="10.0" text="Pourcentage de taille des murs :" textFill="RED">
@@ -40,7 +46,7 @@
                         <Insets top="3.0" />
                      </padding>
                      <HBox.margin>
-                        <Insets left="25.0" />
+                        <Insets left="35.0" />
                      </HBox.margin>
                   </Label>
                   <TextField fx:id="wallProportion" layoutX="260.0" layoutY="10.0" prefHeight="26.0" prefWidth="54.0" text="0.5">
@@ -74,15 +80,15 @@
                <children>
                   <Label text="Choix de la couleur pour la Case WALL:" textFill="RED">
                      <HBox.margin>
-                        <Insets left="-45.0" right="100.0" />
+                        <Insets left="-62.0" right="100.0" />
                      </HBox.margin>
                   </Label>
                   <ColorPicker fx:id="wallColor">
                      <HBox.margin>
-                        <Insets left="-25.0" />
+                        <Insets left="-10.0" />
                      </HBox.margin>
                      <value>
-                        <Color red="0.501960813999176" green="0.501960813999176" blue="0.501960813999176" />
+                        <Color blue="0.501960813999176" green="0.501960813999176" red="0.501960813999176" />
                      </value>
                   </ColorPicker>
                </children>
@@ -102,7 +108,7 @@
                         <Insets left="-33.0" />
                      </HBox.margin>
                      <value>
-                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
                      </value>
                   </ColorPicker>
                </children>
@@ -119,7 +125,7 @@
                         <Insets left="-41.0" />
                      </HBox.margin>
                      <value>
-                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
                      </value>
                   </ColorPicker>
                </children>
@@ -136,7 +142,7 @@
                         <Insets left="-70.0" right="20.0" />
                      </HBox.margin>
                      <value>
-                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
                      </value>
                   </ColorPicker>
                </children>
@@ -153,7 +159,7 @@
                         <Insets left="-20.0" right="20.0" />
                      </HBox.margin>
                      <value>
-                        <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
+                        <Color blue="0.9019607901573181" green="0.8470588326454163" red="0.6784313917160034" />
                      </value>
                   </ColorPicker>
                </children>

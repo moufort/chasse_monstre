@@ -20,7 +20,7 @@ Victor Singez :
     - semaine 47 (du 20/11 au 26/11) : refactorisation de la méthode shoot de la classe Hunter.java pour obtenir un code plus propre.
     - semaine 48 (du 27/11 au 3/12) : 
     - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml, Parametre.fxml et ChoixJoueur.fxml et ajout affichage si victoire chasseur.
-    - semaine 50 (du 11/12 au 17/12) : refactorisation et réorganisation des classes
+    - semaine 50 (du 11/12 au 17/12) : Modification fichiers fxml pour amélioration des différents menus.
 
 Raphael Pladys :
 
@@ -29,4 +29,4 @@ Raphael Pladys :
     - semaine 47 (du 20/11 au 26/11) : Début IA Monster
     - semaine 48 (du 27/11 au 3/12) : IA Monster finie, début IA Hunter
     - semaine 49 (du 4/12 au 10/12) : IA Hunter finie
-    - semaine 50 (du 11/12 au 17/12) :
+    - semaine 50 (du 11/12 au 17/12) : refactorisation et réorganisation des classes
