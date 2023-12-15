@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import main.map.Boost;
+import main.map.Cell;
 import main.map.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
@@ -12,13 +13,12 @@ public class Hunter extends Player {
 
     private Mazes hunterMazes;
     private Mazes m;
-    private boolean win;
-    private List<Coordinate> shootList = new ArrayList<>();
+    private Cell bestMonsterTurn;
 
     public Hunter(Mazes m) {
         this.m = m;
         this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), (CellInfo) null);
-        win = false;
+        this.bestMonsterTurn = new Cell(new Coordinate(0, 0));
     }
 
     public Mazes getHunterMazes() {
@@ -32,15 +32,19 @@ public class Hunter extends Player {
      * le tir n'a pas été effectué.
      */
     public boolean shoot(Coordinate coord){
-        if(!m.getCell(coord).getState().equals(null) && !m.getCell(coord).getState().equals(CellInfo.EXIT)){
-            hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
+        if(!m.getCell(coord).getState().equals(null)){
+            
+            if (m.getCell(coord).getState().equals(CellInfo.EXIT)) hunterMazes.getCell(coord).setInfo(CellInfo.WALL);
+            else hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
+
             hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
             shootBoost(coord);
-            shootList.add(coord);
-            
-            if(!win){
-                notifyObservers(coord);
+
+            if (this.hunterMazes.getCell(coord).getMonsterTurn() > this.bestMonsterTurn.getMonsterTurn()) {
+                this.bestMonsterTurn = this.hunterMazes.getCell(coord);
             }
+            
+            notifyObservers(coord);
             return true;
         }
         //regarde si la case contient un boost flash
@@ -68,7 +72,7 @@ public class Hunter extends Player {
         }       
     }
 
-    public List<Coordinate> getShootList() {
-        return shootList;
+    public Cell getBestCell() {
+        return bestMonsterTurn;
     }
 }
