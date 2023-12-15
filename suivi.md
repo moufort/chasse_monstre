@@ -11,8 +11,8 @@ Quentin Moutte :
     - semaine 46 (du 13/11 au 19/11) : ajout de fenetre (parametre et choix joueur), Monstre voit le tir du chasseur, et ajout d'un temps de latence pour que le joueur puisse voir son action.
     - semaine 47 (du 20/11 au 26/11) : modification du code pour utiliser design pattern MVC.
     - semaine 48 (du 27/11 au 3/12) : Correction d'un bug qui empecher la victoire, debut d'ajout d'une classe Controller.java et de fichiers fxml afin de simplifier la gestion des fenêtres.
-    - semaine 49 (du 4/12 au 10/12) : continuation du fxml
-    - semaine 50 (du 11/12 au 17/12) :
+    - semaine 49 (du 4/12 au 10/12) : interactivité du fxml, refactorisation, implementation des ia dans le javafx
+    - semaine 50 (du 11/12 au 17/12) : refactorisation, réorganisation des classe affichage ia vs ia réparer
 
 Victor Singez :
     - semaine 45 (du 6/11 au 12/11) : Ajout des méthodes permettant au Hunter de gagner lorsqu'il a trouvé le monstre.
