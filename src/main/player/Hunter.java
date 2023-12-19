@@ -11,6 +11,11 @@ public class Hunter extends Player {
     private Mazes hunterMazes;
     private Mazes m;
     private Cell bestMonsterTurn;
+    private static int turn = 0;
+
+    public static int getTurn() {
+        return turn;
+    }
 
     public Hunter(Mazes m) {
         this.m = m;
@@ -29,6 +34,7 @@ public class Hunter extends Player {
      * le tir n'a pas été effectué.
      */
     public boolean shoot(Coordinate coord){
+        turn++;
         if(!m.getCell(coord).getState().equals(null)){
             
             if (m.getCell(coord).getState().equals(CellInfo.EXIT)) hunterMazes.getCell(coord).setInfo(CellInfo.WALL);
@@ -37,9 +43,7 @@ public class Hunter extends Player {
             hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
             shootBoost(coord);
 
-            if (this.hunterMazes.getCell(coord).getMonsterTurn() > this.bestMonsterTurn.getMonsterTurn()) {
-                this.bestMonsterTurn = this.hunterMazes.getCell(coord);
-            }
+            updateBestMonsterTurn(coord);
             
             notifyObservers(coord);
             return true;
@@ -60,9 +64,7 @@ public class Hunter extends Player {
             for(int i = coord.getRow() - 2; i <= coord.getRow() + 2; i++){
                 for(int j = coord.getCol() - 2; j <= coord.getCol() + 2; j++){
                     if(i >= 0 && i < m.getWidth() && j >= 0 && j < m.getHeight()){
-                        Coordinate c = new Coordinate(i, j);
-                        hunterMazes.getCell(c).setInfo(m.getCell(c).getState());
-                        hunterMazes.getCell(c).setMonsterTurn(m.getCell(c).getMonsterTurn());
+                        addCase(new Coordinate(i, j));
                     }        
                 }
             }
@@ -70,7 +72,32 @@ public class Hunter extends Player {
         }       
     }
 
+    private void addCase(Coordinate c) {
+        switch (m.getCell(c).getState()) {
+            case EXIT:
+                hunterMazes.getCell(c).setInfo(CellInfo.WALL);
+                break;
+            case MONSTER:
+                hunterMazes.getCell(c).setMonsterTurn(turn+1);
+                hunterMazes.getCell(c).setInfo(CellInfo.EMPTY);
+                break;
+
+            default:
+                hunterMazes.getCell(c).setInfo(m.getCell(c).getState());
+                break;
+        }
+
+        hunterMazes.getCell(c).setMonsterTurn(m.getCell(c).getMonsterTurn());
+        updateBestMonsterTurn(c);
+    }
+
     public Cell getBestCell() {
         return bestMonsterTurn;
+    }
+
+    private void updateBestMonsterTurn(Coordinate coord) {
+        if (this.hunterMazes.getCell(coord).getMonsterTurn() > this.bestMonsterTurn.getMonsterTurn()) {
+            this.bestMonsterTurn = this.hunterMazes.getCell(coord);
+        }
     }
 }

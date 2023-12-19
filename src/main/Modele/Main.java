@@ -99,7 +99,7 @@ public class Main{
             if(turn.equals(MONSTER)){
                 ((MonsterStrategy) monster).play(ShootedCase);
             }else if(turn.equals(HUNTER)){
-                ((HunterStrategy) hunter).play(nbTurn);
+                ((HunterStrategy) hunter).play();
             } 
         }
     }

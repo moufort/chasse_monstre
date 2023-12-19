@@ -14,10 +14,10 @@ public class HunterStrategy extends Hunter{
         super(m);
     }
     
-    public Coordinate play(int turn) {
+    public Coordinate play() {
         Coordinate res;
         int range = 0;
-        if (getBestCell().getMonsterTurn() != 0) range = turn - getBestCell().getMonsterTurn();
+        if (getBestCell().getMonsterTurn() != 0) range = getTurn() - getBestCell().getMonsterTurn();
         if (range == 0) res = randomPick();
         else res = randomPick(coordInRange(getBestCell().getCoordinate(), range));
         shoot(res);
@@ -30,7 +30,9 @@ public class HunterStrategy extends Hunter{
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
                 tmp = new Coordinate(coord.getRow()+i, coord.getCol()+j);
-                if (Math.abs(i) + Math.abs(j) <= range && getHunterMazes().validCoord(tmp) && getHunterMazes().getCell(tmp).getState() != CellInfo.WALL) {
+                if (Math.abs(i) + Math.abs(j) <= range && getHunterMazes().validCoord(tmp) 
+                    && getHunterMazes().getCell(tmp).getState() != CellInfo.WALL
+                    && (Math.abs(i) + Math.abs(j))%2 == range%2) {
                     res.add(tmp);
                 }
             }

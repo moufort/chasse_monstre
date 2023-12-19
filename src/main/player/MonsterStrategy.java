@@ -23,57 +23,66 @@ public class MonsterStrategy extends Monster {
                 marques[i][j] = false;
             }
         }
+        path.clear();
+        index = 1;
     }
     
     public Coordinate play(Coordinate lastHunterShot) {
-        Boolean pathCancel = false;
-        for (Coordinate coord : path) {
-            if (coord.equals(lastHunterShot)) {
-                pathCancel = true;
-            }
-        }
-        if (!pathCancel && !path.isEmpty()) {
+        this.lastHunterShot = lastHunterShot;
+        ///On continue notre chemin s'il est toujours valide
+        if (!shootInvalidPath() && !path.isEmpty()) {
             index++;
             setCoord(path.get(index));
             return path.get(index);
         }
-        this.lastHunterShot = lastHunterShot;
-        path.clear();
+
         reinitialize();
         path.add(getCoord());
         poserMarque(path.peek());
 
-        while (!path.isEmpty()) {
-            Coordinate c = path.peek();
-            if (c.equals(getExit())) {
-                System.out.println("chemin trouvé");
-                break;
-            } else {
-                Coordinate c2 = getFirst(c);
-                if (c2 == null) {
-                    path.pop();
-                }
-                else {
-                    poserMarque(c2);
-                    path.push(c2);
-                }
-            }
-        }
-        if (path.isEmpty()) {
+        ///On essaie de trouver un chemin, s'il n'y en a pas on agit aléatoirement
+        if (!findPath()) {
             reinitialize();
-            setCoord(getFirst(getCoord()));
-            return getFirst(getCoord());
+            setCoord(nextNeighboor(getCoord()));
+            return nextNeighboor(getCoord());
         }
-        index = 1;
         setCoord(path.get(index));
         return path.get(index);
+    }
+
+    private boolean shootInvalidPath() {
+        for (int i = 0; i < path.size(); i++) {
+            if (i > index && path.get(i).equals(lastHunterShot)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean findPath() {
+        Coordinate currentCoord;
+        while (!path.isEmpty()) {
+            currentCoord = path.peek();
+            if (currentCoord.equals(getExit())) return true;
+            else checkDeadEnd(currentCoord);
+        }
+        return false;
+    }
+
+    private void checkDeadEnd(Coordinate coord) {
+        Coordinate neighboor = nextNeighboor(coord);
+        if (neighboor == null) path.pop();
+        else {
+            poserMarque(neighboor);
+            path.push(neighboor);
+        }
     }
 
     private void poserMarque(Coordinate coord) {
         marques[coord.getRow()][coord.getCol()] = true;
     }
 
-    private Coordinate getFirst(Coordinate c) {
+    private Coordinate nextNeighboor(Coordinate c) {
         for (Voisin v : Voisin.values()) {
             int x = c.getRow()+v.getDeltaX();
             int y = c.getCol()+v.getDeltaY();
