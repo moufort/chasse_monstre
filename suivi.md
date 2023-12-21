@@ -5,6 +5,7 @@ Antoine Gaienier :
     - semaine 48 (du 27/11 au 3/12) : Malade
     - semaine 49 (du 4/12 au 10/12) : refacto de maze / choisir le % de Wall / plusieur chemin dans le maze/ correction bug (sortie pastoujours accessible) / Boost pour le Montre et le Hunter
     - semaine 50 (du 11/12 au 17/12) :
+    - semaine 51 (du 18/12 au 24/12) : JavaDoc de main.map et main.player
 
 Quentin Moutte :
     - semaine 45 (du 6/11 au 12/11) : refactorisation du code javafx.
@@ -13,6 +14,7 @@ Quentin Moutte :
     - semaine 48 (du 27/11 au 3/12) : Correction d'un bug qui empecher la victoire, debut d'ajout d'une classe Controller.java et de fichiers fxml afin de simplifier la gestion des fenêtres.
     - semaine 49 (du 4/12 au 10/12) : interactivité du fxml, refactorisation, implementation des ia dans le javafx
     - semaine 50 (du 11/12 au 17/12) : refactorisation, réorganisation des classe affichage ia vs ia réparer
+    - semaine 51 (du 18/12 au 24/12) :
 
 Victor Singez :
     - semaine 45 (du 6/11 au 12/11) : Ajout des méthodes permettant au Hunter de gagner lorsqu'il a trouvé le monstre.
@@ -21,6 +23,7 @@ Victor Singez :
     - semaine 48 (du 27/11 au 3/12) : 
     - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml, Parametre.fxml et ChoixJoueur.fxml et ajout affichage si victoire chasseur.
     - semaine 50 (du 11/12 au 17/12) : Modification fichiers fxml pour amélioration des différents menus.
+    - semaine 51 (du 18/12 au 24/12) :
 
 Raphael Pladys :
 
@@ -30,3 +33,10 @@ Raphael Pladys :
     - semaine 48 (du 27/11 au 3/12) : IA Monster finie, début IA Hunter
     - semaine 49 (du 4/12 au 10/12) : IA Hunter finie
     - semaine 50 (du 11/12 au 17/12) : refactorisation et réorganisation des classes
+    - semaine 51 (du 18/12 au 24/12) :
+
+
+
+    TODO: 
+    Raph :  corriger hunter IA et faire ASTAr
+    Quentin: correction affichage - barre de nav - touche pour ia contre ia
