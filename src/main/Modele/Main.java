@@ -83,7 +83,7 @@ public class Main{
         if(isMonsterBot()){
             tourJeu();
         }else if(isHunterBot()){
-            show.makeGraphicMazes();
+            show.afficherLabyrinthe();
         }else{
             show.nextTurn(); 
         }
@@ -94,7 +94,7 @@ public class Main{
      */
     public void tourJeu(){
         if(isHunterBot() && isMonsterBot()){
-            show.makeGraphicMazes();
+            show.afficherLabyrinthe();;
         }else{
             if(turn.equals(MONSTER)){
                 ((MonsterStrategy) monster).play(ShootedCase);
@@ -252,4 +252,14 @@ public class Main{
     public void setBoostProportion(double boostProportion) {
         this.boostProportion = boostProportion;
     }
+
+    public int getWidhtMaze() {
+        return widhtMaze;
+    }
+
+    public int getHeightMaze() {
+        return heightMaze;
+    }
+
+    
 }

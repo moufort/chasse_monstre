@@ -65,8 +65,8 @@ public class Case{
         Rectangle square = new Rectangle();
         square.setX(0);
         square.setY(0);
-        square.setWidth(25.0f);
-        square.setHeight(25.0f);
+        square.setWidth(25);
+        square.setHeight(25);
 
         return square;
     }
@@ -109,19 +109,17 @@ public class Case{
         if(cell.getCoordinate().equals(show.getGame().getShootedCase()) && show.getGame().getTurn().equals(Main.MONSTER)){
             n = showShootedCase(n);
         }
-
-        // if(cliquable){
-            n.setOnMouseClicked(e -> {
-                clickCaseAction(e);
-            });
-        // }
+        
+        n.setOnMouseClicked(e -> {
+            clickCaseAction();
+        });
         return n;
     }
 
     /** Fait joue le Monstre ou je Chasseur lors d'un clique sur une case
      * @param e un MouseEvent d'un clique sur la case
      */
-    public void clickCaseAction(MouseEvent e){
+    public void clickCaseAction(){
         Coordinate c;
         if(show.getGame().getTurn().equals(Main.MONSTER)){
             if(show.getGame().isMonsterBot()){
