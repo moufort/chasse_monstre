@@ -1,5 +1,8 @@
 package main.map;
 
+/**
+ * Enumération des différents types de Boost disponibles
+ */
 public enum Boost {
     KILLWALL, FLASH, MULTISHOOT; 
 

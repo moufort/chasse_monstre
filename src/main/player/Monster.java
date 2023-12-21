@@ -10,31 +10,60 @@ public class Monster extends Player{
     private boolean[][] maze;
     private Coordinate exit;
 
+    /**
+     * Constructeur de la classe Monster
+     * @param coord
+     * @param maze
+     */
     public Monster(Coordinate coord, Mazes maze) {
         super();
         this.coord = coord;
         initialize(maze);
     }
 
+    /**
+     * Constructeur de la classe Monster
+     * @param coord
+     * @param maze
+     */
     public Monster(Coordinate coord, boolean[][] maze) {
         super();
         this.coord = coord;
         this.maze =  maze;
     }
 
+    /**
+     * Initialise le labyrinthe de boolean
+     * @param maze
+     */
     public void initialize(boolean[][] maze) {
         this.maze =  maze;
     }
 
+    /**
+     * Initialise le labyrinthe de Mazes
+     * @param maze
+     */
     public void initialize(Mazes maze) {
         this.exit = maze.getExit();
         initialize(toMonsterTab(maze));
     }
 
+    /**
+     * Modifie la coordonnée du Monster
+     * @param x
+     * @param y
+     * @return
+     */
     public boolean setCoord(int x, int y) {
         return setCoord(new Coordinate(x, y));
     }
 
+    /**
+     * Modifie la coordonnée du Monster
+     * @param coord
+     * @return
+     */
     public boolean setCoord(Coordinate coord) {
         if (coord.getCol() >= maze.length || coord.getCol() < 0 || coord.getRow() >= maze[0].length || coord.getRow() < 0) return false;
         Coordinate c = this.coord;
@@ -43,14 +72,26 @@ public class Monster extends Player{
         return true;
     }
 
+    /**
+     * Retourne la coordonnée du Monster
+     * @return Coordinate
+     */
     public Coordinate getCoord() {
         return this.coord;
     }
 
+    /**
+     * Retourne le labyrinthe de boolean
+     * @return boolean[][]
+     */
     public boolean[][] getMaze() {
         return maze;
     }
 
+    /**
+     * Retourne la sortie du labyrinthe
+     * @return Coordinate
+     */
     public Coordinate getExit() {
         return exit;
     }

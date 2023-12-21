@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Random;
 import main.java.fr.univlille.iutinfo.utils.Subject;
 
+
+/**
+ * Classe qui représente un labyrinthe
+ */
 public class Mazes extends Subject{
     private int width;
     private int height;
@@ -240,7 +244,6 @@ public class Mazes extends Subject{
 
     /**
      * place des Boost dans le labyrinthe de manière aléatoire sur des cases vides
-
      */
     public void setBoosts(){
         int nbEvent = (int) (ListEmptyCell.size()*(boostPercentage));
@@ -271,6 +274,12 @@ public class Mazes extends Subject{
         return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getCol() < width-1 &&  coord.getRow() < height-1;
     }
 
+    /**
+     * retourne true si les coordonnées sont valides (dans le cadre labyrinthe)
+     * @param x
+     * @param y
+     * @return
+     */
     public boolean validCoord(int x, int y){
         return validCoord(new Coordinate(x, y));
     }
@@ -344,38 +353,74 @@ public class Mazes extends Subject{
         return height;
     }
 
+    /**
+     * retourne la position de l'entrée du labyrinthe
+     * @return
+     */
     public Coordinate getEntry() {
         return entry;
     }
 
+    /**
+     * retourne la position de la sortie du labyrinthe
+     * @return
+     */
     public Coordinate getExit() {
         return exit;
     }
 
+    /**
+     * modifie la position de l'entrée du labyrinthe
+     * @param entry
+     */
     public void setEntry(Coordinate entry) {
         this.entry = entry;
     }
+
+    /**
+     * modifie la position de la sortie du labyrinthe
+     * @param exit
+     */
     public void setExit(Coordinate exit) {
         this.exit = exit;
     }
 
+    /**
+     * retourne le labyrinthe
+     * @return le labyrinthe
+     */
     public  Cell[][] getMaze(){
         return this.maze;
     }
     
-
+    /**
+     * retourne la liste des murs du labyrinthe
+     * @return la liste des murs du labyrinthe
+     */
     public List<Coordinate> getListWall() {
         return listWall;
     }
 
+    /**
+     * retoure le pourcentage de murs après génération du labyrinthe
+     * @return
+     */
     public Double getObstaclePercentage() {
         return obstaclePercentage;
     }
 
+    /**
+     * modifie le pourcentage de murs après génération du labyrinthe
+     * @param obstaclePercentage
+     */
     public void setObstaclePercentage(Double obstaclePercentage) {
         this.obstaclePercentage = obstaclePercentage;
     }
 
+    /**
+     * retourne les coordonnées d'un mur aléatoire présent dans la liste des murs
+     * @return 
+     */
     public Coordinate getRandomWall() {
         if (listWall.size() == 0) return null;
         int index = random.nextInt(listWall.size());

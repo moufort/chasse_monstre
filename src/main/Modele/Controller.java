@@ -115,7 +115,7 @@ public class Controller {
     }
 
     /////////////// ChoixCamp ////////////////////////
-
+    
     public void playMonstercIA(){
         game.initializeGame(false, true);
     }

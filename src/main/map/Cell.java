@@ -1,5 +1,8 @@
 package main.map;
 
+/**
+ * Classe qui représente une cellule du labyrinth
+ */
 public class Cell {
 
     private CellInfo info;
@@ -7,6 +10,10 @@ public class Cell {
     private Coordinate coordinate;
     private Boost boost;
 
+    /**
+     * Constructor de la clase Cell
+     * @param coordinate
+     */
     public Cell(Coordinate coordinate) {
         this.coordinate = coordinate;
         this.info = CellInfo.EMPTY;
@@ -14,33 +21,66 @@ public class Cell {
         this.boost = null;
     }
 
+    /**
+     * Retourne le type de la cellule
+     * @return CellInfo
+     */
     public CellInfo getState() {
         return info;
     }
     
+    /**
+     * Retourne la coordonnée de la cellule
+     * @return Coordinate
+     */
     public Coordinate getCoordinate() {
         return coordinate;
     }
+
+    /**
+     * Retourne le tour du monstre
+     * @return
+     */
     public int getMonsterTurn() {
         return monsterTurn;
     }
 
+    /**
+     * Modifie le tour du monstre
+     * @param monsterTurn
+     */
     public void setMonsterTurn(int monsterTurn) {
         this.monsterTurn = monsterTurn;
     }
 
+    /**
+     * Modifie le type de la cellule
+     * @param info
+     */
     public void setInfo(CellInfo info){
         this.info = info;
     }
 
+    /**
+     * Modifie le boost de la cellule
+     * @param boost
+     */
     public void setBoost(Boost boost) {
         this.boost = boost;
     }
 
+    /**
+     * Retourne le boost de la cellule
+     * @return Boost
+     */
     public Boost getBoost() {
         return boost;
     }
 
+    /**
+     * Retourne toutes les informations de la cellule sous forme de String
+     * @return String
+     */
     public String toString(){
         return "Cell : " + coordinate.toString() + " " + info.toString() + " " + monsterTurn + " " + boost.toString() + "\n";
     }

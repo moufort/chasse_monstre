@@ -6,6 +6,9 @@ import main.map.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
 
+/**
+ * Classe qui représente le chasseur
+ */
 public class Hunter extends Player {
 
     private Mazes hunterMazes;
@@ -13,16 +16,22 @@ public class Hunter extends Player {
     private Cell bestMonsterTurn;
     private static int turn = 0;
 
-    public static int getTurn() {
-        return turn;
-    }
-
+    
+    /**
+     * Constructeur de la classe Hunter qiu prend en paramètre un labyrinthe
+     * et initialise le labyrinthe du chasseur avec les mêmes dimensions
+     * @param m
+     */
     public Hunter(Mazes m) {
         this.m = m;
         this.hunterMazes = new Mazes(m.getWidth(), m.getHeight(), (CellInfo) null);
         this.bestMonsterTurn = new Cell(new Coordinate(0, 0));
     }
 
+    /**
+     * retourne le labyrinthe du chasseur
+     * @return
+     */
     public Mazes getHunterMazes() {
         return hunterMazes;
     }
@@ -48,7 +57,6 @@ public class Hunter extends Player {
             notifyObservers(coord);
             return true;
         }
-        //regarde si la case contient un boost flash
         
         return false;
     }
@@ -72,6 +80,10 @@ public class Hunter extends Player {
         }       
     }
 
+    /**
+     * Permet de mettre à jour les cases du labyrinthe du chasseur pour le boost flash
+     * @param c
+     */
     private void addCase(Coordinate c) {
         switch (m.getCell(c).getState()) {
             case EXIT:
@@ -93,6 +105,14 @@ public class Hunter extends Player {
 
     public Cell getBestCell() {
         return bestMonsterTurn;
+    }
+
+    /**
+     * Retourne le tour 
+     * @return
+     */
+    public static int getTurn() {
+        return turn;
     }
 
     private void updateBestMonsterTurn(Coordinate coord) {

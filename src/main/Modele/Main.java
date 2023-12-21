@@ -31,11 +31,11 @@ public class Main{
     private boolean monsterBot;
     private boolean hunterBot;
     
-    private int widhtMaze = 8;
-    private int heightMaze = 8;
+    private int widhtMaze = 10;
+    private int heightMaze = 10;
 
-    private double wallProportion = 0.5;
-    private double boostProportion = 0.1;
+    private double wallProportion = 0.7;
+    private double boostProportion = 0.2;
 
     /** Cette fonction démarre le programme du jeu
      */
@@ -126,66 +126,129 @@ public class Main{
         return "";
     }    
     
+    /**
+     * Retourne le monstre
+     * @return Monster
+     */
     public Monster getMonster() {
         return monster;
     }
 
+    /**
+     * Retourne le chasseur
+     * @return
+     */
     public Hunter getHunter() {
         return hunter;
     }
 
+    /**
+     * Retourne le show
+     * @return
+     */
     public Show getShow() {
         return show;
     }
 
+    /**
+     * Permet de savoir si le monstre est une IA
+     * @return
+     */
     public boolean isMonsterBot() {
         return monsterBot;
     }
 
+    /**
+     * Permet de savoir si le chasseur est une IA
+     * @return
+     */
     public boolean isHunterBot() {
         return hunterBot;
     }
 
+    /**
+     * Retourne le labyrinthe
+     * @return
+     */
     public Mazes getMaze() {
         return maze;
     }
 
+    /**
+     * Retourne la case tirée par le chasseur
+     * @return
+     */
     public Coordinate getShootedCase() {
         return ShootedCase;
     }
 
+    /**
+     * Retourne le nombre de tour
+     * @return
+     */
     public int getNbTurn() {
         return nbTurn;
     }
 
+    /**
+     * Retourne le tour sous forme de String
+     * @return
+     */
     public String getTurn() {
         return turn;
     }
 
+    /**
+     * Modifie la case tirée par le chasseur
+     * @param shootedCase
+     */
     public void setShootedCase(Coordinate shootedCase) {
         ShootedCase = shootedCase;
     }
 
+    /**
+     * incrémente le nombre de tour
+     */
     public void incrementNbTurn() {
         this.nbTurn ++;
     }
 
+    /**
+     * Modifie le tour
+     * @param turn
+     */
     public void setTurn(String turn) {
         this.turn = turn;
     }
     
+    /**
+     * Modifie la largeur du labyrinthe
+     * @param widhtMaze
+     */
     public void setWidhtMaze(int widhtMaze) {
         this.widhtMaze = widhtMaze;
     }
 
+    /**
+     * Modifie la hauteur du labyrinthe
+     * @param heightMaze
+     */
     public void setHeightMaze(int heightMaze) {
         this.heightMaze = heightMaze;
     }
 
+    /**
+     * Modifie la proportion de mur pour la génération du labyrinthe
+     * @param wallProportion
+     */
     public void setWallProportion(double wallProportion) {
         this.wallProportion = wallProportion;
     }
 
+    /**
+     * Modifie la proportion de boost pour la génération du labyrinthe
+     * @param boostProportion
+     */
     public void setBoostProportion(double boostProportion) {
         this.boostProportion = boostProportion;
     }
