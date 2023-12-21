@@ -14,7 +14,7 @@ Quentin Moutte :
     - semaine 48 (du 27/11 au 3/12) : Correction d'un bug qui empecher la victoire, debut d'ajout d'une classe Controller.java et de fichiers fxml afin de simplifier la gestion des fenêtres.
     - semaine 49 (du 4/12 au 10/12) : interactivité du fxml, refactorisation, implementation des ia dans le javafx
     - semaine 50 (du 11/12 au 17/12) : refactorisation, réorganisation des classe affichage ia vs ia réparer
-    - semaine 51 (du 18/12 au 24/12) :
+    - semaine 51 (du 18/12 au 24/12) : ajout fenetre pour labyrinthe, limitation taille du labyrinthe à l'écran, touche pour ia contre ia
 
 Victor Singez :
     - semaine 45 (du 6/11 au 12/11) : Ajout des méthodes permettant au Hunter de gagner lorsqu'il a trouvé le monstre.
