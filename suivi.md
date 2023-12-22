@@ -23,7 +23,7 @@ Victor Singez :
     - semaine 48 (du 27/11 au 3/12) : 
     - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml, Parametre.fxml et ChoixJoueur.fxml et ajout affichage si victoire chasseur.
     - semaine 50 (du 11/12 au 17/12) : Modification fichiers fxml pour amélioration des différents menus.
-    - semaine 51 (du 18/12 au 24/12) :
+    - semaine 51 (du 18/12 au 24/12) : Modification et amélioration des différents menus du jeu.
 
 Raphael Pladys :
 
