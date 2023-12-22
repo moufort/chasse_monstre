@@ -30,7 +30,8 @@ public class Controller {
     }
 
     public void afficherParametre() throws IOException{
-        show.Charge("../../ressource/fxml/Parametre.fxml", "Paramétre");
+        //show.Charge("../../ressource/fxml/Parametre.fxml", "Paramétre");
+        show.Charge("../../ressource/fxml/Parametrev2.fxml", "Paramétre");
     }
 
     public void afficherMenu() throws IOException{
