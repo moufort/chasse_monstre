@@ -5,6 +5,13 @@
             "name": "Launch",
             "request": "launch",
             "mainClass": "main.Launch",
+            "projectName": "H4_SAE3A_dc85ef99"
+        },
+        {
+            "type": "java",
+            "name": "Launch",
+            "request": "launch",
+            "mainClass": "main.Launch",
             "projectName": "H4_SAE3A_367b6c9f",
             "vmArgs": "--module-path lib/javafx-sdk-17.0.9/lib --add-modules=javafx.controls,javafx.fxml"
         },

@@ -43,7 +43,7 @@ public class Show implements Observer{
         stage.setTitle(title);
         stage.setScene(scene);
         stage.setFullScreen(true);
-        stage.show();
+        // stage.show();
     }
     
     /** Permet d'afficher une scene fxml
@@ -113,7 +113,7 @@ public class Show implements Observer{
             
             scene.setOnKeyTyped(e -> {
                 
-                // System.out.println("Touche pressée : " + e.getCode().getChar());
+                System.out.println("Touche pressée : " + e.getCode().getChar());
                 // if(e.getCode() == KeyCode.SPACE){
                     if(game.getTurn().equals(Main.MONSTER)){
                         ((MonsterStrategy) game.getMonster()).play(game.getShootedCase());

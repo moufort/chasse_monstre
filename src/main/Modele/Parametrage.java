@@ -8,17 +8,17 @@ import main.Launch;
 import main.Vue.CaseInfo;
 import main.Vue.Show;
 
-public class Controller {
+public class Parametrage {
 
     private Show show;
     private Main game;
 
-    public Controller(Show show, Main game) {
+    public Parametrage(Show show, Main game) {
         this.show = show;
         this.game = game;
     }
 
-    public Controller() {
+    public Parametrage() {
         this.game = Launch.getGame();
         this.show = game.getShow();
     }

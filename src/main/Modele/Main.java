@@ -17,7 +17,7 @@ public class Main{
     public static final String HUNTER = "Hunter";
 
     private Show show;
-    private Controller controller;
+    private Parametrage controller;
 
     private Monster monster;
     private Hunter hunter;
@@ -42,7 +42,7 @@ public class Main{
     public void start() throws Exception {
         show = new Show(this);
         
-        controller = new Controller(show, this);
+        controller = new Parametrage(show, this);
         controller.afficherMenu();
     }
 

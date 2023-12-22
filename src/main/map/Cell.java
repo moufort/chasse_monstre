@@ -17,7 +17,7 @@ public class Cell {
     public Cell(Coordinate coordinate) {
         this.coordinate = coordinate;
         this.info = CellInfo.EMPTY;
-        this.monsterTurn = 0;
+        this.monsterTurn = -1;
         this.boost = null;
     }
 

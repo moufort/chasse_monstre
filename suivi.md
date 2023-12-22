@@ -1,4 +1,5 @@
 Antoine Gaienier :
+
     - semaine 45 (du 6/11 au 12/11) : coorection de la génération du lab / ajout de test a Mazes /
     - semaine 46 (du 13/11 au 19/11) : Mise en place de régle de fin de partie
     - semaine 47 (du 20/11 au 26/11) : 
@@ -8,6 +9,7 @@ Antoine Gaienier :
     - semaine 51 (du 18/12 au 24/12) : JavaDoc de main.map et main.player
 
 Quentin Moutte :
+
     - semaine 45 (du 6/11 au 12/11) : refactorisation du code javafx.
     - semaine 46 (du 13/11 au 19/11) : ajout de fenetre (parametre et choix joueur), Monstre voit le tir du chasseur, et ajout d'un temps de latence pour que le joueur puisse voir son action.
     - semaine 47 (du 20/11 au 26/11) : modification du code pour utiliser design pattern MVC.
@@ -17,6 +19,7 @@ Quentin Moutte :
     - semaine 51 (du 18/12 au 24/12) : ajout fenetre pour labyrinthe, limitation taille du labyrinthe à l'écran, touche pour ia contre ia
 
 Victor Singez :
+
     - semaine 45 (du 6/11 au 12/11) : Ajout des méthodes permettant au Hunter de gagner lorsqu'il a trouvé le monstre.
     - semaine 46 (du 13/11 au 19/11) :
     - semaine 47 (du 20/11 au 26/11) : refactorisation de la méthode shoot de la classe Hunter.java pour obtenir un code plus propre.

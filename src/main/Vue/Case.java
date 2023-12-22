@@ -21,15 +21,15 @@ import main.player.MonsterStrategy;
 public class Case{
 
     private Cell cell;
-    private Show show;
+    private PlayerVue playerVue;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
      * @param gm un GraphicMazes auquel la case est rattacher
      */
-    public Case(Cell cell, Show show){
+    public Case(Cell cell, PlayerVue playerVue){
         this.cell = cell;
-        this.show = show;
+        this.playerVue = playerVue;
     }
 
     /**Crée un Node contenant un rectangle de couleur
