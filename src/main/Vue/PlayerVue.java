@@ -5,22 +5,26 @@ import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
+import main.java.fr.univlille.iutinfo.utils.Observer;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Mazes;
 
-public class PlayerVue {
+public class PlayerVue implements Observer{
 
-    private static Stage stage;
+    protected Show show;
     protected Scene scene;
+
+    public PlayerVue(Show show) {
+        this.show = show;
+        System.out.println("Ajout de show dans playerVue");
+    }
 
     /** Permet d'afficher une scene et un titre à l'écran dans une fenêtre
      * @param scene la scene à afficher
      * @param title le titre de la scène à afficher
      */
     public void afficheScene(Scene scene, String title){
-        stage.setTitle(title);
-        stage.setScene(scene);
-        // stage.setFullScreen(true);
+        show.showStage(scene, title);
     }
 
     /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
@@ -32,7 +36,7 @@ public class PlayerVue {
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
+                h.getChildren().add(new Case(maze.getCell(j,i),this, show).showCase());
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -65,5 +69,17 @@ public class PlayerVue {
         v.getChildren().addAll(/*l,*/h);
 
         return new Scene(v);
+    }
+
+    @Override
+    public void update(Subject subj) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
+    }
+
+    @Override
+    public void update(Subject subj, Object data) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 }

@@ -22,33 +22,33 @@ public abstract class Player extends Subject{
         attached = new ArrayList<>();
     }
 
-    /**
-     * attache un observateur
-     * @param stg
-     */
-    public void attach(Strategy stg) {
-        if (! attached.contains(stg)) {
-            attached.add(stg);
-        }
-    }
+    // /**
+    //  * attache un observateur
+    //  * @param stg
+    //  */
+    // public void attach(Strategy stg) {
+    //     if (! attached.contains(stg)) {
+    //         attached.add(stg);
+    //     }
+    // }
 
-    /**
-     * détache un observateur
-     * @param stg
-     */
-    public void detach(Strategy stg) {
-        if (attached.contains(stg)) {
-            attached.remove(stg);
-        }
-    }
+    // /**
+    //  * détache un observateur
+    //  * @param stg
+    //  */
+    // public void detach(Strategy stg) {
+    //     if (attached.contains(stg)) {
+    //         attached.remove(stg);
+    //     }
+    // }
 
-    /**
-     * met à jour les observateurs
-     */
-    protected void notifyStg() {
-        for (Strategy o : attached) {
-            o.update(this.coord);
-        }
-    }
+    // /**
+    //  * met à jour les observateurs
+    //  */
+    // protected void notifyStg() {
+    //     for (Strategy o : attached) {
+    //         o.update(this.coord);
+    //     }
+    // }
 
 }

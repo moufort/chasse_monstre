@@ -8,24 +8,18 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.Modele.Main;
-import main.java.fr.univlille.iutinfo.utils.*;
 import main.map.Boost;
 import main.map.Coordinate;
-import main.map.Mazes;
-import main.player.HunterStrategy;
-import main.player.MonsterStrategy;
 
 /*
  * 
  * CLASSE VUE
  * 
  */
-public class Show implements Observer{
+public class Show{
 
     private static Stage stage;
     private Main game;
@@ -42,8 +36,8 @@ public class Show implements Observer{
     public void showStage(Scene scene, String title){
         stage.setTitle(title);
         stage.setScene(scene);
-        stage.setFullScreen(true);
-        // stage.show();
+        // stage.setFullScreen(true);
+        stage.show();
     }
     
     /** Permet d'afficher une scene fxml
@@ -81,82 +75,15 @@ public class Show implements Observer{
         });
     }
 
-    /**
-     * affiche une fenetre du jeu avec le labyrinthe au centre, ayant une limite de taille.
-     */
-    public void afficherLabyrinthe(){
-        VBox v = new VBox();
-        HBox h = new HBox();
-
-        v.setSpacing(20);
-        v.setAlignment(Pos.CENTER);
-        h.setAlignment(Pos.CENTER);
-
-        Label l = new Label("Tour de jeu :" + game.getNbTurn());
-
-        VBox jeu = makeGraphicMazes();
-
-        ScrollPane scrollPane = new ScrollPane(jeu);
-        double taille = (game.getHeightMaze()+1.75)*25 -2.5 ;
-        if(taille < 700){
-            scrollPane.setPrefSize(taille, taille);
-        }else{
-            scrollPane.setPrefSize(700, 700);
-        }
-        
-        h.getChildren().add(scrollPane);
-        v.getChildren().addAll(l,h);
-
-        Scene scene = new Scene(v);
-
-        if(game.isMonsterBot() && game.isHunterBot()){
-            
-            scene.setOnKeyTyped(e -> {
-                
-                System.out.println("Touche pressée : " + e.getCode().getChar());
-                // if(e.getCode() == KeyCode.SPACE){
-                    if(game.getTurn().equals(Main.MONSTER)){
-                        ((MonsterStrategy) game.getMonster()).play(game.getShootedCase());
-                    }else if(game.getTurn().equals(Main.HUNTER)){
-                        ((HunterStrategy) game.getHunter()).play();
-                    } 
-                // }
-            });
-        }
-
-        showStage(scene, "partie");
-    }
-
     /** Permet de choisir quel vue afficher, monstre ou hunter
      * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
-    public VBox makeGraphicMazes(){
-        VBox v;
+    public void afficherLabyrinthe(){
         if(game.getTurn().equals(Main.MONSTER)){
-            v = makeGraphicMazesPlayer(game.getMaze());
+            game.getMonsterVue().afficheScene();
         }else{
-            v = makeGraphicMazesPlayer(game.getHunter().getHunterMazes());
+            game.getHunterVue().afficheScene();
         }
-        // showStage(new Scene(v), "jeu, Tour " + game.getNbTurn());
-        return v;
-    }
-
-    /** Permet d'afficher la vue du Joueur qui joue, lavue du Monstre pour le Monstre, la vue du Chasseur pour le Chasseur
-     * @return Une VBox avec une grille de case correspondant à la vue du joueur
-     */
-    public VBox makeGraphicMazesPlayer(Mazes maze){
-        VBox v = new VBox();
-        HBox h;
-        for(int i = 0; i < maze.getHeight(); i++){
-            h = new HBox();
-            for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i), this).showCase());
-                h.setSpacing(0.5);
-            }
-            v.getChildren().add(h);
-            v.setSpacing(0.5);
-        }
-        return v;
     }
     
     /** Permet d'afficher une scene pour le gagnant si il y en as un.
@@ -189,40 +116,40 @@ public class Show implements Observer{
         }
     }
     
-    @Override
-    public void update(Subject subj) {
-        makeGraphicMazes();
-    }
+    // @Override
+    // public void update(Subject subj) {
+    //     makeGraphicMazes();
+    // }
 
-    @Override
-    public void update(Subject subj, Object data) {
-        Coordinate c = (Coordinate) data;
+    // @Override
+    // public void update(Subject subj, Object data) {
+    //     Coordinate c = (Coordinate) data;
         
-        if(subj.equals(game.getMonster())){
-            game.modifyLabyrinthe(c);
-            game.setTurn(Main.HUNTER);
-            if(game.isHunterBot()){
-                game.tourJeu();
-            }else if(game.isMonsterBot()){
-                afficherLabyrinthe();
-            }else{
-                nextTurn();
-            }
-        }else{
-            game.setShootedCase(c);
-            game.setTurn(Main.MONSTER);
-            game.incrementNbTurn();
-            if(!showWin()){
-               if(game.isMonsterBot()){
-                    game.tourJeu();
-                }else if(game.isHunterBot()){
-                    afficherLabyrinthe();
-                }else{
-                    nextTurn();
-                } 
-            }
-        }
-    }
+    //     if(subj.equals(game.getMonster())){
+    //         game.modifyLabyrinthe(c);
+    //         game.setTurn(Main.HUNTER);
+    //         if(game.isHunterBot()){
+    //             game.tourJeu();
+    //         }else if(game.isMonsterBot()){
+    //             afficherLabyrinthe();
+    //         }else{
+    //             nextTurn();
+    //         }
+    //     }else{
+    //         game.setShootedCase(c);
+    //         game.setTurn(Main.MONSTER);
+    //         game.incrementNbTurn();
+    //         if(!showWin()){
+    //            if(game.isMonsterBot()){
+    //                 game.tourJeu();
+    //             }else if(game.isHunterBot()){
+    //                 afficherLabyrinthe();
+    //             }else{
+    //                 nextTurn();
+    //             } 
+    //         }
+    //     }
+    // }
     
     public Main getGame() {
         return game;

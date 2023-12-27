@@ -1,6 +1,9 @@
 package main.Modele;
 
+import main.Vue.PlayerVue;
 import main.Vue.Show;
+import main.Vue.hunterVue;
+import main.Vue.monsterVue;
 import main.map.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
@@ -36,6 +39,9 @@ public class Main{
 
     private double wallProportion = 0.7;
     private double boostProportion = 0.2;
+
+    private monsterVue monsterVue;
+    private hunterVue hunterVue;
 
     /** Cette fonction démarre le programme du jeu
      */
@@ -77,13 +83,16 @@ public class Main{
     public void startGame(){
         nbTurn = 1;
         ShootedCase = null;
-        monster.attach(show);
-        hunter.attach(show);
+
+        monsterVue = new monsterVue(maze, show);
+        hunterVue = new hunterVue(maze, show);
+        monster.attach(monsterVue);
+        hunter.attach(hunterVue);
 
         if(isMonsterBot()){
             tourJeu();
         }else if(isHunterBot()){
-            show.afficherLabyrinthe();
+            monsterVue.afficheScene();;
         }else{
             show.nextTurn(); 
         }
@@ -260,6 +269,16 @@ public class Main{
     public int getHeightMaze() {
         return heightMaze;
     }
+
+    public monsterVue getMonsterVue() {
+        return monsterVue;
+    }
+
+    public hunterVue getHunterVue() {
+        return hunterVue;
+    }
+
+    
 
     
 }

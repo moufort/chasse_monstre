@@ -18,18 +18,20 @@ import main.player.MonsterStrategy;
  * 
  */
 
-public class Case{
+public class Case extends Node{
 
     private Cell cell;
     private PlayerVue playerVue;
+    private Show show;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
      * @param gm un GraphicMazes auquel la case est rattacher
      */
-    public Case(Cell cell, PlayerVue playerVue){
+    public Case(Cell cell, PlayerVue playerVue, Show show){
         this.cell = cell;
         this.playerVue = playerVue;
+        this.show = show;
     }
 
     /**Crée un Node contenant un rectangle de couleur
@@ -113,7 +115,7 @@ public class Case{
         n.setOnMouseClicked(e -> {
             clickCaseAction();
         });
-        return n;
+        return this;
     }
 
     /** Fait joue le Monstre ou je Chasseur lors d'un clique sur une case
