@@ -18,7 +18,7 @@ import main.player.MonsterStrategy;
  * 
  */
 
-public class Case extends Node{
+public class Case{
 
     private Cell cell;
     private PlayerVue playerVue;
@@ -115,7 +115,7 @@ public class Case extends Node{
         n.setOnMouseClicked(e -> {
             clickCaseAction();
         });
-        return this;
+        return n;
     }
 
     /** Fait joue le Monstre ou je Chasseur lors d'un clique sur une case

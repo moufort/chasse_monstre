@@ -84,7 +84,7 @@ public class Main{
         nbTurn = 1;
         ShootedCase = null;
 
-        monsterVue = new monsterVue(maze, show);
+        monsterVue = new monsterVue(maze, show, this);
         hunterVue = new hunterVue(maze, show);
         monster.attach(monsterVue);
         hunter.attach(hunterVue);

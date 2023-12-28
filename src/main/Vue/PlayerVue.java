@@ -1,18 +1,22 @@
 package main.Vue;
 
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import main.Modele.Main;
 import main.java.fr.univlille.iutinfo.utils.Observer;
 import main.java.fr.univlille.iutinfo.utils.Subject;
+import main.map.Coordinate;
 import main.map.Mazes;
 
 public class PlayerVue implements Observer{
 
     protected Show show;
     protected Scene scene;
+    protected Main game;
 
     public PlayerVue(Show show) {
         this.show = show;
@@ -69,6 +73,33 @@ public class PlayerVue implements Observer{
         v.getChildren().addAll(/*l,*/h);
 
         return new Scene(v);
+    }
+
+    public void setGraphicMazeCell(Coordinate coord, Node node){
+        int x = coord.getCol();
+        int y = coord.getRow();
+        System.out.println("CASE AVANT : " + ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().get(x));
+        ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().set(x, node);
+        System.out.println("CASE Apres : " + ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().get(x));
+    }
+
+    // public Case getGraphicMazeCell(Coordinate coord){
+    //     int x = coord.getCol();
+    //     int y = coord.getRow();
+    //     Node cases = ((Node) ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().get(x));
+    //     return (Case) cases;
+    // }
+
+    public VBox getGraphicMaze(){
+        return (VBox) getScrollPane().contentProperty().getValue();
+    }
+
+    public ScrollPane getScrollPane(){
+        return (ScrollPane) ((HBox) getSceneChildren().getChildren().get(0)).getChildren().get(0); 
+    }
+
+    public VBox getSceneChildren(){
+        return ((VBox) scene.getRoot());
     }
 
     @Override
