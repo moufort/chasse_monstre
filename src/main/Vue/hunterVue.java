@@ -16,6 +16,7 @@ public class hunterVue extends PlayerVue{
     }
 
     public void afficheScene(){
+        setLabel();
         show.showStage(scene, "Hunter");
     }
 
@@ -27,7 +28,6 @@ public class hunterVue extends PlayerVue{
 
     @Override
     public void update(Subject subj, Object data) {
-
         //recupere la coordone en donnée
         Coordinate coord = (Coordinate) data;
 

@@ -16,6 +16,7 @@ public class monsterVue extends PlayerVue{
     }
 
     public void afficheScene(){
+        setLabel();
         if(game.getShootedCase() != null){
             Cell cellShootedCase = game.getMaze().getCell(game.getShootedCase());
             Case caseShootedCase = new Case(cellShootedCase, show);

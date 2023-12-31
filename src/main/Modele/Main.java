@@ -89,14 +89,6 @@ public class Main{
         hunterVue = new hunterVue(hunter.getHunterMazes(), show, this);
         monster.attach(monsterVue);
         hunter.attach(hunterVue);
-
-        // if(isMonsterBot()){
-        //     tourJeu();
-        // }else if(isHunterBot()){
-        //     monsterVue.afficheScene();
-        // }else{
-        //     show.nextTurn(); 
-        // }
         prochainTour();
     }
 
@@ -156,19 +148,29 @@ public class Main{
             changeTurn();
             prochainTour();  
         }
-        
     }
 
     public void prochainTour(){
-        if(isHunterBot() && isMonsterBot()){
+        if(isBotTurn()){
             tourJeu();
-        }else if(turn.equals(HUNTER) && isHunterBot()){
-            monsterVue.afficheScene();
-        }else if(turn.equals(MONSTER) && isMonsterBot()){
-            hunterVue.afficheScene();
+        }else if(turn.equals(HUNTER) && isMonsterBot()){
+            show.afficherLabyrinthe();
+        }else if(turn.equals(MONSTER) && isHunterBot()){
+            show.afficherLabyrinthe();
         }else{
             show.nextTurn();
         }
+    }
+
+    public boolean isBotTurn(){
+        if(isHunterBot() && isMonsterBot()){
+            return true;
+        }else if(turn.equals(HUNTER) && isHunterBot()){
+            return true;
+        }else if(turn.equals(MONSTER) && isMonsterBot()){
+            return true;
+        }
+        return false;
     }
     
     /**

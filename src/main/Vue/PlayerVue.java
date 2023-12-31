@@ -29,6 +29,11 @@ public class PlayerVue implements Observer{
      * @param title le titre de la scène à afficher
      */
     public void afficheScene(Scene scene, String title){
+        // if(game.isHunterBot() && game.isHunterBot()){
+        //     scene.setOnKeyPressed(e -> {
+        //         game.tourJeu();
+        //     });
+        // }
         show.showStage(scene, title);
     }
 
@@ -101,6 +106,11 @@ public class PlayerVue implements Observer{
 
     public VBox getSceneChildren(){
         return ((VBox) scene.getRoot());
+    }
+
+    public void setLabel(){
+        Label l = new Label("Tour de jeu :" + game.getNbTurn());
+        getSceneChildren().getChildren().set(0, l);
     }
 
     @Override

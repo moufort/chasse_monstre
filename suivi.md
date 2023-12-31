@@ -7,6 +7,9 @@ Antoine Gaienier :
     - semaine 49 (du 4/12 au 10/12) : refacto de maze / choisir le % de Wall / plusieur chemin dans le maze/ correction bug (sortie pastoujours accessible) / Boost pour le Montre et le Hunter
     - semaine 50 (du 11/12 au 17/12) :
     - semaine 51 (du 18/12 au 24/12) : JavaDoc de main.map et main.player
+    - semaine 52 (du 25/12 au 31/12) :
+    - semaine 01 (du 01/01 au 07/01) :
+    - semaine 02 (du 08/01 au 14/01) :
 
 Quentin Moutte :
 
@@ -17,6 +20,9 @@ Quentin Moutte :
     - semaine 49 (du 4/12 au 10/12) : interactivité du fxml, refactorisation, implementation des ia dans le javafx
     - semaine 50 (du 11/12 au 17/12) : refactorisation, réorganisation des classe affichage ia vs ia réparer
     - semaine 51 (du 18/12 au 24/12) : ajout fenetre pour labyrinthe, limitation taille du labyrinthe à l'écran, touche pour ia contre ia
+    - semaine 52 (du 25/12 au 31/12) : transformation MVC
+    - semaine 01 (du 01/01 au 07/01) :
+    - semaine 02 (du 08/01 au 14/01) :
 
 Victor Singez :
 
@@ -27,6 +33,9 @@ Victor Singez :
     - semaine 49 (du 4/12 au 10/12) : Amélioration de l'affichage des menus du jeu avec modification et amélioration des fichiers Menu.fxml, Parametre.fxml et ChoixJoueur.fxml et ajout affichage si victoire chasseur.
     - semaine 50 (du 11/12 au 17/12) : Modification fichiers fxml pour amélioration des différents menus.
     - semaine 51 (du 18/12 au 24/12) : Modification et amélioration des différents menus du jeu.
+    - semaine 52 (du 25/12 au 31/12) :
+    - semaine 01 (du 01/01 au 07/01) :
+    - semaine 02 (du 08/01 au 14/01) :
 
 Raphael Pladys :
 
@@ -37,6 +46,9 @@ Raphael Pladys :
     - semaine 49 (du 4/12 au 10/12) : IA Hunter finie
     - semaine 50 (du 11/12 au 17/12) : refactorisation et réorganisation des classes
     - semaine 51 (du 18/12 au 24/12) :
+    - semaine 52 (du 25/12 au 31/12) :
+    - semaine 01 (du 01/01 au 07/01) :
+    - semaine 02 (du 08/01 au 14/01) :
 
 
 
