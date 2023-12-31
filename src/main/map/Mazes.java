@@ -31,12 +31,10 @@ public class Mazes extends Subject{
     public Mazes(int width, int height, Double obstaclePercentage, Double boostPercentage) {
         if (width % 2 == 0) {
             this.width = width+1;
-            System.out.println(" largeur paire");
         }
         else this.width = width;
         if (height % 2 == 0) {
             this.height = height+1;
-            System.out.println(" hauteur paire");
         }
         else this.height = height;
         this.listWall = new ArrayList<Coordinate>(width*height);
@@ -166,7 +164,6 @@ public class Mazes extends Subject{
             }
             if (isAccessible(yExit, xExit)){
                 out = true;
-                System.out.println(" c bon");
             }
         }
         while ( !out);

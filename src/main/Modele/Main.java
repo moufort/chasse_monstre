@@ -1,6 +1,9 @@
 package main.Modele;
 
 import main.Vue.Show;
+import main.Vue.hunterVue;
+import main.Vue.monsterVue;
+import main.map.Cell;
 import main.map.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
@@ -17,7 +20,7 @@ public class Main{
     public static final String HUNTER = "Hunter";
 
     private Show show;
-    private Controller controller;
+    private Parametrage controller;
 
     private Monster monster;
     private Hunter hunter;
@@ -26,7 +29,7 @@ public class Main{
     private Coordinate ShootedCase;
 
     private int nbTurn;
-    private String turn = MONSTER;
+    private String turn;
 
     private boolean monsterBot;
     private boolean hunterBot;
@@ -37,12 +40,15 @@ public class Main{
     private double wallProportion = 0.7;
     private double boostProportion = 0.2;
 
+    private monsterVue monsterVue;
+    private hunterVue hunterVue;
+
     /** Cette fonction démarre le programme du jeu
      */
     public void start() throws Exception {
         show = new Show(this);
         
-        controller = new Controller(show, this);
+        controller = new Parametrage(show, this);
         controller.afficherMenu();
     }
 
@@ -77,16 +83,21 @@ public class Main{
     public void startGame(){
         nbTurn = 1;
         ShootedCase = null;
-        monster.attach(show);
-        hunter.attach(show);
+        turn = MONSTER;
 
-        if(isMonsterBot()){
-            tourJeu();
-        }else if(isHunterBot()){
-            show.afficherLabyrinthe();
-        }else{
-            show.nextTurn(); 
-        }
+        monsterVue = new monsterVue(maze, show, this);
+        hunterVue = new hunterVue(hunter.getHunterMazes(), show, this);
+        monster.attach(monsterVue);
+        hunter.attach(hunterVue);
+
+        // if(isMonsterBot()){
+        //     tourJeu();
+        // }else if(isHunterBot()){
+        //     monsterVue.afficheScene();
+        // }else{
+        //     show.nextTurn(); 
+        // }
+        prochainTour();
     }
 
     /** Cette fonction joue un tour de jeu
@@ -94,7 +105,7 @@ public class Main{
      */
     public void tourJeu(){
         if(isHunterBot() && isMonsterBot()){
-            show.afficherLabyrinthe();;
+            show.afficherLabyrinthe();
         }else{
             if(turn.equals(MONSTER)){
                 ((MonsterStrategy) monster).play(ShootedCase);
@@ -108,10 +119,11 @@ public class Main{
     /** Permet de modifier le labyrinthe en fonction du déplacement du monstre
      * @param lastMonsterCoordinate Les coordonées du monstre avant son déplacement
      */
-    public void modifyLabyrinthe(Coordinate lastMonsterCoordinate){
+    public Cell modifyLabyrinthe(Coordinate lastMonsterCoordinate){
         maze.getCell(lastMonsterCoordinate).setInfo(CellInfo.EMPTY);
         maze.getCell(lastMonsterCoordinate).setMonsterTurn(nbTurn);
         maze.getCell(monster.getCoord()).setInfo(CellInfo.MONSTER);
+        return maze.getCell(monster.getCoord());
     }
     
     /** Permet de savoir si un joueur à gagner
@@ -124,7 +136,40 @@ public class Main{
             return MONSTER;
         }
         return "";
-    }    
+    }
+
+    public void changeTurn(){
+        if(turn.equals(HUNTER)){
+            setTurn(MONSTER);
+        }else{
+            setTurn(HUNTER);
+        }
+    }
+
+    public void playTurn(){
+        boolean gagner = false;
+        if(turn.equals(HUNTER)){
+            incrementNbTurn();
+            gagner = show.showWin();
+        }
+        if(!gagner){
+            changeTurn();
+            prochainTour();  
+        }
+        
+    }
+
+    public void prochainTour(){
+        if(isHunterBot() && isMonsterBot()){
+            tourJeu();
+        }else if(turn.equals(HUNTER) && isHunterBot()){
+            monsterVue.afficheScene();
+        }else if(turn.equals(MONSTER) && isMonsterBot()){
+            hunterVue.afficheScene();
+        }else{
+            show.nextTurn();
+        }
+    }
     
     /**
      * Retourne le monstre
@@ -261,5 +306,11 @@ public class Main{
         return heightMaze;
     }
 
-    
+    public monsterVue getMonsterVue() {
+        return monsterVue;
+    }
+
+    public hunterVue getHunterVue() {
+        return hunterVue;
+    }
 }
