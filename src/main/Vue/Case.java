@@ -2,7 +2,6 @@ package main.Vue;
 
 import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -21,16 +20,14 @@ import main.player.MonsterStrategy;
 public class Case{
 
     private Cell cell;
-    private PlayerVue playerVue;
     private Show show;
 
     /** Constructeur de la clase Case
      * @param cell une cell d'un labyrinthe
      * @param gm un GraphicMazes auquel la case est rattacher
      */
-    public Case(Cell cell, PlayerVue playerVue, Show show){
+    public Case(Cell cell, Show show){
         this.cell = cell;
-        this.playerVue = playerVue;
         this.show = show;
     }
 

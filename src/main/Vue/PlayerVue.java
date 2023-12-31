@@ -3,6 +3,7 @@ package main.Vue;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -18,9 +19,9 @@ public class PlayerVue implements Observer{
     protected Scene scene;
     protected Main game;
 
-    public PlayerVue(Show show) {
+    public PlayerVue(Show show, Main game) {
         this.show = show;
-        System.out.println("Ajout de show dans playerVue");
+        this.game = game;
     }
 
     /** Permet d'afficher une scene et un titre à l'écran dans une fenêtre
@@ -40,7 +41,7 @@ public class PlayerVue implements Observer{
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i),this, show).showCase());
+                h.getChildren().add(new Case(maze.getCell(j,i), show).showCase());
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -57,20 +58,20 @@ public class PlayerVue implements Observer{
         v.setAlignment(Pos.CENTER);
         h.setAlignment(Pos.CENTER);
 
-        //Label l = new Label("Tour de jeu :" + game.getNbTurn());
+        Label l = new Label("Tour de jeu :" + game.getNbTurn());
 
         VBox jeu = vbox;
 
         ScrollPane scrollPane = new ScrollPane(jeu);
-        // double taille = (game.getHeightMaze()+1.75)*25 -2.5 ;
-        // if(taille < 700){
-        //     scrollPane.setPrefSize(taille, taille);
-        // }else{
+        double taille = (game.getHeightMaze()+1.75)*25 -2.5 ;
+        if(taille < 700){
+            scrollPane.setPrefSize(taille, taille);
+        }else{
             scrollPane.setPrefSize(700, 700);
-        // }
+        }
         
         h.getChildren().add(scrollPane);
-        v.getChildren().addAll(/*l,*/h);
+        v.getChildren().addAll(l,h);
 
         return new Scene(v);
     }
@@ -78,9 +79,7 @@ public class PlayerVue implements Observer{
     public void setGraphicMazeCell(Coordinate coord, Node node){
         int x = coord.getCol();
         int y = coord.getRow();
-        System.out.println("CASE AVANT : " + ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().get(x));
         ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().set(x, node);
-        System.out.println("CASE Apres : " + ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().get(x));
     }
 
     // public Case getGraphicMazeCell(Coordinate coord){
@@ -95,7 +94,9 @@ public class PlayerVue implements Observer{
     }
 
     public ScrollPane getScrollPane(){
-        return (ScrollPane) ((HBox) getSceneChildren().getChildren().get(0)).getChildren().get(0); 
+        // ScrollPane scroll = (ScrollPane) ((HBox) getSceneChildren().getChildren().get(0)).getChildren().get(0);
+        // System.out.println("Scroll :" scr);
+        return (ScrollPane) ((HBox) getSceneChildren().getChildren().get(1)).getChildren().get(0); 
     }
 
     public VBox getSceneChildren(){

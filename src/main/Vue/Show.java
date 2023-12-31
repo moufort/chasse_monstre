@@ -91,11 +91,13 @@ public class Show{
     public boolean showWin(){
         String win = game.win();
         if(win.equals(Main.MONSTER)){
+            System.out.println("MONSTER WIN");
             try {
                 Charge("../../ressource/fxml/VictoireMonstre.fxml", "Monster Win");
             } catch (IOException e){ e.printStackTrace();}
             return true;
         }else if(win.equals(Main.HUNTER)){
+            System.out.println("HUNTER WIN");
             try {
                 Charge("../../ressource/fxml/VictoireChasseur.fxml", "Hunter Win");
             } catch (IOException e){  e.printStackTrace();}

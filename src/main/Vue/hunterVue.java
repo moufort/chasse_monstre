@@ -1,8 +1,7 @@
 package main.Vue;
 
 import javafx.scene.layout.VBox;
-import javafx.scene.Node;
-import javafx.scene.layout.HBox;
+import main.Modele.Main;
 import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Cell;
 import main.map.Coordinate;
@@ -10,8 +9,8 @@ import main.map.Mazes;
 
 public class hunterVue extends PlayerVue{
 
-    public hunterVue(Mazes maze, Show show) {
-        super(show);
+    public hunterVue(Mazes maze, Show show, Main game) {
+        super(show, game);
         VBox vbox = initialiseMaze(maze);
         this.scene = createScene(vbox);
     }
@@ -28,9 +27,21 @@ public class hunterVue extends PlayerVue{
 
     @Override
     public void update(Subject subj, Object data) {
-        Cell cell = (Cell) data;
-        Node node = new Case(cell, this, show).showCase();
-        Coordinate coord = cell.getCoordinate();
-        ((HBox) ((VBox) scene.getRoot()).getChildren().get(coord.getRow())).getChildren().set(coord.getCol(), node);
+
+        //recupere la coordone en donnée
+        Coordinate coord = (Coordinate) data;
+
+        // recupere la cellule sur laquelle le chasseur vient de tirer
+        Cell cell = game.getMaze().getCell(coord);
+
+        // Crée une nouvelle case avec les info de la cellule
+        Case cases = new Case(cell, show);
+
+        // Modifie les case dans la vue
+        setGraphicMazeCell(coord, cases.showCase());
+
+        game.setShootedCase(coord);
+
+        game.playTurn();
     }
 }

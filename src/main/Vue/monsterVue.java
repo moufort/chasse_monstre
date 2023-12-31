@@ -1,8 +1,5 @@
 package main.Vue;
 
-import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import main.Modele.Main;
 import main.java.fr.univlille.iutinfo.utils.Subject;
@@ -13,13 +10,17 @@ import main.map.Mazes;
 public class monsterVue extends PlayerVue{
 
     public monsterVue(Mazes maze, Show show, Main game) {
-        super(show);
+        super(show, game);
         VBox vbox = initialiseMaze(maze);
         this.scene = createScene(vbox);
-        this.game = game;
     }
 
     public void afficheScene(){
+        if(game.getShootedCase() != null){
+            Cell cellShootedCase = game.getMaze().getCell(game.getShootedCase());
+            Case caseShootedCase = new Case(cellShootedCase, show);
+            setGraphicMazeCell(game.getShootedCase(), caseShootedCase.showCase());
+        }
         show.showStage(scene, "Monster");
     }
 
@@ -31,23 +32,23 @@ public class monsterVue extends PlayerVue{
 
     @Override
     public void update(Subject subj, Object data) {
+        //recupere la coordone en donnée
         Coordinate coord = (Coordinate) data;
 
+        // recupere la cellule ou se trouvait le monstre avant déplacement
         Cell cell = game.getMaze().getCell(coord);
+        // recupere la cellule ou se trouve le monstre
+        Cell cellMonster = game.modifyLabyrinthe(coord);
+        
+        // Crée une nouvelle case avec les info de la premiere cellule
+        Case cases = new Case(cell, show);
+         // Crée une nouvelle case avec les info de la seconde cellule
+        Case cases2 = new Case(cellMonster, show);
 
-        Case cases = new Case(cell, this, show);
-
+        // Modifie les case dans la vue
         setGraphicMazeCell(coord, cases.showCase());
+        setGraphicMazeCell(cellMonster.getCoordinate(), cases2.showCase());
 
-        // Case case2 = (Case) hbox.getChildren().get(0);
-
-        // Case case = (Case) hbox.getChildren().get(coord.getCol()); // Probleme DE HBox, recuperer correctement une case sachant que il y a une vBox, avec des HBox, avec des Cellules dans chaques HBox        Node node = new Case(cell, this, show).showCase();
-        // Coordinate coord = cell.getCoordinate();
-        // ((HBox) ((VBox) scene.getRoot()).getChildren().get(coord.getRow())).getChildren().set(coord.getCol(), cases.showCase());
-
-
-        show.nextTurn();
+        game.playTurn();
     }
-
-    //Faire en sorte que la boucle de jeu tourne apres le Update    
 }
