@@ -118,41 +118,6 @@ public class Show{
         }
     }
     
-    // @Override
-    // public void update(Subject subj) {
-    //     makeGraphicMazes();
-    // }
-
-    // @Override
-    // public void update(Subject subj, Object data) {
-    //     Coordinate c = (Coordinate) data;
-        
-    //     if(subj.equals(game.getMonster())){
-    //         game.modifyLabyrinthe(c);
-    //         game.setTurn(Main.HUNTER);
-    //         if(game.isHunterBot()){
-    //             game.tourJeu();
-    //         }else if(game.isMonsterBot()){
-    //             afficherLabyrinthe();
-    //         }else{
-    //             nextTurn();
-    //         }
-    //     }else{
-    //         game.setShootedCase(c);
-    //         game.setTurn(Main.MONSTER);
-    //         game.incrementNbTurn();
-    //         if(!showWin()){
-    //            if(game.isMonsterBot()){
-    //                 game.tourJeu();
-    //             }else if(game.isHunterBot()){
-    //                 afficherLabyrinthe();
-    //             }else{
-    //                 nextTurn();
-    //             } 
-    //         }
-    //     }
-    // }
-    
     public Main getGame() {
         return game;
     }

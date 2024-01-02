@@ -3,6 +3,10 @@ package main.Modele;
 import main.Vue.Show;
 import main.Vue.hunterVue;
 import main.Vue.monsterVue;
+import main.Vue.TurnStrategy.IAcIAStrategy;
+import main.Vue.TurnStrategy.JcIAStrategy;
+import main.Vue.TurnStrategy.JcJStrategie;
+import main.Vue.TurnStrategy.TurnStrategy;
 import main.map.Cell;
 import main.map.CellInfo;
 import main.map.Coordinate;
@@ -43,6 +47,8 @@ public class Main{
     private monsterVue monsterVue;
     private hunterVue hunterVue;
 
+    private TurnStrategy turnStrategy;
+
     /** Cette fonction démarre le programme du jeu
      */
     public void start() throws Exception {
@@ -74,8 +80,21 @@ public class Main{
            hunter = new HunterStrategy(maze);
         }else{
             hunter = new Hunter(maze);
-        }        
+        }
+
+        initializeTurnStrategy(mBot, hBot);
+
         startGame();
+    }
+
+    private void initializeTurnStrategy(boolean mBot, boolean hBot) {
+        if(mBot && hBot){
+            turnStrategy = new IAcIAStrategy(this);
+        }else if(!mBot && !hBot){
+            turnStrategy = new JcJStrategie(this);
+        }else{
+            turnStrategy = new JcIAStrategy(this, mBot);
+        }
     }
 
     /** Cette fonction initialise le Jeu
@@ -89,22 +108,7 @@ public class Main{
         hunterVue = new hunterVue(hunter.getHunterMazes(), show, this);
         monster.attach(monsterVue);
         hunter.attach(hunterVue);
-        prochainTour();
-    }
-
-    /** Cette fonction joue un tour de jeu
-     * @param player Le joueur qui doit jouer
-     */
-    public void tourJeu(){
-        if(isHunterBot() && isMonsterBot()){
-            show.afficherLabyrinthe();
-        }else{
-            if(turn.equals(MONSTER)){
-                ((MonsterStrategy) monster).play(ShootedCase);
-            }else if(turn.equals(HUNTER)){
-                ((HunterStrategy) hunter).play();
-            } 
-        }
+        turnStrategy.jouerTour(); 
     }
 
     
@@ -146,31 +150,8 @@ public class Main{
         }
         if(!gagner){
             changeTurn();
-            prochainTour();  
+            turnStrategy.jouerTour(); 
         }
-    }
-
-    public void prochainTour(){
-        if(isBotTurn()){
-            tourJeu();
-        }else if(turn.equals(HUNTER) && isMonsterBot()){
-            show.afficherLabyrinthe();
-        }else if(turn.equals(MONSTER) && isHunterBot()){
-            show.afficherLabyrinthe();
-        }else{
-            show.nextTurn();
-        }
-    }
-
-    public boolean isBotTurn(){
-        if(isHunterBot() && isMonsterBot()){
-            return true;
-        }else if(turn.equals(HUNTER) && isHunterBot()){
-            return true;
-        }else if(turn.equals(MONSTER) && isMonsterBot()){
-            return true;
-        }
-        return false;
     }
     
     /**

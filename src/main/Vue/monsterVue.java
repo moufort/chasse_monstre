@@ -2,12 +2,13 @@ package main.Vue;
 
 import javafx.scene.layout.VBox;
 import main.Modele.Main;
+import main.java.fr.univlille.iutinfo.utils.Observer;
 import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Cell;
 import main.map.Coordinate;
 import main.map.Mazes;
 
-public class monsterVue extends PlayerVue{
+public class monsterVue extends PlayerVue implements Observer{
 
     public monsterVue(Mazes maze, Show show, Main game) {
         super(show, game);
@@ -49,6 +50,14 @@ public class monsterVue extends PlayerVue{
         // Modifie les case dans la vue
         setGraphicMazeCell(coord, cases.showCase());
         setGraphicMazeCell(cellMonster.getCoordinate(), cases2.showCase());
+
+        if(game.getShootedCase() != null){
+            Coordinate oldShootedCase = game.getShootedCase();
+            game.setShootedCase(null);
+            Cell cellShootedCase = game.getMaze().getCell(oldShootedCase);
+            Case caseShootedCase = new Case(cellShootedCase, show);
+            setGraphicMazeCell(oldShootedCase, caseShootedCase.showCase());
+        }
 
         game.playTurn();
     }

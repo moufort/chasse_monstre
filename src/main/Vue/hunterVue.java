@@ -2,12 +2,13 @@ package main.Vue;
 
 import javafx.scene.layout.VBox;
 import main.Modele.Main;
+import main.java.fr.univlille.iutinfo.utils.Observer;
 import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Cell;
 import main.map.Coordinate;
 import main.map.Mazes;
 
-public class hunterVue extends PlayerVue{
+public class hunterVue extends PlayerVue implements Observer{
 
     public hunterVue(Mazes maze, Show show, Main game) {
         super(show, game);

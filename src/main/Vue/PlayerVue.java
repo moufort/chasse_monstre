@@ -13,7 +13,7 @@ import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Coordinate;
 import main.map.Mazes;
 
-public class PlayerVue implements Observer{
+public class PlayerVue{
 
     protected Show show;
     protected Scene scene;
@@ -111,17 +111,5 @@ public class PlayerVue implements Observer{
     public void setLabel(){
         Label l = new Label("Tour de jeu :" + game.getNbTurn());
         getSceneChildren().getChildren().set(0, l);
-    }
-
-    @Override
-    public void update(Subject subj) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
-    }
-
-    @Override
-    public void update(Subject subj, Object data) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 }
