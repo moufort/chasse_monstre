@@ -48,7 +48,7 @@ public class monsterVue extends PlayerVue{
 
         // Modifie les case dans la vue
         setGraphicMazeCell(coord, cases.showCase());
-        setGraphicMazeCell(cellMonster.getCoordinate(), cases2.showCase());
+        setGraphicMazeCell(cellMonster.getCoord(), cases2.showCase());
 
         game.playTurn();
     }

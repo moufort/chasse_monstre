@@ -1,9 +1,11 @@
 package main.map;
 
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
+
 /**
  * Classe qui représente une cellule du labyrinth
  */
-public class Cell {
+public class Cell implements ICellEvent {
 
     private CellInfo info;
     private int monsterTurn;
@@ -33,7 +35,7 @@ public class Cell {
      * Retourne la coordonnée de la cellule
      * @return Coordinate
      */
-    public Coordinate getCoordinate() {
+    public Coordinate getCoord() {
         return coordinate;
     }
 
@@ -41,9 +43,24 @@ public class Cell {
      * Retourne le tour du monstre
      * @return
      */
-    public int getMonsterTurn() {
+    public int getTurn() {
         return monsterTurn;
     }
+
+
+
+
+
+
+
+/// Ce qui est en dessous doit être modifié car inutilisable
+
+
+
+
+
+
+
 
     /**
      * Modifie le tour du monstre

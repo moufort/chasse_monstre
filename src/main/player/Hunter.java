@@ -49,7 +49,7 @@ public class Hunter extends Player {
             if (m.getCell(coord).getState().equals(CellInfo.EXIT)) hunterMazes.getCell(coord).setInfo(CellInfo.WALL);
             else hunterMazes.getCell(coord).setInfo(m.getCell(coord).getState());
 
-            hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getMonsterTurn());
+            hunterMazes.getCell(coord).setMonsterTurn(m.getCell(coord).getTurn());
             shootBoost(coord);
 
             updateBestMonsterTurn(coord);
@@ -99,7 +99,7 @@ public class Hunter extends Player {
                 break;
         }
 
-        hunterMazes.getCell(c).setMonsterTurn(m.getCell(c).getMonsterTurn());
+        hunterMazes.getCell(c).setMonsterTurn(m.getCell(c).getTurn());
         updateBestMonsterTurn(c);
     }
 
@@ -116,7 +116,7 @@ public class Hunter extends Player {
     }
 
     private void updateBestMonsterTurn(Coordinate coord) {
-        if (this.hunterMazes.getCell(coord).getMonsterTurn() > this.bestMonsterTurn.getMonsterTurn()) {
+        if (this.hunterMazes.getCell(coord).getTurn() > this.bestMonsterTurn.getTurn()) {
             this.bestMonsterTurn = this.hunterMazes.getCell(coord);
         }
     }

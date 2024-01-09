@@ -17,9 +17,9 @@ public class HunterStrategy extends Hunter{
     public Coordinate play() {
         Coordinate res;
         int range = 0;
-        if (getBestCell().getMonsterTurn() != 0) range = getTurn() - getBestCell().getMonsterTurn();
+        if (getBestCell().getTurn() != 0) range = getTurn() - getBestCell().getTurn();
         if (range == 0) res = randomPick();
-        else res = randomPick(coordInRange(getBestCell().getCoordinate(), range));
+        else res = randomPick(coordInRange(getBestCell().getCoord(), range));
         shoot(res);
         return res;
     }

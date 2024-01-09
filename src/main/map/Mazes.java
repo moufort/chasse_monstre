@@ -3,6 +3,8 @@ package main.map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.java.fr.univlille.iutinfo.utils.Subject;
 
 
@@ -313,7 +315,7 @@ public class Mazes extends Subject{
             for (int j = 0; j < width ; j++) {
                 Cell c = maze[i][j];
                 if (c.getState() == CellInfo.MONSTER) {
-                    return res = c.getCoordinate();
+                    return res = c.getCoord();
                 }
             }
         }          
