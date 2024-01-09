@@ -73,7 +73,7 @@
                   <Insets right="-30.0" />
                </padding>
             </Label>
-            <ColorPicker fx:id="emptyColor1" layoutX="407.0" layoutY="223.0" prefHeight="27.0" prefWidth="165.0">
+            <ColorPicker fx:id="monsterColor" layoutX="407.0" layoutY="223.0" prefHeight="27.0" prefWidth="165.0">
                <value>
                   <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
                </value>
@@ -83,7 +83,7 @@
                   <Insets right="-30.0" />
                </padding>
             </Label>
-            <ColorPicker fx:id="emptyColor11" layoutX="406.0" layoutY="260.0" prefHeight="27.0" prefWidth="167.0">
+            <ColorPicker fx:id="hunterColor" layoutX="406.0" layoutY="260.0" prefHeight="27.0" prefWidth="167.0">
                <value>
                   <Color red="1.0" />
                </value>
@@ -93,7 +93,7 @@
                   <Insets right="-30.0" />
                </padding>
             </Label>
-            <ColorPicker fx:id="emptyColor111" layoutX="406.0" layoutY="298.0" prefHeight="27.0" prefWidth="167.0">
+            <ColorPicker fx:id="exitColor" layoutX="406.0" layoutY="298.0" prefHeight="27.0" prefWidth="167.0">
                <value>
                   <Color red="0.6784313917160034" green="0.8470588326454163" blue="0.9019607901573181" />
                </value>
