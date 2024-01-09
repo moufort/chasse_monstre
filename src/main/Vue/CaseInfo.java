@@ -1,7 +1,7 @@
 package main.Vue;
 
 import javafx.scene.paint.Color;
-import main.map.CellInfo;
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 public enum CaseInfo {
     WALL(CellInfo.WALL, Color.GREY, null),

@@ -96,8 +96,8 @@ public class Case{
         }else{
             for(CaseInfo c : CaseInfo.values()){
                 if(c.getCellInfo().equals(cell.getState())){
-                    if(c.equals(CaseInfo.EMPTY) && cell.getMonsterTurn() > 0){
-                        n = showStackPaneNode(CaseInfo.EMPTY.getColor(), "" + cell.getMonsterTurn());
+                    if(c.equals(CaseInfo.EMPTY) && cell.getTurn() > 0){
+                        n = showStackPaneNode(CaseInfo.EMPTY.getColor(), "" + cell.getTurn());
                     }else{
                        n = showStackPaneNode(c.getColor(), c.getTitle()); 
                     }
@@ -105,7 +105,7 @@ public class Case{
             } 
         }
 
-        if(cell.getCoordinate().equals(show.getGame().getShootedCase()) && show.getGame().getTurn().equals(Main.MONSTER)){
+        if(cell.getCoord().equals(show.getGame().getShootedCase()) && show.getGame().getTurn().equals(Main.MONSTER)){
             n = showShootedCase(n);
         }
         
@@ -124,10 +124,10 @@ public class Case{
             if(show.getGame().isMonsterBot()){
                 ((MonsterStrategy) show.getGame().getMonster()).play(show.getGame().getShootedCase());
             }else{
-                show.getGame().getMonster().isValidMove(this.cell.getCoordinate());
+                show.getGame().getMonster().isValidMove(this.cell.getCoord());
             }
         }else{
-            c = this.cell.getCoordinate();
+            c = this.cell.getCoord();
             if(show.getGame().isHunterBot()){
                 ((HunterStrategy) show.getGame().getHunter()).play();
             }else{

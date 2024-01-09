@@ -4,7 +4,8 @@
             "lib/javafx/*.jar",
             "lib/javafx-sdk-17.0.9/lib/s*.jar",
             "test-lib\\**\\*.jar",
-            "test-lib/**/*.jar"
+            "test-lib/**/*.jar",
+            "lib/cam-player-api-base.jar"
         ],
         "exclude": [
             "lib/javafx/javafx-swt.jar"
