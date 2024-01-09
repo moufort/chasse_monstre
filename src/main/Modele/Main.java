@@ -8,7 +8,7 @@ import main.Vue.TurnStrategy.JcIAStrategy;
 import main.Vue.TurnStrategy.JcJStrategie;
 import main.Vue.TurnStrategy.TurnStrategy;
 import main.map.Cell;
-import main.map.CellInfo;
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
 import main.player.*;
@@ -126,7 +126,7 @@ public class Main{
      * @return Un String correspondant au gagnant, "Monster" pour le monstre, "Hunter" pour le chasseur.
      */
     public String win(){
-        if (maze.getCell(ShootedCase).getCoordinate().equals(maze.MonsterPose())){
+        if (maze.getCell(ShootedCase).getCoord().equals(maze.MonsterPose())){
             return HUNTER;
         }else if(maze.MonsterPose().equals(maze.getExit())){
             return MONSTER;
