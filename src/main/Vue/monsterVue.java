@@ -51,6 +51,7 @@ public class monsterVue extends PlayerVue implements Observer{
         setGraphicMazeCell(coord, cases.showCase());
         setGraphicMazeCell(cellMonster.getCoordinate(), cases2.showCase());
 
+        // remplace l'ancienne case shootée par la case normale.
         if(game.getShootedCase() != null){
             Coordinate oldShootedCase = game.getShootedCase();
             game.setShootedCase(null);
