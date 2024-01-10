@@ -11,8 +11,8 @@ public class Coordinate implements ICoordinate {
 
     /**
      * Constructor de la clase Coordinate
-     * @param row
-     * @param col
+     * @param row (l'indice de la ligne)
+     * @param col (l'indice de la colonne)
      */
     public Coordinate(int row, int col) {
         this.row = row;

@@ -1,0 +1,4 @@
+.root {
+    -fx-background-image:url('./ImageDeFondMenu.png');
+    -fx-background-size:cover;
+}
