@@ -8,10 +8,18 @@ import main.Vue.TurnStrategy.JcIAStrategy;
 import main.Vue.TurnStrategy.JcJStrategie;
 import main.Vue.TurnStrategy.TurnStrategy;
 import main.map.Cell;
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
-import main.player.*;
+// import main.player.*;
+
+import main.player.playerRework.Hunter;
+// import main.player.playerRework.Monster;
+
+// import main.player.Hunter;
+import main.player.Monster;
+import main.player.MonsterStrategy;
 
 /*
  * 
@@ -71,7 +79,8 @@ public class Main{
         hunterBot = hBot;
 
         if(mBot){
-           monster = new MonsterStrategy(maze.MonsterPose(), maze);
+            monster = new MonsterStrategy(maze.MonsterPose(), maze);
+            // monster = new Monster( (ICellEvent) maze.getCell(maze.MonsterPose()), (ICellEvent) maze.getCell(maze.getExit()), new boolean[maze.getHeight()][maze.getWidth()]);
         }else{
             monster = new Monster(maze.MonsterPose(), maze);
         }
@@ -79,7 +88,7 @@ public class Main{
         if(hBot){
            hunter = new HunterStrategy(maze);
         }else{
-            hunter = new Hunter(maze);
+            // hunter = new Hunter(maze);
         }
 
         initializeTurnStrategy(mBot, hBot);
@@ -126,9 +135,10 @@ public class Main{
      * @return Un String correspondant au gagnant, "Monster" pour le monstre, "Hunter" pour le chasseur.
      */
     public String win(){
-        if (maze.getCell(ShootedCase).getCoord().equals(maze.MonsterPose())){
+        Coordinate m = monster.getCoord();
+        if (m.getCol() == maze.getCell(ShootedCase).getCoord().getCol() && m.getRow() == maze.getCell(ShootedCase).getCoord().getRow()){
             return HUNTER;
-        }else if(maze.MonsterPose().equals(maze.getExit())){
+        }else if(m.getCol() == maze.getExit().getCol() && m.getRow() == maze.getExit().getRow()){
             return MONSTER;
         }
         return "";

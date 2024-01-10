@@ -20,9 +20,7 @@ public class monsterVue extends PlayerVue implements Observer{
         setLabel();
         
         if(game.getShootedCase() != null){
-            System.out.println("" + game.getShootedCase().getCol() + " " +game.getShootedCase().getRow());
             Cell cellShootedCase = game.getMaze().getCell(game.getShootedCase());
-            System.out.println("" + cellShootedCase.getCoord().getCol() + " y :" + cellShootedCase.getCoord().getRow());
             Case caseShootedCase = new Case(cellShootedCase, show);
             setGraphicMazeCell(game.getShootedCase(), caseShootedCase.showCase(true));
         }
