@@ -7,9 +7,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import main.Modele.Main;
 import main.map.Cell;
-import main.map.Coordinate;
-import main.player.HunterStrategy;
-import main.player.MonsterStrategy;
 
 /*
  * 
@@ -107,7 +104,6 @@ public class Case{
 
         if(shooted){
             n = showShootedCase(n);
-            System.out.println("Shooted case");
         }
         
         n.setOnMouseClicked(e -> {
@@ -120,19 +116,17 @@ public class Case{
      * @param e un MouseEvent d'un clique sur la case
      */
     public void clickCaseAction(){
-        Coordinate c;
         if(show.getGame().getTurn().equals(Main.MONSTER)){
             if(show.getGame().isMonsterBot()){
-                ((MonsterStrategy) show.getGame().getMonster()).play(show.getGame().getShootedCase());
+                show.getGame().getMonster().play();
             }else{
-                show.getGame().getMonster().isValidMove(this.cell.getCoord());
+                // show.getGame().getMonster().isValidMove(this.cell.getCoord());
             }
         }else{
-            c = this.cell.getCoord();
             if(show.getGame().isHunterBot()){
                 show.getGame().getHunter().play();
             }else{
-                show.getGame().getHunter().shoot(c);
+                show.getGame().getHunter().update(cell);
             }
         }
     }

@@ -18,6 +18,7 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
 
     @Override
     public void initialize(boolean[][] arg0) {
+        this.marques = new Boolean[arg0.length][arg0[0].length];
         this.maze = arg0;
     }
     
@@ -33,7 +34,6 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
     
     public ICoordinate play() {
         if (coord == null) return null;
-
         ///On continue notre chemin s'il est toujours valide
         if (!shootInvalidPath() && !path.isEmpty()) {
             index++;
@@ -51,6 +51,7 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
             setCoord(nextNeighboor(this.coord));
             return nextNeighboor(this.coord);
         }
+        
         setCoord(path.get(index));
         return path.get(index);
     }

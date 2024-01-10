@@ -1,9 +1,7 @@
 package main.player.playerRework;
 
 import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
-import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import main.map.Boost;
 import main.map.Cell;
 import main.map.Coordinate;
@@ -34,6 +32,13 @@ public class HunterStrategy extends Strategy implements IHunterStrategy {
     public Mazes getHunterMazes() {
         return hunterMazes;
     }
+
+    // public ICoordinate play(ICellEvent cellEvent) {
+    //     if(shoot((Coordinate)cellEvent.getCoord())){
+    //         return cellEvent.getCoord();
+    //     }
+    //     return null;
+    // }
 
     /**
      * Permet au chasseur d'effectuer un tir sur une cellule/case du labyrinthe.

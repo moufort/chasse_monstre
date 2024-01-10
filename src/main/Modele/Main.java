@@ -15,11 +15,11 @@ import main.map.Mazes;
 // import main.player.*;
 
 import main.player.playerRework.Hunter;
-// import main.player.playerRework.Monster;
+import main.player.playerRework.Monster;
 
 // import main.player.Hunter;
-import main.player.Monster;
-import main.player.MonsterStrategy;
+// import main.player.Monster;
+// import main.player.MonsterStrategy;
 
 /*
  * 
@@ -79,16 +79,16 @@ public class Main{
         hunterBot = hBot;
 
         if(mBot){
-            monster = new MonsterStrategy(maze.MonsterPose(), maze);
-            // monster = new Monster( (ICellEvent) maze.getCell(maze.MonsterPose()), (ICellEvent) maze.getCell(maze.getExit()), new boolean[maze.getHeight()][maze.getWidth()]);
+            // monster = new MonsterStrategy(maze.MonsterPose(), maze);
+            monster = new Monster((ICellEvent) maze.getCell(maze.MonsterPose()), (ICellEvent) maze.getCell(maze.getExit()), toMonsterTab(maze));
         }else{
-            monster = new Monster(maze.MonsterPose(), maze);
+            // monster = new Monster(maze.MonsterPose(), maze);
         }
 
         if(hBot){
-           hunter = new HunterStrategy(maze);
+            hunter = new Hunter(maze.getHeight(), maze.getWidth());
         }else{
-            // hunter = new Hunter(maze);
+            hunter = new Hunter(maze);
         }
 
         initializeTurnStrategy(mBot, hBot);
@@ -114,7 +114,7 @@ public class Main{
         turn = MONSTER;
 
         monsterVue = new monsterVue(maze, show, this);
-        hunterVue = new hunterVue(hunter.getHunterMazes(), show, this);
+        hunterVue = new hunterVue(new Mazes(widhtMaze, heightMaze, null), show, this);
         monster.attach(monsterVue);
         hunter.attach(hunterVue);
         turnStrategy.jouerTour(); 
@@ -162,6 +162,22 @@ public class Main{
             changeTurn();
             turnStrategy.jouerTour(); 
         }
+    }
+
+    /**Converti un tableau de Cell en tableau de boolean
+     * @param maze le Mazes à convertir
+     * @return un tableau de boolean à 2 dimenssions où true correspond à WALL et false correspond à EMPTY
+     */
+    public boolean[][] toMonsterTab(Mazes maze) {
+        boolean[][] res = new boolean[maze.getHeight()][maze.getWidth()];
+        for (int i = 0; i < maze.getWidth() ; i++) {
+            for (int j = 0; j < maze.getHeight() ; j++) {
+                if (maze.getCell(i, j).getState().equals(CellInfo.WALL)) {
+                    res[j][i] = true;
+                } else res[j][i] = false;
+            }
+        }
+        return res;
     }
     
     /**

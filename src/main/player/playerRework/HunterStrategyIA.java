@@ -8,11 +8,12 @@ import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import main.map.Cell;
 import main.map.Coordinate;
 
 public class HunterStrategyIA extends Strategy implements IHunterStrategy {
     protected ICellEvent[][] maze;
-    protected ICellEvent bestCell;
+    protected ICellEvent bestCell = new Cell(new Coordinate(0, 0));
     protected int height;
     protected int width;
     protected int turn = 0;
@@ -26,6 +27,7 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
 
     @Override
     public void update(ICellEvent arg0) {
+        System.
         setCell(arg0);
         updateBestCell(arg0);
     }

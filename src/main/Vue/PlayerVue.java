@@ -8,8 +8,6 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import main.Modele.Main;
-import main.java.fr.univlille.iutinfo.utils.Observer;
-import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Coordinate;
 import main.map.Mazes;
 

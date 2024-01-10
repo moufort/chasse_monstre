@@ -1,6 +1,5 @@
 package main.Vue;
 
-import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.layout.VBox;
 import main.Modele.Main;
@@ -47,8 +46,6 @@ public class hunterVue extends PlayerVue implements Observer{
 
         // Modifie les case dans la vue
         setGraphicMazeCell(coord, cases.showCase(false));
-
-        if(game.getMaze().getCell(coord).getBoost() != null) System.out.println(game.getMaze().getCell(coord).getBoost().toString());
 
         if(game.getMaze().getCell(coord).getBoost() == Boost.FLASH) changeBoostScene(coord);
 

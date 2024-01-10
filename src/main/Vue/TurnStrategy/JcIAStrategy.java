@@ -1,8 +1,6 @@
 package main.Vue.TurnStrategy;
 
 import main.Modele.Main;
-import main.player.HunterStrategy;
-import main.player.MonsterStrategy;
 
 public class JcIAStrategy implements TurnStrategy {
 
@@ -23,9 +21,9 @@ public class JcIAStrategy implements TurnStrategy {
     public void jouerTour() {
         if(isBotTurn()){
             if(bot.equals(Main.MONSTER)){
-                ((MonsterStrategy) game.getMonster()).play(game.getShootedCase());
+                game.getMonster().play();
             }else{
-                ((HunterStrategy) game.getHunter()).play();
+                game.getHunter().play();
             }
         }else{ 
             game.getShow().afficherLabyrinthe();
