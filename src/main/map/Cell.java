@@ -55,13 +55,6 @@ public class Cell implements ICellEvent {
 
 /// Ce qui est en dessous doit être modifié car inutilisable
 
-
-
-
-
-
-
-
     /**
      * Modifie le tour du monstre
      * @param monsterTurn

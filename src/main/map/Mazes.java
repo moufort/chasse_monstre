@@ -15,7 +15,7 @@ public class Mazes extends Subject{
     private int width;
     private int height;
     private Cell[][] maze;
-    private List<Coordinate> listWall;
+    protected List<Coordinate> listWall;
     private List<Coordinate> ListEmptyCell;
     private Random random;
     private Coordinate entry;
@@ -360,15 +360,6 @@ public class Mazes extends Subject{
     public  Cell[][] getMaze(){
         return this.maze;
     }
-    
-    /**
-     * retourne la liste des murs du labyrinthe
-     * @return la liste des murs du labyrinthe
-     */
-    public List<Coordinate> getListWall() {
-        return listWall;
-    }
-
     /**
      * retoure le pourcentage de murs après génération du labyrinthe
      * @return
