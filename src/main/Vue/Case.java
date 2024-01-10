@@ -130,7 +130,7 @@ public class Case{
         }else{
             c = this.cell.getCoord();
             if(show.getGame().isHunterBot()){
-                ((HunterStrategy) show.getGame().getHunter()).play();
+                show.getGame().getHunter().play();
             }else{
                 show.getGame().getHunter().shoot(c);
             }

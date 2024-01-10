@@ -19,8 +19,8 @@ public class Hunter {
         strat.initialize(row, col);
     }
     public Hunter(Mazes maze) {
-        this.strat = new HunterStrategy( maze);
-        strat.initialize(maze);
+        this.strat = new HunterStrategy(maze);
+        // strat.initialize(maze);
     }
 
     public ICoordinate play() {
