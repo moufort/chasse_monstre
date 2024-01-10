@@ -8,7 +8,6 @@ public class IAcIAStrategy implements TurnStrategy {
 
     public IAcIAStrategy(Main game) {
         this.game = game;
-        System.out.println("IA C IA");
     }
 
     @Override

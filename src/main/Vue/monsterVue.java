@@ -18,10 +18,13 @@ public class monsterVue extends PlayerVue implements Observer{
 
     public void afficheScene(){
         setLabel();
+        
         if(game.getShootedCase() != null){
+            System.out.println("" + game.getShootedCase().getCol() + " " +game.getShootedCase().getRow());
             Cell cellShootedCase = game.getMaze().getCell(game.getShootedCase());
+            System.out.println("" + cellShootedCase.getCoord().getCol() + " y :" + cellShootedCase.getCoord().getRow());
             Case caseShootedCase = new Case(cellShootedCase, show);
-            setGraphicMazeCell(game.getShootedCase(), caseShootedCase.showCase());
+            setGraphicMazeCell(game.getShootedCase(), caseShootedCase.showCase(true));
         }
         show.showStage(scene, "Monster");
     }
@@ -48,8 +51,8 @@ public class monsterVue extends PlayerVue implements Observer{
         Case cases2 = new Case(cellMonster, show);
 
         // Modifie les case dans la vue
-        setGraphicMazeCell(coord, cases.showCase());
-        setGraphicMazeCell(cellMonster.getCoord(), cases2.showCase());
+        setGraphicMazeCell(coord, cases.showCase(false));
+        setGraphicMazeCell(cellMonster.getCoord(), cases2.showCase(false));
 
         // remplace l'ancienne case shootée par la case normale.
         if(game.getShootedCase() != null){
@@ -57,7 +60,7 @@ public class monsterVue extends PlayerVue implements Observer{
             game.setShootedCase(null);
             Cell cellShootedCase = game.getMaze().getCell(oldShootedCase);
             Case caseShootedCase = new Case(cellShootedCase, show);
-            setGraphicMazeCell(oldShootedCase, caseShootedCase.showCase());
+            setGraphicMazeCell(oldShootedCase, caseShootedCase.showCase(false));
         }
 
         game.playTurn();
