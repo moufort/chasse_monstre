@@ -88,7 +88,7 @@ public class Case{
     /** Permet de retourner une case cliquable à partir des info de la cellule
      * @return Un Node, correspondant a la case pour l'utiliser dans des HBox
      */
-    public Node showCase(){
+    public Node showCase(boolean shooted){
         Node n = null;
 
         if(cell == null || cell.getState() == null){
@@ -105,8 +105,9 @@ public class Case{
             } 
         }
 
-        if(cell.getCoord().equals(show.getGame().getShootedCase()) && show.getGame().getTurn().equals(Main.MONSTER)){
+        if(shooted){
             n = showShootedCase(n);
+            System.out.println("Shooted case");
         }
         
         n.setOnMouseClicked(e -> {

@@ -3,7 +3,7 @@ package test;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 import main.map.Cell;
-import main.map.CellInfo;
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.map.Coordinate;
 
 public class CellTest {
@@ -19,7 +19,7 @@ public class CellTest {
         Cell cell = new Cell(new Coordinate(0, 0));
         assertTrue(cell.getState() == CellInfo.EMPTY);
     }
-    // test si la cellule est n'est  plus vide après avoir utiliser la méthode setInfo
+    // test si la cellule n'est plus vide après avoir utiliser la méthode setInfo
     @Test
     public void test_setInfo(){
         Cell cell = new Cell(new Coordinate(0, 0));

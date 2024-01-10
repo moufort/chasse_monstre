@@ -1,6 +1,6 @@
 package main.player;
 
-import main.map.CellInfo;
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
 import main.map.Voisin;

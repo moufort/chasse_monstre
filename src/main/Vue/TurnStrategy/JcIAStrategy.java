@@ -17,8 +17,6 @@ public class JcIAStrategy implements TurnStrategy {
         }else {
             this.bot = Main.HUNTER;
         }
-        
-        System.out.println("J C IA");
     }
 
     @Override

@@ -39,7 +39,7 @@ public class hunterVue extends PlayerVue implements Observer{
         Case cases = new Case(cell, show);
 
         // Modifie les case dans la vue
-        setGraphicMazeCell(coord, cases.showCase());
+        setGraphicMazeCell(coord, cases.showCase(false));
 
         game.setShootedCase(coord);
 

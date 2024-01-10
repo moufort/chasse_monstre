@@ -13,11 +13,15 @@
 - R3.04 Qualité de développement
 
 ## Description
-Ce projet est un jeu de chasse au monstre. Le but pour le chasseur est de trouver le monstre, pour le montre est d'atteindre la sortie sans se faire tirer dessus par le chasseur. Le jeu se joue en tour par tour, tout se le jeu est coder en java et pour l'interface graphique nous utilisons le javaFX.
+
+Bienvenue sur le projet Chasse au Monstre. C'est un jeu dans lequel 2 joueur s'affronte, un Chasseur et un Monstre. Le Monstre se trouve dans un labyrinthe et doit atteindre la sortie de celui-ci pour gagner. Le Chasseur doit trouver le monstre alors qu'il ne connait pas le labyrinthe en "tirant" sur les cases pour les découvrir, il gagne si il tire sur le Monstre.
+Le jeu se déroule au tour par tour, d'abord le monstre joue, et ensuite, le chasseur.
+Le jeu peut se jouer à 2, ou seul en utilisant un ia.
+On peut aussi faire jouer les IAs les une contres les autres, juste en regardant la partie se dérouler.
+
+Il a été programmé en java, et utilise javafx pour l'interface graphique du jeu, avec des fichiers fxml pour les fenêtres.
 
 ## Lancement de l'application
-Pour pourvoir lancer l'application, vous devez ouvrir un terminal, vous placer à la racine du dossier, puis de taper : 
-java --module-path ./lib/javafx --add-modules javafx.controls -jar .\H4_SAE3A.jar
-
-Si le fichier éxécutable .jar ne fonctionne pas, alors veuillez taper la commande : 
-java --module-path .\lib\javafx --add-modules javafx.controls -cp .\bin javafx.Launch
+Pour pourvoir lancer l'application, vous devez ouvrir un terminal, vous placer à la racine du dossier, puis de taper :
+ 
+<!-- java --module-path ./lib/javafx --add-modules javafx.controls -jar .\H4_SAE3A.jar --> A COMPLETER

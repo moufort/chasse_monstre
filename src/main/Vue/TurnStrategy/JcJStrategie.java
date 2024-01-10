@@ -8,7 +8,6 @@ public class JcJStrategie implements TurnStrategy {
 
     public JcJStrategie(Main game) {
         this.game = game;
-        System.out.println("J C J");
     }
 
     @Override

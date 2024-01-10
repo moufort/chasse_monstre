@@ -46,7 +46,7 @@ public class PlayerVue{
         for(int i = 0; i < maze.getHeight(); i++){
             h = new HBox();
             for(int j = 0 ;j <  maze.getWidth() ; j++){
-                h.getChildren().add(new Case(maze.getCell(j,i), show).showCase());
+                h.getChildren().add(new Case(maze.getCell(j,i), show).showCase(false));
                 h.setSpacing(0.5);
             }
             v.getChildren().add(h);
@@ -84,6 +84,7 @@ public class PlayerVue{
     public void setGraphicMazeCell(Coordinate coord, Node node){
         int x = coord.getCol();
         int y = coord.getRow();
+        // System.out.println("x : " + x + " y :" + y);
         ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().set(x, node);
     }
 
@@ -99,8 +100,6 @@ public class PlayerVue{
     }
 
     public ScrollPane getScrollPane(){
-        // ScrollPane scroll = (ScrollPane) ((HBox) getSceneChildren().getChildren().get(0)).getChildren().get(0);
-        // System.out.println("Scroll :" scr);
         return (ScrollPane) ((HBox) getSceneChildren().getChildren().get(1)).getChildren().get(0); 
     }
 
