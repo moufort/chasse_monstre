@@ -4,7 +4,7 @@ package main.Modele.map;
  * Enumération des différents types de Boost disponibles
  */
 public enum Boost {
-    KILLWALL, FLASH, MULTISHOOT; 
+    KILLWALL, FLASH; 
 
 
     //KILLWALL : supprime un mur aléatoire
