@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"main"},{"l":"main.java.fr.univlille.iutinfo.utils"},{"l":"main.Modele"},{"l":"main.Modele.map"},{"l":"main.Modele.player"},{"l":"main.Modele.player.playerRework"},{"l":"main.Vue"},{"l":"main.Vue.TurnStrategy"},{"l":"test"}];updateSearchResults();
