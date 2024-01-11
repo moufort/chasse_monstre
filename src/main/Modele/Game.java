@@ -1,5 +1,10 @@
 package main.Modele;
 
+import main.Modele.map.Cell;
+import main.Modele.map.Coordinate;
+import main.Modele.map.Mazes;
+import main.Modele.player.playerRework.Hunter;
+import main.Modele.player.playerRework.Monster;
 import main.Vue.Show;
 import main.Vue.hunterVue;
 import main.Vue.monsterVue;
@@ -7,15 +12,8 @@ import main.Vue.TurnStrategy.IAcIAStrategy;
 import main.Vue.TurnStrategy.JcIAStrategy;
 import main.Vue.TurnStrategy.JcJStrategie;
 import main.Vue.TurnStrategy.TurnStrategy;
-import main.map.Cell;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import main.map.Coordinate;
-import main.map.Mazes;
-// import main.player.*;
-
-import main.player.playerRework.Hunter;
-import main.player.playerRework.Monster;
 
 // import main.player.Hunter;
 // import main.player.Monster;
@@ -26,7 +24,7 @@ import main.player.playerRework.Monster;
  * CLASSE MODELE
  * 
  */
-public class Main{
+public class Game{
 
     public static final String MONSTER = "Monster";
     public static final String HUNTER = "Hunter";
@@ -70,7 +68,10 @@ public class Main{
         maze = new Mazes(widhtMaze, heightMaze, wallProportion,boostProportion);
     }
     
-    /** Permet d'initialiser une partie
+    /**
+     * Permet d'initialiser une partie
+     * @param mBot Vraie pour si le monstre est une IA, faux sinon.
+     * @param hBot Vraie pour si le chasseur est une IA, faux sinon.
      */
     public void initializeGame(boolean mBot, boolean hBot){
         initializeMaze();
@@ -148,6 +149,9 @@ public class Main{
         return "";
     }
 
+    /**
+     * Permet de changer le joueur qui doit jouer, passer de Monstre à Chasseur, et Vice-versa
+     */
     public void changeTurn(){
         if(turn.equals(HUNTER)){
             setTurn(MONSTER);
@@ -156,6 +160,9 @@ public class Main{
         }
     }
 
+    /**
+     * Permet de jouer un tour de jeu.
+     */
     public void playTurn(){
         boolean gagner = false;
         if(turn.equals(HUNTER)){
@@ -311,18 +318,34 @@ public class Main{
         this.boostProportion = boostProportion;
     }
 
+    /**
+     * Renvoie la valeur de la largeur du labyrinthe
+     * @return La largeur du labyrinthe
+     */
     public int getWidhtMaze() {
         return widhtMaze;
     }
 
+    /**
+     * Renvoie la valeur de la hauteur du labyrinthe
+     * @return La hauteur du labyrinthe
+     */
     public int getHeightMaze() {
         return heightMaze;
     }
 
+    /**
+     * Renvoie la vue du monstre
+     * @return La vue du monstre
+     */
     public monsterVue getMonsterVue() {
         return monsterVue;
     }
 
+    /**
+     * Renvoie la vue du chasseur
+     * @return La vue du chasseur
+     */
     public hunterVue getHunterVue() {
         return hunterVue;
     }

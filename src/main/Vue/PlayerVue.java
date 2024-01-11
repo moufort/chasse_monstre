@@ -7,17 +7,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import main.Modele.Main;
-import main.map.Coordinate;
-import main.map.Mazes;
+import main.Modele.Game;
+import main.Modele.map.Coordinate;
+import main.Modele.map.Mazes;
 
 public class PlayerVue{
 
     protected Show show;
     protected Scene scene;
-    protected Main game;
+    protected Game game;
 
-    public PlayerVue(Show show, Main game) {
+    public PlayerVue(Show show, Game game) {
         this.show = show;
         this.game = game;
     }
@@ -27,11 +27,6 @@ public class PlayerVue{
      * @param title le titre de la scène à afficher
      */
     public void afficheScene(Scene scene, String title){
-        // if(game.isHunterBot() && game.isHunterBot()){
-        //     scene.setOnKeyPressed(e -> {
-        //         game.tourJeu();
-        //     });
-        // }
         show.showStage(scene, title);
     }
 
@@ -53,6 +48,11 @@ public class PlayerVue{
         return v;
     }
 
+    /**
+     * Crée une nouvelle Scene pour afficher le labyrinthe
+     * @param vbox Une VBox contenant toutes les Cases du labyrinthe.
+     * @return la scene crée
+     */
     public Scene createScene(VBox vbox) {
         VBox v = new VBox();
         HBox h = new HBox();
@@ -79,32 +79,44 @@ public class PlayerVue{
         return new Scene(v);
     }
 
+    /**
+     * Change la Case aux Coordonnée donné avec une nouvelle Case.
+     * @param coord les Coordonée de la case à changer
+     * @param node La nouvelle Case
+     */
     public void setGraphicMazeCell(Coordinate coord, Node node){
         int x = coord.getCol();
         int y = coord.getRow();
-        // System.out.println("x : " + x + " y :" + y);
         ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().set(x, node);
     }
 
-    // public Case getGraphicMazeCell(Coordinate coord){
-    //     int x = coord.getCol();
-    //     int y = coord.getRow();
-    //     Node cases = ((Node) ((HBox) getGraphicMaze().getChildren().get(y)).getChildren().get(x));
-    //     return (Case) cases;
-    // }
-
+    /**
+     * Renvoie la VBox contenant tout le labyrinthe graphique 
+     * @return Une VBox
+     */
     public VBox getGraphicMaze(){
         return (VBox) getScrollPane().contentProperty().getValue();
     }
 
+    /**
+     * Renvoie Le scrollPane utilisé dans la scene.
+     * @return le ScrollPane
+     */
     public ScrollPane getScrollPane(){
         return (ScrollPane) ((HBox) getSceneChildren().getChildren().get(1)).getChildren().get(0); 
     }
 
+    /**
+     * renvoie l'enfant de la Scene
+     * @return l'enfant de la scene
+     */
     public VBox getSceneChildren(){
         return ((VBox) scene.getRoot());
     }
 
+    /**
+     * Change le Label qui indique le tour actuel du jeu.
+     */
     public void setLabel(){
         Label l = new Label("Tour de jeu :" + game.getNbTurn());
         getSceneChildren().getChildren().set(0, l);

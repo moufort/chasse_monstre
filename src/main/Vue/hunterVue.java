@@ -2,22 +2,25 @@ package main.Vue;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.layout.VBox;
-import main.Modele.Main;
+import main.Modele.Game;
+import main.Modele.map.Boost;
+import main.Modele.map.Cell;
+import main.Modele.map.Coordinate;
+import main.Modele.map.Mazes;
 import main.java.fr.univlille.iutinfo.utils.Observer;
 import main.java.fr.univlille.iutinfo.utils.Subject;
-import main.map.Boost;
-import main.map.Cell;
-import main.map.Coordinate;
-import main.map.Mazes;
 
 public class hunterVue extends PlayerVue implements Observer{
 
-    public hunterVue(Mazes maze, Show show, Main game) {
+    public hunterVue(Mazes maze, Show show, Game game) {
         super(show, game);
         VBox vbox = initialiseMaze(maze);
         this.scene = createScene(vbox);
     }
 
+    /**
+     * Permet d'afficher la Scéne du chasseur
+     */
     public void afficheScene(){
         setLabel();
         show.showStage(scene, "Hunter");

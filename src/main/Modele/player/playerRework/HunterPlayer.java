@@ -1,11 +1,11 @@
-package main.player.playerRework;
+package main.Modele.player.playerRework;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import main.Modele.map.Boost;
+import main.Modele.map.Cell;
+import main.Modele.map.Coordinate;
+import main.Modele.map.Mazes;
 import main.java.fr.univlille.iutinfo.utils.Subject;
-import main.map.Boost;
-import main.map.Cell;
-import main.map.Coordinate;
-import main.map.Mazes;
 
 public class HunterPlayer extends Subject{
    

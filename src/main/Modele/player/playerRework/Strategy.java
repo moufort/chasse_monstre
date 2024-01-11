@@ -1,9 +1,9 @@
-package main.player.playerRework;
+package main.Modele.player.playerRework;
 
 import fr.univlille.iutinfo.cam.player.IStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
-import main.map.Coordinate;
+import main.Modele.map.Coordinate;
 
 public class Strategy implements IStrategy {
     protected ICellEvent updCell;

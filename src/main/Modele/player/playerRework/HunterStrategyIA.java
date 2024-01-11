@@ -1,4 +1,4 @@
-package main.player.playerRework;
+package main.Modele.player.playerRework;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,8 +8,8 @@ import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import main.map.Cell;
-import main.map.Coordinate;
+import main.Modele.map.Cell;
+import main.Modele.map.Coordinate;
 
 public class HunterStrategyIA extends Strategy implements IHunterStrategy {
     protected ICellEvent[][] maze;

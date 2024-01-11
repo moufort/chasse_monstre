@@ -1,26 +1,31 @@
 package main.Vue.TurnStrategy;
 
-import main.Modele.Main;
+import main.Modele.Game;
 
 public class JcIAStrategy implements TurnStrategy {
 
-    private Main game;
+    private Game game;
     private String bot;
 
-    public JcIAStrategy(Main game, boolean isMonsterBot) {
+    /**
+     * Permet d'initialiser la strategie Joueur contre IA.
+     * @param game
+     * @param isMonsterBot
+     */
+    public JcIAStrategy(Game game, boolean isMonsterBot) {
         this.game = game;
 
         if(isMonsterBot){
-            this.bot = Main.MONSTER;
+            this.bot = Game.MONSTER;
         }else {
-            this.bot = Main.HUNTER;
+            this.bot = Game.HUNTER;
         }
     }
 
     @Override
     public void jouerTour() {
         if(isBotTurn()){
-            if(bot.equals(Main.MONSTER)){
+            if(bot.equals(Game.MONSTER)){
                 game.getMonster().play();
             }else{
                 game.getHunter().play();
@@ -30,10 +35,14 @@ public class JcIAStrategy implements TurnStrategy {
         }
     }
 
+    /**
+     * Indique si c'est au tour de l'IA de jouer dans une partie Joueur contre IA.
+     * @return vraie si c'est au tour de l'IA, faux sinon.
+     */
     public boolean isBotTurn(){
-        if(game.getTurn().equals(Main.HUNTER) && game.isHunterBot()){
+        if(game.getTurn().equals(Game.HUNTER) && game.isHunterBot()){
             return true;
-        }else if(game.getTurn().equals(Main.MONSTER) && game.isMonsterBot()){
+        }else if(game.getTurn().equals(Game.MONSTER) && game.isMonsterBot()){
             return true;
         }
         return false;

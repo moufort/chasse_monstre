@@ -1,10 +1,10 @@
-package main.player.playerRework;
+package main.Modele.player.playerRework;
 
 import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+import main.Modele.map.Mazes;
 import main.java.fr.univlille.iutinfo.utils.Subject;
-import main.map.Mazes;
 
 public class Hunter extends Subject{
     protected IHunterStrategy strat;

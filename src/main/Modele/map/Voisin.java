@@ -1,4 +1,4 @@
-package main.map;
+package main.Modele.map;
 
 /**
  * Enumération des différents voisins

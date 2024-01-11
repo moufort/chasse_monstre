@@ -1,11 +1,11 @@
-package main.player;
+package main.Modele.player;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import main.Strategy;
+import main.Modele.map.Coordinate;
 import main.java.fr.univlille.iutinfo.utils.Subject;
-import main.map.Coordinate;
 
 /**
  * Classe abstraite qui représente un joueur du jeu

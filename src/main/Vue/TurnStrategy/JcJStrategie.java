@@ -1,12 +1,16 @@
 package main.Vue.TurnStrategy;
 
-import main.Modele.Main;
+import main.Modele.Game;
 
 public class JcJStrategie implements TurnStrategy {
 
-    private Main game;
+    private Game game;
 
-    public JcJStrategie(Main game) {
+    /**
+     * Permet d'initialiser la strategy Joueur contre Joueur
+     * @param game
+     */
+    public JcJStrategie(Game game) {
         this.game = game;
     }
 

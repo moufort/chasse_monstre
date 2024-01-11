@@ -10,9 +10,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.Modele.Main;
-import main.map.Boost;
-import main.map.Coordinate;
+import main.Modele.Game;
+import main.Modele.map.Boost;
+import main.Modele.map.Coordinate;
 
 /*
  * 
@@ -22,9 +22,9 @@ import main.map.Coordinate;
 public class Show{
 
     private static Stage stage;
-    private Main game;
+    private Game game;
 
-    public Show(Main game) {
+    public Show(Game game) {
         this.game = game;
         stage = new Stage();
     }
@@ -63,7 +63,6 @@ public class Show{
     }
 
     /** Permet le changement de joueur aprés que l'un est joué son tour
-     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
     public void nextTurn(){
         VBox v = new VBox(3);
@@ -79,27 +78,28 @@ public class Show{
     }
 
     /** Permet de choisir quel vue afficher, monstre ou hunter
-     * @param player Un String désignant si c'est le Monstre ou le Chasseur qui joue
      */
     public void afficherLabyrinthe(){
-        if(game.getTurn().equals(Main.MONSTER)){
+        if(game.getTurn().equals(Game.MONSTER)){
             game.getMonsterVue().afficheScene();
         }else{
             game.getHunterVue().afficheScene();
         }
     }
     
-    /** Permet d'afficher une scene pour le gagnant si il y en as un.
+    /**
+     * Vérifie si quelqu'un a gagner et montre la prochaine scéne en conséquence.
+     * @return Si quelqu'un a gagner ou non
      */
     public boolean showWin(){
         String win = game.win();
-        if(win.equals(Main.MONSTER)){
+        if(win.equals(Game.MONSTER)){
             System.out.println("MONSTER WIN");
             try {
                 Charge("../../ressource/fxml/VictoireMonstre.fxml", "Monster Win");
             } catch (IOException e){ e.printStackTrace();}
             return true;
-        }else if(win.equals(Main.HUNTER)){
+        }else if(win.equals(Game.HUNTER)){
             System.out.println("HUNTER WIN");
             try {
                 Charge("../../ressource/fxml/VictoireChasseur.fxml", "Hunter Win");
@@ -109,7 +109,9 @@ public class Show{
         return false;
     }
 
-    /** A voir
+    /**
+     * Vérifie si on a tirer sur une case Boots Killwall et Permet si c'est le cas d'enlever un mur aléatoirement sur le labyrinthe.
+     * @param coord La coordonée de la Case.
      */
     public void boostWall(Coordinate coord){
         if(game.getMaze().getCell(coord).getBoost() == Boost.KILLWALL){
@@ -121,7 +123,7 @@ public class Show{
         }
     }
     
-    public Main getGame() {
+    public Game getGame() {
         return game;
     }
 }

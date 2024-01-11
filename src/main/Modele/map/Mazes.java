@@ -1,4 +1,4 @@
-package main.map;
+package main.Modele.map;
  
 import java.util.ArrayList;
 import java.util.List;

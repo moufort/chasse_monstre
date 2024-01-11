@@ -2,9 +2,10 @@ package test;
 
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
-import main.map.Cell;
+
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import main.map.Coordinate;
+import main.Modele.map.Cell;
+import main.Modele.map.Coordinate;
 
 public class CellTest {
     // test la methode getState

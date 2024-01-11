@@ -1,4 +1,4 @@
-package main.Vue;
+package main.Modele;
 
 import javafx.scene.paint.Color;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;

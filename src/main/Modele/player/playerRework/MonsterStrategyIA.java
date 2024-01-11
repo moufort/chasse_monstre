@@ -1,11 +1,11 @@
-package main.player.playerRework;
+package main.Modele.player.playerRework;
 
 import java.util.Stack;
 
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
-import main.map.Coordinate;
+import main.Modele.map.Coordinate;
 
 public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
     protected boolean[][] maze;

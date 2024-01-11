@@ -5,8 +5,9 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import main.Modele.Main;
-import main.map.Cell;
+import main.Modele.CaseInfo;
+import main.Modele.Game;
+import main.Modele.map.Cell;
 
 /*
  * 
@@ -116,7 +117,7 @@ public class Case{
      * @param e un MouseEvent d'un clique sur la case
      */
     public void clickCaseAction(){
-        if(show.getGame().getTurn().equals(Main.MONSTER)){
+        if(show.getGame().getTurn().equals(Game.MONSTER)){
             if(show.getGame().isMonsterBot()){
                 show.getGame().getMonster().play();
             }else{

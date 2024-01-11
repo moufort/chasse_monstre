@@ -1,4 +1,4 @@
-package main.map;
+package main.Modele.map;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 

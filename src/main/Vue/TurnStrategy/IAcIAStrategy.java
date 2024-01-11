@@ -1,12 +1,16 @@
 package main.Vue.TurnStrategy;
 
-import main.Modele.Main;
+import main.Modele.Game;
 
 public class IAcIAStrategy implements TurnStrategy {
 
-    private Main game;
+    private Game game;
 
-    public IAcIAStrategy(Main game) {
+    /**
+     * Permet d'initialiser la strategie IA contre IA.
+     * @param game
+     */
+    public IAcIAStrategy(Game game) {
         this.game = game;
     }
 

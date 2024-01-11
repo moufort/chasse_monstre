@@ -1,10 +1,10 @@
-package main.player.playerRework;
+package main.Modele.player.playerRework;
 
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+import main.Modele.map.Coordinate;
 import main.java.fr.univlille.iutinfo.utils.Subject;
-import main.map.Coordinate;
 
 public class Monster extends Subject{
     protected IMonsterStrategy strat;

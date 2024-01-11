@@ -1,10 +1,10 @@
-package main.player;
+package main.Modele.player;
 
 import java.util.Stack;
 
-import main.map.Coordinate;
-import main.map.Mazes;
-import main.map.Voisin;
+import main.Modele.map.Coordinate;
+import main.Modele.map.Mazes;
+import main.Modele.map.Voisin;
 
 public class MonsterStrategy extends Monster {
     private Boolean marques[][];

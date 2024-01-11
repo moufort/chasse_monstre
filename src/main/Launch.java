@@ -2,15 +2,15 @@ package main;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import main.Modele.Main;
+import main.Modele.Game;
 
 public class Launch extends Application {
 
-    private static Main game;
+    private static Game game;
 
     @Override
     public void start(Stage arg0) throws Exception {
-        game = new Main();
+        game = new Game();
         game.start();
     }
  
@@ -18,9 +18,12 @@ public class Launch extends Application {
         Application.launch(args);
     }
 
-    public static Main getGame() {
+    /**
+     * Permet de renvoyer l'attribut game
+     * @return l'attribut game
+     */
+    public static Game getGame() {
         return game;
     }
-    
 }
  
