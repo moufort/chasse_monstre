@@ -48,6 +48,7 @@ public class hunterVue extends PlayerVue implements Observer{
         setGraphicMazeCell(coord, cases.showCase(false));
 
         game.setShootedCase(coord);
+        if(game.getMonster().getMonsterPlayer() == null) game.getMonster().update(cell);
 
         game.playTurn();
     }

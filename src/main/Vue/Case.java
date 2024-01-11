@@ -118,16 +118,15 @@ public class Case{
     public void clickCaseAction(){
         if(show.getGame().getTurn().equals(Main.MONSTER)){
             if(show.getGame().isMonsterBot()){
-                if (show.getGame().getShootedCase() != null) show.getGame().getMonster().update(show.getGame().getMaze().getCell(show.getGame().getShootedCase()));
                 show.getGame().getMonster().play();
             }else{
-                // show.getGame().getMonster().isValidMove(this.cell.getCoord());
+                show.getGame().getMonster().getMonsterPlayer().isValidMove(this.cell.getCoord());
             }
         }else{
             if(show.getGame().isHunterBot()){
                 show.getGame().getHunter().play();
             }else{
-                show.getGame().getHunter().update(cell);
+                show.getGame().getHunter().getHunterPlayer().shoot(cell.getCoord());
             }
         }
     }

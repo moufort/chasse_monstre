@@ -8,16 +8,18 @@ import main.map.Mazes;
 
 public class Hunter extends Subject{
     protected IHunterStrategy strat;
-    // private ICellEvent cellEvent;
+    protected HunterPlayer hunterPlayer;
 
 
     public Hunter(int row, int col) {
         this.strat = new HunterStrategyIA();
         strat.initialize(row, col);
+        hunterPlayer = null;
     }
 
     public Hunter(Mazes maze) {
-        this.strat = new HunterStrategy(maze);
+        this.hunterPlayer = new HunterPlayer(maze);
+        strat = null;
     }
 
     public ICoordinate play() {
@@ -28,9 +30,10 @@ public class Hunter extends Subject{
 
 
     public void update(ICellEvent arg0) {
-        // strat.update(arg0);
-        // cellEvent = arg0;
-        // strat.play(cellEvent);
-        // notifyObservers();
-    } 
+        strat.update(arg0);
+    }
+
+    public HunterPlayer getHunterPlayer() {
+        return hunterPlayer;
+    }
 }

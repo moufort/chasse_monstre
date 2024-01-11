@@ -8,6 +8,7 @@ import main.map.Coordinate;
 
 public class Monster extends Subject{
     protected IMonsterStrategy strat;
+    protected MonsterPlayer monsterPlayer;
     private Coordinate coord;
 
     public Monster(ICellEvent monster, ICellEvent exit, boolean[][] maze) {
@@ -18,11 +19,15 @@ public class Monster extends Subject{
         strat.update(exit);
     }
 
+    public Monster(Coordinate monster, boolean[][] maze){
+        this.monsterPlayer = new MonsterPlayer( monster, maze);
+        this.coord = monster;
+    }
+
     public ICoordinate play() {
-        ICoordinate oldCoord = coord;
-        coord = (Coordinate) strat.play();
-        notifyObservers(oldCoord);
-        return oldCoord;
+        ICoordinate newCoord = strat.play();
+        notifyObservers(newCoord);
+        return newCoord;
     }
 
     public void update(ICellEvent arg0) {
@@ -33,5 +38,12 @@ public class Monster extends Subject{
         return coord;
     }
 
-    
+    public MonsterPlayer getMonsterPlayer() {
+        return monsterPlayer;
+    }
+
+    public void setCoord(Coordinate coord) {
+        this.coord = coord;
+    }
+
 }

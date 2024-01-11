@@ -39,7 +39,7 @@ public class monsterVue extends PlayerVue implements Observer{
         Coordinate coord = (Coordinate) data;
 
         // recupere la cellule ou se trouvait le monstre avant déplacement
-        Cell cell = game.getMaze().getCell(coord);
+        Cell cell = game.getMaze().getCell(game.getMonster().getCoord());
         // recupere la cellule ou se trouve le monstre
         Cell cellMonster = game.modifyLabyrinthe(coord);
         
@@ -49,7 +49,7 @@ public class monsterVue extends PlayerVue implements Observer{
         Case cases2 = new Case(cellMonster, show);
 
         // Modifie les case dans la vue
-        setGraphicMazeCell(coord, cases.showCase(false));
+        setGraphicMazeCell(cell.getCoord(), cases.showCase(false));
         setGraphicMazeCell(cellMonster.getCoord(), cases2.showCase(false));
 
         // remplace l'ancienne case shootée par la case normale.

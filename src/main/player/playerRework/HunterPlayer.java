@@ -1,13 +1,13 @@
 package main.player.playerRework;
 
-import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Boost;
 import main.map.Cell;
 import main.map.Coordinate;
 import main.map.Mazes;
 
-public class HunterStrategy extends Strategy implements IHunterStrategy {
+public class HunterPlayer extends Subject{
    
     private Mazes hunterMazes;
     private Mazes maze;
@@ -19,7 +19,7 @@ public class HunterStrategy extends Strategy implements IHunterStrategy {
      * et initialise le labyrinthe du chasseur avec les mêmes dimensions
      * @param maze
      */
-    public HunterStrategy(Mazes maze) {
+    public HunterPlayer(Mazes maze) {
         this.maze = maze;
         this.hunterMazes = new Mazes(maze.getWidth(), maze.getHeight(), (CellInfo) null);
         this.bestMonsterTurn = new Cell(new Coordinate(0, 0));
@@ -32,13 +32,6 @@ public class HunterStrategy extends Strategy implements IHunterStrategy {
     public Mazes getHunterMazes() {
         return hunterMazes;
     }
-
-    // public ICoordinate play(ICellEvent cellEvent) {
-    //     if(shoot((Coordinate)cellEvent.getCoord())){
-    //         return cellEvent.getCoord();
-    //     }
-    //     return null;
-    // }
 
     /**
      * Permet au chasseur d'effectuer un tir sur une cellule/case du labyrinthe.
@@ -54,7 +47,8 @@ public class HunterStrategy extends Strategy implements IHunterStrategy {
         hunterMazes.getCell(coord).setMonsterTurn(maze.getCell(coord).getTurn());
         shootBoost(coord);
 
-        updateBestMonsterTurn(coord);            
+        updateBestMonsterTurn(coord);
+        notifyObservers(coord);           
         return true;
     }
 
@@ -116,11 +110,5 @@ public class HunterStrategy extends Strategy implements IHunterStrategy {
         if (this.hunterMazes.getCell(coord).getTurn() > this.bestMonsterTurn.getTurn()) {
             this.bestMonsterTurn = this.hunterMazes.getCell(coord);
         }
-    }
-
-    @Override
-    public void initialize(int arg0, int arg1) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'initialize'");
     }
 }

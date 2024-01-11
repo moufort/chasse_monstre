@@ -80,9 +80,9 @@ public class Main{
 
         if(mBot){
             // monster = new MonsterStrategy(maze.MonsterPose(), maze);
-            monster = new Monster((ICellEvent) maze.getCell(maze.MonsterPose()), (ICellEvent) maze.getCell(maze.getExit()), toMonsterTab(maze));
+            monster = new Monster((ICellEvent) maze.getCell(maze.getEntry()), (ICellEvent) maze.getCell(maze.getExit()), toMonsterTab(maze));
         }else{
-            // monster = new Monster(maze.MonsterPose(), maze);
+            monster = new Monster(maze.getEntry(), toMonsterTab(maze));
         }
 
         if(hBot){
@@ -115,8 +115,11 @@ public class Main{
 
         monsterVue = new monsterVue(maze, show, this);
         hunterVue = new hunterVue(new Mazes(widhtMaze, heightMaze, null), show, this);
+
         monster.attach(monsterVue);
         hunter.attach(hunterVue);
+        if(hunter.getHunterPlayer() != null) hunter.getHunterPlayer().attach(hunterVue);
+        if(monster.getMonsterPlayer() != null) monster.getMonsterPlayer().attach(monsterVue);
         turnStrategy.jouerTour(); 
     }
 
@@ -124,11 +127,12 @@ public class Main{
     /** Permet de modifier le labyrinthe en fonction du déplacement du monstre
      * @param lastMonsterCoordinate Les coordonées du monstre avant son déplacement
      */
-    public Cell modifyLabyrinthe(Coordinate lastMonsterCoordinate){
-        maze.getCell(lastMonsterCoordinate).setInfo(CellInfo.EMPTY);
-        maze.getCell(lastMonsterCoordinate).setMonsterTurn(nbTurn);
-        maze.getCell(monster.getCoord()).setInfo(CellInfo.MONSTER);
-        return maze.getCell(monster.getCoord());
+    public Cell modifyLabyrinthe(Coordinate newMonsterCoordinate){
+        maze.getCell(monster.getCoord()).setInfo(CellInfo.EMPTY);
+        maze.getCell(monster.getCoord()).setMonsterTurn(nbTurn);
+        maze.getCell(newMonsterCoordinate).setInfo(CellInfo.MONSTER);
+        monster.setCoord(newMonsterCoordinate);
+        return maze.getCell(newMonsterCoordinate);
     }
     
     /** Permet de savoir si un joueur à gagner
