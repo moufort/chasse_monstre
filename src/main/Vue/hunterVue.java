@@ -31,6 +31,8 @@ public class hunterVue extends PlayerVue implements Observer{
 
     @Override
     public void update(Subject subj, Object data) {
+        System.out.println("HHHUNETR");
+
         //recupere la coordone en donnée
         Coordinate coord = (Coordinate) data;
 
@@ -47,7 +49,10 @@ public class hunterVue extends PlayerVue implements Observer{
         // Modifie les case dans la vue
         setGraphicMazeCell(coord, cases.showCase(false));
 
+        // System.out.println("COORD HUNERR " + coord);
+
         game.setShootedCase(coord);
+        game.getMonster().update(cell);
 
         game.playTurn();
     }

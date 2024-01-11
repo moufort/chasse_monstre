@@ -7,9 +7,8 @@ import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Mazes;
 
 public class Hunter extends Subject{
-    protected IHunterStrategy strat;
-    // private ICellEvent cellEvent;
 
+    protected IHunterStrategy strat;
 
     public Hunter(int row, int col) {
         this.strat = new HunterStrategyIA();
@@ -28,9 +27,6 @@ public class Hunter extends Subject{
 
 
     public void update(ICellEvent arg0) {
-        // strat.update(arg0);
-        // cellEvent = arg0;
-        // strat.play(cellEvent);
-        // notifyObservers();
+        strat.update(arg0);
     } 
 }

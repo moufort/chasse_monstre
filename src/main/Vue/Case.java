@@ -118,7 +118,7 @@ public class Case{
     public void clickCaseAction(){
         if(show.getGame().getTurn().equals(Main.MONSTER)){
             if(show.getGame().isMonsterBot()){
-                if (show.getGame().getShootedCase() != null) show.getGame().getMonster().update(show.getGame().getMaze().getCell(show.getGame().getShootedCase()));
+                // if (show.getGame().getShootedCase() != null) show.getGame().getMonster().update(show.getGame().getMaze().getCell(show.getGame().getShootedCase()));
                 show.getGame().getMonster().play();
             }else{
                 // show.getGame().getMonster().isValidMove(this.cell.getCoord());

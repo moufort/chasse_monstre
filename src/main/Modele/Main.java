@@ -7,15 +7,19 @@ import main.Vue.TurnStrategy.IAcIAStrategy;
 import main.Vue.TurnStrategy.JcIAStrategy;
 import main.Vue.TurnStrategy.JcJStrategie;
 import main.Vue.TurnStrategy.TurnStrategy;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Cell;
+import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
+import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
 // import main.player.*;
 
-import main.player.playerRework.Hunter;
-import main.player.playerRework.Monster;
+import main.player.playerRework.HunterStrategy;
+import main.player.playerRework.HunterStrategyIA;
+import main.player.playerRework.MonsterStrategyIA;
 
 // import main.player.Hunter;
 // import main.player.Monster;
@@ -34,11 +38,12 @@ public class Main{
     private Show show;
     private Parametrage controller;
 
-    private Monster monster;
-    private Hunter hunter;
+    private IMonsterStrategy monster;
+    private IHunterStrategy hunter;
 
     private Mazes maze;
     private Coordinate ShootedCase;
+    private Coordinate monsterPosition;
 
     private int nbTurn;
     private String turn;
@@ -68,6 +73,7 @@ public class Main{
 
     public void initializeMaze(){
         maze = new Mazes(widhtMaze, heightMaze, wallProportion,boostProportion);
+        monsterPosition = maze.getEntry();
     }
     
     /** Permet d'initialiser une partie
@@ -80,15 +86,19 @@ public class Main{
 
         if(mBot){
             // monster = new MonsterStrategy(maze.MonsterPose(), maze);
-            monster = new Monster((ICellEvent) maze.getCell(maze.MonsterPose()), (ICellEvent) maze.getCell(maze.getExit()), toMonsterTab(maze));
+            monster = new MonsterStrategyIA();
+            monster.initialize(toMonsterTab(maze));
+            monster.update((ICellEvent) maze.getCell(monsterPosition));
+            monster.update((ICellEvent) maze.getCell(maze.getExit()));
         }else{
             // monster = new Monster(maze.MonsterPose(), maze);
         }
 
         if(hBot){
-            hunter = new Hunter(maze.getHeight(), maze.getWidth());
+            hunter = new HunterStrategyIA();
+            hunter.initialize(maze.getHeight(), maze.getWidth());
         }else{
-            hunter = new Hunter(maze);
+            hunter = new HunterStrategy(maze);
         }
 
         initializeTurnStrategy(mBot, hBot);
@@ -115,8 +125,8 @@ public class Main{
 
         monsterVue = new monsterVue(maze, show, this);
         hunterVue = new hunterVue(new Mazes(widhtMaze, heightMaze, null), show, this);
-        monster.attach(monsterVue);
-        hunter.attach(hunterVue);
+        ((Subject) monster).attach(monsterVue);
+        ((Subject) hunter).attach(hunterVue);
         turnStrategy.jouerTour(); 
     }
 
@@ -124,21 +134,24 @@ public class Main{
     /** Permet de modifier le labyrinthe en fonction du déplacement du monstre
      * @param lastMonsterCoordinate Les coordonées du monstre avant son déplacement
      */
-    public Cell modifyLabyrinthe(Coordinate lastMonsterCoordinate){
-        maze.getCell(lastMonsterCoordinate).setInfo(CellInfo.EMPTY);
-        maze.getCell(lastMonsterCoordinate).setMonsterTurn(nbTurn);
-        maze.getCell(monster.getCoord()).setInfo(CellInfo.MONSTER);
-        return maze.getCell(monster.getCoord());
+    public Cell modifyLabyrinthe(Coordinate newMonsterCoordinate){
+        maze.getCell(monsterPosition).setInfo(CellInfo.EMPTY);
+        maze.getCell(monsterPosition).setMonsterTurn(nbTurn);
+        maze.getCell(newMonsterCoordinate).setInfo(CellInfo.MONSTER);
+        monsterPosition = newMonsterCoordinate;
+        return maze.getCell(newMonsterCoordinate);
     }
     
     /** Permet de savoir si un joueur à gagner
      * @return Un String correspondant au gagnant, "Monster" pour le monstre, "Hunter" pour le chasseur.
      */
     public String win(){
-        Coordinate m = monster.getCoord();
-        if (m.getCol() == maze.getCell(ShootedCase).getCoord().getCol() && m.getRow() == maze.getCell(ShootedCase).getCoord().getRow()){
+        System.out.println("turn :" + turn);
+        // System.out.println("Monsterposition " + monsterPosition);
+        // System.out.println("shooted " + ShootedCase);
+        if (monsterPosition.getCol() == maze.getCell(ShootedCase).getCoord().getCol() && monsterPosition.getRow() == maze.getCell(ShootedCase).getCoord().getRow()){
             return HUNTER;
-        }else if(m.getCol() == maze.getExit().getCol() && m.getRow() == maze.getExit().getRow()){
+        }else if(monsterPosition.getCol() == maze.getExit().getCol() && monsterPosition.getRow() == maze.getExit().getRow()){
             return MONSTER;
         }
         return "";
@@ -184,7 +197,7 @@ public class Main{
      * Retourne le monstre
      * @return Monster
      */
-    public Monster getMonster() {
+    public IMonsterStrategy getMonster() {
         return monster;
     }
 
@@ -192,7 +205,7 @@ public class Main{
      * Retourne le chasseur
      * @return
      */
-    public Hunter getHunter() {
+    public IHunterStrategy getHunter() {
         return hunter;
     }
 
@@ -321,5 +334,9 @@ public class Main{
 
     public hunterVue getHunterVue() {
         return hunterVue;
+    }
+
+    public Coordinate getMonsterPosition() {
+        return monsterPosition;
     }
 }

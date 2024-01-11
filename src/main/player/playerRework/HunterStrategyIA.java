@@ -8,10 +8,11 @@ import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Cell;
 import main.map.Coordinate;
 
-public class HunterStrategyIA extends Strategy implements IHunterStrategy {
+public class HunterStrategyIA extends Subject implements IHunterStrategy {
     protected ICellEvent[][] maze;
     protected ICellEvent bestCell = new Cell(new Coordinate(0, 0));
     protected int height;
@@ -38,6 +39,7 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
         if (this.bestCell.getTurn() > 0) range = turn - bestCell.getTurn();
         if (range == 0) res = randomPick();
         else res = randomPick(coordInRange(bestCell.getCoord(), range));
+        notifyObservers(res);
         return res;
     }
 

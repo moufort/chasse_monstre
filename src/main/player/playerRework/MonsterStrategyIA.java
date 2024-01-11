@@ -5,15 +5,17 @@ import java.util.Stack;
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+import main.java.fr.univlille.iutinfo.utils.Subject;
 import main.map.Coordinate;
 
-public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
+public class MonsterStrategyIA extends Subject implements IMonsterStrategy {
     protected boolean[][] maze;
     protected ICoordinate coord = null;
     protected ICoordinate exit = null;
     protected Boolean marques[][];
     protected Stack<ICoordinate> path = new Stack<>();
     protected int index;
+    private ICellEvent updCell;
 
     @Override
     public void initialize(boolean[][] arg0) {
@@ -30,8 +32,15 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
         path.clear();
         index = 1;
     }
+
+    public ICoordinate play(){
+        // ICoordinate oldCoordinate = coord;
+        ICoordinate oldCoordinate = serachWay();
+        notifyObservers(oldCoordinate);
+        return oldCoordinate;
+    }
     
-    public ICoordinate play() {
+    public ICoordinate serachWay() {
         if (coord == null) return null;
         ///On continue notre chemin s'il est toujours valide
 
@@ -39,6 +48,7 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
             index++;
             System.out.println(path.get(index));
             setCoord(path.get(index));
+            notifyObservers(coord);
             return path.get(index);
         }
 
@@ -136,7 +146,7 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
                 break;
 
             default:
-                super.update(arg0);
+                this.updCell = arg0;
                 break;
         }
     }
