@@ -9,7 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import main.Modele.map.Coordinate;
-import main.Modele.player.Monster;
+import main.Modele.player.playerRework.Monster;
 
 public class MonsterTest {
     Monster mon;

@@ -3,7 +3,7 @@ package test;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.Modele.map.Coordinate;
 import main.Modele.map.Mazes;
-import main.Modele.player.Hunter;
+import main.Modele.player.playerRework.Hunter;
 
 import static org.junit.Assert.assertTrue;
 
