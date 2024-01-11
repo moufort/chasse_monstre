@@ -36,7 +36,6 @@ public class Show{
     public void showStage(Scene scene, String title){
         stage.setTitle(title);
         stage.setScene(scene);
-        // stage.setFullScreen(true);
         stage.show();
     }
     
@@ -53,8 +52,12 @@ public class Show{
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(fxmlFileUrl);
         Parent root = loader.load();
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
+        System.out.println("" + stage.isMaximized());
+        if(stage.isMaximized()) {
+            stage.setMaximized(true);
+            stage.setScene(new Scene(root, 1920, 1080));
+        }
+        stage.setScene(new Scene(root));
         stage.setTitle(title);
         stage.show();
     }
