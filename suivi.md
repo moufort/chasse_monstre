@@ -56,3 +56,7 @@ Raphael Pladys :
     Raph :  corriger hunter IA et faire ASTAr
     Quentin: correction affichage - barre de nav - touche pour ia contre ia
     Antoine : faire des putin de maze rectangle.
+    
+    
+    commande javadoc :  javadoc -d ../doc/ --module-path ../lib/javafx --add-modules=javafx.controls,javafx.fxml main.Vue main.map main.Modele main.player
+
