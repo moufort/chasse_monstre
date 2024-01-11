@@ -35,7 +35,7 @@ Victor Singez :
     - semaine 51 (du 18/12 au 24/12) : Modification et amélioration des différents menus du jeu.
     - semaine 52 (du 25/12 au 31/12) :
     - semaine 01 (du 01/01 au 07/01) :
-    - semaine 02 (du 08/01 au 14/01) :
+    - semaine 02 (du 08/01 au 14/01) : Amélioration et résolution des problèmes/bugs des menus du jeu.
 
 Raphael Pladys :
 
