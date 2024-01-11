@@ -27,7 +27,6 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
 
     @Override
     public void update(ICellEvent arg0) {
-        System.
         setCell(arg0);
         updateBestCell(arg0);
     }
@@ -76,8 +75,8 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
         return this.maze[coord.getCol()][coord.getRow()];
     }
 
-    private ICellEvent setCell(ICellEvent cell) {
-        return this.maze[cell.getCoord().getCol()][cell.getCoord().getRow()];
+    private void setCell(ICellEvent cell) {
+        this.maze[cell.getCoord().getCol()][cell.getCoord().getRow()] = cell;
     }
 
     private void updateBestCell(ICellEvent res) {

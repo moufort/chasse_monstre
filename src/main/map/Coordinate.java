@@ -34,4 +34,8 @@ public class Coordinate implements ICoordinate {
     public int getCol() {
         return col;
     }
+
+    public String toString() {
+        return getCol() + ";" + getRow();
+    }
 }

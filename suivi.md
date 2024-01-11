@@ -45,14 +45,12 @@ Raphael Pladys :
     - semaine 48 (du 27/11 au 3/12) : IA Monster finie, début IA Hunter
     - semaine 49 (du 4/12 au 10/12) : IA Hunter finie
     - semaine 50 (du 11/12 au 17/12) : refactorisation et réorganisation des classes
-    - semaine 51 (du 18/12 au 24/12) :
-    - semaine 52 (du 25/12 au 31/12) :
-    - semaine 01 (du 01/01 au 07/01) :
-    - semaine 02 (du 08/01 au 14/01) :
+    - semaine 51 (du 18/12 au 24/12) : réadaptation à l'énoncé et refactor pour les IA
+    - semaine 02 (du 08/01 au 14/01) : correction des IA et amélioration de l'IA monster
 
 
 
     TODO: 
-    Raph :  corriger hunter IA et faire ASTAr
+    Raph : doc et bug (s'il y en a)
     Quentin: correction affichage - barre de nav - touche pour ia contre ia
     Antoine : faire des putin de maze rectangle.

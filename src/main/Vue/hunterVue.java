@@ -47,26 +47,9 @@ public class hunterVue extends PlayerVue implements Observer{
         // Modifie les case dans la vue
         setGraphicMazeCell(coord, cases.showCase(false));
 
-        if(game.getMaze().getCell(coord).getBoost() == Boost.FLASH) changeBoostScene(coord);
-
         game.setShootedCase(coord);
 
         game.playTurn();
     }
 
-    public void changeBoostScene(Coordinate coord){
-        System.out.println("BOOOST");
-        Coordinate newCoord;
-        Cell newCell;
-        for(int i = coord.getRow() - 2; i <= coord.getRow() + 2; i++){
-            for(int j = coord.getCol() - 2; j <= coord.getCol() + 2; j++){
-                if(i >= 0 && i < game.getMaze().getWidth() && j >= 0 && j < game.getMaze().getHeight()){
-                    newCoord = new Coordinate(i, j);
-                    newCell = new Cell(newCoord);
-                    setGraphicMazeCell(newCoord, new Case(newCell, show).showCase(false));
-                }        
-            }
-        }
-        game.getMaze().getCell(coord).setBoost(null);
-    }
 }

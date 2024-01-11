@@ -6,7 +6,6 @@ import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import main.map.Coordinate;
-import main.map.Voisin;
 
 public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
     protected boolean[][] maze;
@@ -35,11 +34,14 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
     public ICoordinate play() {
         if (coord == null) return null;
         ///On continue notre chemin s'il est toujours valide
+
         if (!shootInvalidPath() && !path.isEmpty()) {
             index++;
+            System.out.println(path.get(index));
             setCoord(path.get(index));
             return path.get(index);
         }
+
 
         reinitialize();
         path.add(this.coord);
@@ -49,7 +51,7 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
         if (this.exit == null || !findPath()) {
             reinitialize();
             setCoord(nextNeighboor(this.coord));
-            return nextNeighboor(this.coord);
+            return this.coord;
         }
         
         setCoord(path.get(index));
@@ -58,9 +60,7 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
 
     private boolean shootInvalidPath() {
         for (int i = 0; i < path.size(); i++) {
-            if (i > index && path.get(i).equals(updCell)) {
-                return true;
-            }
+            if (i > index && equalsCoord(path.get(i), updCell.getCoord())) return true;
         }
         return false;
     }
@@ -69,8 +69,11 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
         ICoordinate currentCoord;
         while (!path.isEmpty()) {
             currentCoord = path.peek();
-            if (currentCoord.equals(this.exit)) return true;
-            else checkDeadEnd(currentCoord);
+            if (currentCoord.getCol() == this.exit.getCol() && currentCoord.getRow() == this.exit.getRow()) return true;
+            else {
+                checkDeadEnd(currentCoord);
+
+            }
         }
         return false;
     }
@@ -89,10 +92,12 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
     }
 
     private ICoordinate nextNeighboor(ICoordinate coord2) {
-        for (Voisin v : Voisin.values()) {
+        for (Voisin v : orderVoisin()) {
             int x = coord2.getRow()+v.getDeltaX();
             int y = coord2.getCol()+v.getDeltaY();
-            if (x >= 0 && y >= 0 && x < this.maze.length && y < this.maze[0].length && !coord2.equals(updCell) && !this.maze[x][y] && !marques[x][y]) { 
+            if (x >= 0 && y >= 0 && x < this.maze.length && y < this.maze[0].length 
+                && (updCell == null || !equalsCoord(coord2, updCell.getCoord())) 
+                && !this.maze[x][y] && !marques[x][y]) { 
                 return new Coordinate(x, y);
             }
         }
@@ -103,6 +108,20 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
         if (ICoordinate.getCol() >= maze.length || ICoordinate.getCol() < 0 || ICoordinate.getRow() >= maze[0].length || ICoordinate.getRow() < 0) return false;
         this.coord = ICoordinate;
         return true;
+    }
+
+    private boolean equalsCoord(ICoordinate coord,  ICoordinate other) {
+        return coord.getCol() == other.getCol() && coord.getRow() == other.getRow();
+    }
+
+    private Voisin[] orderVoisin() {
+        Voisin v1;
+        Voisin v2;
+        if (coord.getCol() > exit.getCol()) v1 = Voisin.GAUCHE;
+        else v1 = Voisin.DROITE;
+        if(coord.getRow() > exit.getRow()) v2 = Voisin.HAUT;
+        else v2 = Voisin.BAS;
+        return Voisin.values(v1, v2);
     }
 
     @Override 
@@ -119,6 +138,55 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
             default:
                 super.update(arg0);
                 break;
+        }
+    }
+
+    /**
+     * Enumération des différents voisins
+     */
+    public enum Voisin {
+        DROITE(0, 1),
+        BAS(1, 0),
+        GAUCHE(0, -1),
+        HAUT(-1, 0);
+
+        private int deltaX, deltaY;
+
+        /**
+         * Retourne le déplacement en X
+         * @return
+         */
+        public int getDeltaX() {
+            return deltaX;
+        }
+
+        /**
+         * Retourne le déplacement en Y
+         * @return
+         */
+        public int getDeltaY() {
+            return deltaY;
+        }
+
+        /**
+         * Constructeur de la classe Voisin
+         * @param x
+         * @param y
+         */
+        private Voisin(int x, int y) {
+            deltaX = x;
+            deltaY = y;
+        }
+
+        static public Voisin[] values(Voisin v1, Voisin v2) {
+            Voisin[] res = new Voisin[4];
+            for (Voisin voisin : values()) {
+                if (voisin.equals(v1)) res[0] = voisin;
+                else if (voisin.equals(v2)) res[1] = voisin;
+                else if (res[2] == null) res[2] = voisin;
+                else res[3] = voisin;
+            }
+            return res;
         }
     }
 }
