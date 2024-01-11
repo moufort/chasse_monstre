@@ -8,8 +8,8 @@ Antoine Gaienier :
     - semaine 50 (du 11/12 au 17/12) :
     - semaine 51 (du 18/12 au 24/12) : JavaDoc de main.map et main.player
     - semaine 52 (du 25/12 au 31/12) :
-    - semaine 01 (du 01/01 au 07/01) :
-    - semaine 02 (du 08/01 au 14/01) :
+    - semaine 01 (du 01/01 au 07/01) : tentative de correction de bug sans succès
+    - semaine 02 (du 08/01 au 14/01) : Refonte de player (hunter)
 
 Quentin Moutte :
 
