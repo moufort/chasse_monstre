@@ -1,4 +1,4 @@
-package main.player.playerRework;
+package main.player;
 
 import fr.univlille.iutinfo.cam.player.IStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;

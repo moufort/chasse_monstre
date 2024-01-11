@@ -1,4 +1,4 @@
-package main.player.playerRework;
+package main.player;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,6 +18,10 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
     protected int width;
     protected int turn = 0;
 
+    /**Initialise l'IA pour un hunter grâce aux dimensions du labyrinthe
+     * @param arg0 la dimension x
+     * @param arg1 la dimension y
+     */
     @Override
     public void initialize(int arg0, int arg1) {
         this.maze = new ICellEvent[arg0][arg1];
@@ -25,12 +29,18 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
         this.height = arg1;
     }
 
+    /**Ajoute la cellule du labyrinthe spécifiée à celui que l'IA connait et vérifie si cette cellule est la meilleure information que l'IA aie
+     * @param arg0 la cellule
+     */
     @Override
     public void update(ICellEvent arg0) {
         setCell(arg0);
         updateBestCell(arg0);
     }
 
+    /**Permet à l'IA de choisir une cellule pour jouer dépendemment des informations qu'elle détient
+     * @return la cellule sélectionnée
+     */
     @Override
     public ICoordinate play() {
         ICoordinate res;
@@ -41,6 +51,12 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
         return res;
     }
 
+    /**Crée la liste de Coordinate dans lesquelles un monstre d'une telle Coordinate peut être après un nombre de mouvements
+     * Sont prits en compte le nombre de tours qu'il a pu traverser et la parité du tour pour plus de précision
+     * @param coord la Coordinate du monstre
+     * @param range le nombre de mouvements effectués depuis les coordonnées
+     * @return la liste des coordonnées possibles à sa nouvelle position
+     */
     private ArrayList<ICoordinate> coordInRange(ICoordinate coord, int range) {
         ArrayList<ICoordinate> res = new ArrayList<>();
         ICoordinate tmp;
@@ -57,15 +73,26 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
         return res;
     }
 
+    /**Vérifie qu'une Coordinate soit dans les limites du labyrinthe
+     * @param coord la Coordinate à vérifier
+     * @return true si valide
+     */
     private boolean validCoord(ICoordinate coord) {
         return coord.getRow() > 0 && coord.getCol() > 0 &&  coord.getCol() < width &&  coord.getRow() < height;
     }
 
+    /**Sélectionne une Coordinate aléatoirement à partir d'une ArrayList de Coordinate
+     * @param list l'ArrayList dans laquelle choisir une Coordinate
+     * @return la Coordinate aléatoirement sélectionnée
+     */
     private ICoordinate randomPick(ArrayList<ICoordinate> list) {
         Collections.shuffle(list);
         return list.get(0);
     }
 
+    /**Sélectionne une Coordinate aléatoirement dans tout le labyrinthe
+     * @return la Coordinate aléatoirement sélectionnée
+     */
     private ICoordinate randomPick() {
         Random rand = new Random();
         return new Coordinate(rand.nextInt(this.height-2)+1, rand.nextInt(this.width-2)+1);
@@ -79,6 +106,9 @@ public class HunterStrategyIA extends Strategy implements IHunterStrategy {
         this.maze[cell.getCoord().getCol()][cell.getCoord().getRow()] = cell;
     }
 
+    /**Vérifie laquelle des cellules est la meilleure information entre l'ancienne meilleure et une nouvelle grâce au numéro de tour du monstre de celles-ci
+     * @param res la nouvelle cellule
+     */
     private void updateBestCell(ICellEvent res) {
         if (res.getTurn() > this.bestCell.getTurn()) {
             this.bestCell = res;

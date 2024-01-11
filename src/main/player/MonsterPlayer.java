@@ -1,9 +1,8 @@
-package main.player.playerRework;
+package main.player;
 
 import main.map.Coordinate;
 import main.map.Mazes;
 import main.map.Voisin;
-import main.player.Player;
 
 public class MonsterPlayer extends Player{
 

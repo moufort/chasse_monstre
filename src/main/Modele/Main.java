@@ -13,9 +13,8 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.map.Coordinate;
 import main.map.Mazes;
 // import main.player.*;
-
-import main.player.playerRework.Hunter;
-import main.player.playerRework.Monster;
+import main.player.Hunter;
+import main.player.Monster;
 
 // import main.player.Hunter;
 // import main.player.Monster;
