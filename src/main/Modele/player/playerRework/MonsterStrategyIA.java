@@ -51,7 +51,6 @@ public class MonsterStrategyIA extends Strategy implements IMonsterStrategy {
 
         if (!shootInvalidPath() && !path.isEmpty()) {
             index++;
-            System.out.println(path.get(index));
             setCoord(path.get(index));
             return path.get(index);
         }

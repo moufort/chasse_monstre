@@ -66,11 +66,11 @@ public class PlayerVue{
         VBox jeu = vbox;
 
         ScrollPane scrollPane = new ScrollPane(jeu);
-        double taille = (game.getHeightMaze()+1.75)*25 -2.5 ;
-        if(taille < 700){
+        double taille = (game.getMaze().getWidth()+1.75)*25 -2.5 ;
+        if(taille < 2500){
             scrollPane.setPrefSize(taille, taille);
         }else{
-            scrollPane.setPrefSize(700, 700);
+            scrollPane.setPrefSize(2000, 2000);
         }
         
         h.getChildren().add(scrollPane);

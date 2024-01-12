@@ -3,7 +3,6 @@ package main.Vue;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.layout.VBox;
 import main.Modele.Game;
-import main.Modele.map.Boost;
 import main.Modele.map.Cell;
 import main.Modele.map.Coordinate;
 import main.Modele.map.Mazes;

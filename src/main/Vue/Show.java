@@ -44,7 +44,6 @@ public class Show{
      * @param title le titre de la scène à afficher
      */
     public void Charge(String fichier, String title) throws IOException {
-        System.out.println(getClass().getResource(fichier));
         URL fxmlFileUrl = getClass().getResource(fichier);
         if (fxmlFileUrl == null) {
             System.out.println("Impossible de charger le fichier fxml");
@@ -53,7 +52,6 @@ public class Show{
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(fxmlFileUrl);
         Parent root = loader.load();
-        System.out.println("" + stage.isMaximized());
         if(stage.isMaximized()) {
             stage.setMaximized(true);
             stage.setScene(new Scene(root, 1920, 1080));
@@ -95,13 +93,11 @@ public class Show{
     public boolean showWin(){
         String win = game.win();
         if(win.equals(Game.MONSTER)){
-            System.out.println("MONSTER WIN");
             try {
                 Charge("/ressource/fxml/VictoireMonstre.fxml", "Monster Win");
             } catch (IOException e){ e.printStackTrace();}
             return true;
         }else if(win.equals(Game.HUNTER)){
-            System.out.println("HUNTER WIN");
             try {
                 Charge("/ressource/fxml/VictoireChasseur.fxml", "Hunter Win");
             } catch (IOException e){  e.printStackTrace();}
@@ -119,7 +115,6 @@ public class Show{
             //enleve un mur du labyrinthe de maniere aleatoire
             Coordinate c = game.getMaze().getRandomWall();
             game.getMaze().removeOneWall(c);
-            // System.out.println("mur enlevé en " + c.toString());
             game.getMaze().getCell(coord).setBoost(null);
         }
     }

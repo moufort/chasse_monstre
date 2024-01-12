@@ -44,8 +44,8 @@ public class Game{
     private boolean monsterBot;
     private boolean hunterBot;
     
-    private int widhtMaze = 10;
-    private int heightMaze = 10;
+    private int widhtMaze = 8;
+    private int heightMaze = 8;
 
     private double wallProportion = 0.7;
     private double boostProportion = 0.2;
@@ -115,7 +115,7 @@ public class Game{
         turn = MONSTER;
 
         monsterVue = new monsterVue(maze, show, this);
-        hunterVue = new hunterVue(new Mazes(widhtMaze, heightMaze, null), show, this);
+        hunterVue = new hunterVue(new Mazes(maze.getWidth() , maze.getHeight(), null), show, this);
 
         monster.attach(monsterVue);
         hunter.attach(hunterVue);

@@ -31,14 +31,12 @@ public class Mazes extends Subject{
      * @param boostPercentage
      */
     public Mazes(int width, int height, Double obstaclePercentage, Double boostPercentage) {
-        if (width % 2 == 0) {
-            this.width = width+1;
-        }
+        if (width % 2 == 0) this.width = width+1;
         else this.width = width;
-        if (height % 2 == 0) {
-            this.height = height+1;
-        }
+        if (height % 2 == 0) this.height = height+1;
         else this.height = height;
+        if (this.width < 3) this.width = 3;
+        if (this.height < 3) this.height = 3;
         this.listWall = new ArrayList<Coordinate>(width*height);
         this.ListEmptyCell = new ArrayList<Coordinate>(width*height);
         this.maze = new Cell[this.height][this.width];
@@ -50,6 +48,8 @@ public class Mazes extends Subject{
         setDistantEntryAndExit();
         removeWall();
         setBoosts();
+
+        
     }
 
     /**
@@ -59,20 +59,16 @@ public class Mazes extends Subject{
      * @param cellInfo
      */
     public Mazes(int width, int height, CellInfo cellInfo) {
-        if (width % 2 == 0) {
-            this.width = width+1;
-            System.out.println(" largeur paire");
-        }
+        if (width % 2 == 0) this.width = width+1;
         else this.width = width;
-        if (height % 2 == 0) {
-            this.height = height+1;
-            System.out.println(" hauteur paire");
-        }
+        if (height % 2 == 0) this.height = height+1;
         else this.height = height;
-        
+        if (this.width < 3) this.width = 3;
+        if (this.height < 3) this.height = 3;
+
         this.maze = new Cell[this.height][this.width];
-        for (int i = 0; i < height ; i++) {
-            for (int j = 0; j < width ; j++) {
+        for (int i = 0; i < this.height ; i++) {
+            for (int j = 0; j < this.width ; j++) {
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(cellInfo);
             }
@@ -88,7 +84,6 @@ public class Mazes extends Subject{
                 maze[i][j] = new Cell(new Coordinate(i, j));
                 maze[i][j].setInfo(CellInfo.WALL);
                 if(validCoord(i, j)){
-                    //System.out.println(i+ " , "+ j);
                     listWall.add(new Coordinate(i, j));
                 }
                 
