@@ -29,7 +29,7 @@ public class Parametrage {
      * @throws IOException
      */
     public void afficherJouer() throws IOException{
-        show.Charge("../../ressource/fxml/ChoixJoueur.fxml", "Jouer");
+        show.Charge("/ressource/fxml/ChoixJoueur.fxml", "Jouer");
     }
 
     /**
@@ -37,7 +37,7 @@ public class Parametrage {
      * @throws IOException
      */
     public void afficherParametre() throws IOException{
-        show.Charge("../../ressource/fxml/Parametre.fxml", "Paramétre");
+        show.Charge("/ressource/fxml/Parametre.fxml", "Paramétre");
     }
 
     /**
@@ -45,7 +45,7 @@ public class Parametrage {
      * @throws IOException
      */
     public void afficherMenu() throws IOException{
-        show.Charge("../../ressource/fxml/Menu.fxml", "Menu");
+        show.Charge("/ressource/fxml/Menu.fxml", "Menu");
     }
 
 
@@ -126,7 +126,7 @@ public class Parametrage {
      * @throws IOException
      */
     public void playJcIA() throws IOException{
-        show.Charge("../../ressource/fxml/ChoixCamp.fxml", "Choix Personnage");
+        show.Charge("/ressource/fxml/ChoixCamp.fxml", "Choix Personnage");
     }
 
     /**

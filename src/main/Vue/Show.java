@@ -44,6 +44,7 @@ public class Show{
      * @param title le titre de la scène à afficher
      */
     public void Charge(String fichier, String title) throws IOException {
+        System.out.println(getClass().getResource(fichier));
         URL fxmlFileUrl = getClass().getResource(fichier);
         if (fxmlFileUrl == null) {
             System.out.println("Impossible de charger le fichier fxml");
@@ -96,13 +97,13 @@ public class Show{
         if(win.equals(Game.MONSTER)){
             System.out.println("MONSTER WIN");
             try {
-                Charge("../../ressource/fxml/VictoireMonstre.fxml", "Monster Win");
+                Charge("/ressource/fxml/VictoireMonstre.fxml", "Monster Win");
             } catch (IOException e){ e.printStackTrace();}
             return true;
         }else if(win.equals(Game.HUNTER)){
             System.out.println("HUNTER WIN");
             try {
-                Charge("../../ressource/fxml/VictoireChasseur.fxml", "Hunter Win");
+                Charge("/ressource/fxml/VictoireChasseur.fxml", "Hunter Win");
             } catch (IOException e){  e.printStackTrace();}
             return true;
         }

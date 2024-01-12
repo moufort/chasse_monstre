@@ -24,4 +24,4 @@ Il a été programmé en java, et utilise javafx pour l'interface graphique du j
 ## Lancement de l'application
 Pour pourvoir lancer l'application, vous devez ouvrir un terminal, vous placer à la racine du dossier, puis de taper :
  
-<!-- java --module-path ./lib/javafx --add-modules javafx.controls -jar .\H4_SAE3A.jar --> A COMPLETER
+java --module-path lib/javafx/ --add-modules ALL-MODULE-PATH -jar "H4_SAE3A.jar"
